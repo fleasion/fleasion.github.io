@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Submit or report a community pack
+    url: https://github.com/fleasion/packs/issues/new/choose
+    about: Packs live in the fleasion/packs repository.
   - name: Problems with the Fleasion app
     url: https://github.com/fleasion/Fleasion/issues
     about: Bugs and requests for the app itself go to the main repository.

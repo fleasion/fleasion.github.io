@@ -2,3 +2,5 @@ node_modules/
 dist/
 .astro/
 .env
+packs-data/
+public/packs-version.txt

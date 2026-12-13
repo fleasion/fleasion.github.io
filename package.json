@@ -4,8 +4,9 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "bunx --bun astro dev",
-    "build": "bunx --bun astro build",
+    "sync-packs": "bun scripts/sync-packs.ts",
+    "dev": "bun scripts/sync-packs.ts && bunx --bun astro dev",
+    "build": "bun scripts/sync-packs.ts && bunx --bun astro build",
     "preview": "bunx --bun astro preview",
     "astro": "bunx --bun astro"
   },

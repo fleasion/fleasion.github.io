@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-const form = 'https://github.com/fleasion/fleasion.github.io/issues/new?template=submit-pack.yml';
+import site from '../../data/site.json';
+const form = `${site.packsRepo}/issues/new?template=submit-pack.yml`;
 const steps = [
   ['Put your config on GitHub', 'Upload your .json config to a GitHub repository or a gist. Any extra files it uses (OBJ models, images) can go in the same repository.'],
   ['Take a screenshot', 'One in-game shot showing what your pack changes, ideally 1920×1080.'],
@@ -37,7 +38,7 @@ const rules = [
         <ul class="mb-4.5 grid gap-3">
           {rules.map((r) => <li class="grid grid-cols-[18px_minmax(0,1fr)] gap-2.5 text-muted"><span class="i-lucide-check mt-1 size-4.5 text-mint" />{r}</li>)}
         </ul>
-        <p class="small">Packs that break the rules are removed, and anyone can <a href="https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml">report a pack</a>. To update yours, edit your original issue and reopen it; a contributor approves the change again.</p>
+        <p class="small">Packs that break the rules are removed, and anyone can <a href={`${site.packsRepo}/issues/new?template=report-pack.yml`}>report a pack</a>. To update yours, edit your original issue and reopen it; a contributor approves the change again.</p>
       </aside>
     </div>
   </section>

@@ -6,11 +6,11 @@ on:
   # Rebuild daily so download counts and releases stay fresh
   schedule:
     - cron: '17 6 * * *'
-  # Run by hand, by the pack bot, or from the Fleasion release workflow:
+  # Run by hand, by the watcher, by the packs bot, or from the Fleasion release workflow:
   # gh api repos/fleasion/fleasion.github.io/dispatches -f event_type=release
   workflow_dispatch:
   repository_dispatch:
-    types: [release]
+    types: [release, packs]
 
 permissions:
   contents: read

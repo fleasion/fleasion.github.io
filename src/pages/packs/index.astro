@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PackCard from '../../components/PackCard.astro';
 import { Image } from 'astro:assets';
+import site from '../../data/site.json';
 import { community, presets, games, kinds, creators, swaps, iconFor } from '../../lib/packs';
 ---
 <Base title="Community packs" description={`${community.length} Fleasion packs made by the community: texture packs, skies, sounds and models for ${games.slice(0, 5).join(", ")} and more, plus the presets built into Fleasion.`}>
@@ -74,7 +75,7 @@ import { community, presets, games, kinds, creators, swaps, iconFor } from '../.
         </div>
       </div>
 
-      <p class="small mt-10 max-w-[80ch]">Packs are made by the community and approved by Fleasion contributors. Configs are JSON files: they can't run code, but always check what a pack replaces before you use it. <a href="https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml">Report a pack</a>.</p>
+      <p class="small mt-10 max-w-[80ch]">Packs are made by the community and approved by Fleasion contributors. Configs are JSON files: they can't run code, but always check what a pack replaces before you use it. <a href={`${site.packsRepo}/issues/new?template=report-pack.yml`}>Report a pack</a>. Pack data lives in <a href={site.packsRepo}>fleasion/packs</a>.</p>
     </div>
   </section>
 </Base>

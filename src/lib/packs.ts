@@ -1,5 +1,5 @@
-// Community packs: one JSON file per pack in src/data/packs, images in src/assets.
-// New packs arrive through the "Submit a pack" issue form (see .github/).
+// Community packs come from github.com/fleasion/packs, fetched into packs-data/ by scripts/sync-packs.ts.
+// New packs arrive through the "Submit a pack" issue form in that repository. Game icons and banners stay here.
 import type { ImageMetadata } from 'astro';
 
 export type Pack = {
@@ -25,8 +25,8 @@ export type Pack = {
   submittedIn?: number;
 };
 
-const files = import.meta.glob<Pack>('../data/packs/*.json', { eager: true, import: 'default' });
-const shots = import.meta.glob<ImageMetadata>('../assets/packs/*', { eager: true, import: 'default' });
+const files = import.meta.glob<Pack>('../../packs-data/packs/*.json', { eager: true, import: 'default' });
+const shots = import.meta.glob<ImageMetadata>('../../packs-data/screenshots/*', { eager: true, import: 'default' });
 const icons = import.meta.glob<ImageMetadata>('../assets/games/*', { eager: true, import: 'default' });
 const banners = import.meta.glob<ImageMetadata>('../assets/banners/*', { eager: true, import: 'default' });
 

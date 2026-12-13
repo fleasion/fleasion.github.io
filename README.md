@@ -12,7 +12,7 @@ Edit these on GitHub and commit to `main`. The site rebuilds itself in about a m
 | Status bar on every page (working / not working / update out) | `src/data/status.json` |
 | Highlights for the next release (What's new) | `src/data/next-release.json` |
 | Discord member count, links, fake domains | `src/data/site.json` |
-| A community pack | `src/data/packs/<id>.json` (set `"hidden": true` to take one down) |
+| A community pack | `packs/<id>.json` in [fleasion/packs](https://github.com/fleasion/packs) (set `"hidden": true` to take one down) |
 
 ### Changing the release date
 
@@ -24,12 +24,11 @@ Downloads, file sizes, SHA-256 checksums, download totals and the release histor
 
 ## Community packs
 
-Anyone can submit a pack with the **Submit a pack** issue form. Publishing takes a contributor's approval:
+Packs live in their own repository, [fleasion/packs](https://github.com/fleasion/packs), so pack reviewers can be given access there without access to this one. It holds the pack data, screenshots, the **Submit a pack** and **Report a pack** forms, and the bot that checks submissions and publishes them once a contributor adds the `approved` label. Its README explains the review steps.
 
-1. When the issue is opened or edited, the `Pack submission` workflow checks the config link (must be JSON on GitHub) and the screenshot, and comments with the result. Passing submissions get the `awaiting-review` label.
-2. A contributor with triage access or above reviews the pack and adds the `approved` label. The workflow checks it again, commits the pack to `main`, redeploys and closes the issue.
+Every build fetches that repository into `packs-data/` (`scripts/sync-packs.ts`, ignored by git). The `Watch packs` workflow checks every 15 minutes whether it has changed since the last deploy and rebuilds the site if so. For an immediate rebuild, the packs repository can dispatch `packs` to this one with a token (see its README).
 
-Editing an issue removes `approved`, so changes are always reviewed again. Reports come in through the **Report a pack** form.
+To build against a local checkout of the packs repository, set `PACKS_DIR`, for example `PACKS_DIR=../fleasion-packs bun run build`.
 
 ## Rebuild after a Fleasion release
 

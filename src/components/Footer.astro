@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import site from '../data/site.json';
 const cols = [
   ['Fleasion', [['/download/', 'Download'], ['/whats-new/', "What's new"], ['/faq/', 'FAQ'], [site.releases, 'All releases']]],
-  ['Community', [['/packs/', 'Packs'], ['/packs/submit/', 'Submit a pack'], [site.discord, 'Discord'], [site.kofi, 'Ko-fi']]],
+  ['Community', [['/packs/', 'Packs'], ['/packs/submit/', 'Submit a pack'], [site.packsRepo, 'Pack repository'], [site.discord, 'Discord'], [site.kofi, 'Ko-fi']]],
   ['Developers', [['/libfleasion/', 'libfleasion'], [site.repo, 'Source code'], [`${site.repo}/issues`, 'Report a bug'], [site.siteRepo, 'This website']]],
 ] as const;
 ---

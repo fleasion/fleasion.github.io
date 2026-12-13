@@ -1,0 +1,30 @@
+name: Watch packs
+
+# Rebuilds the site when github.com/fleasion/packs has changed since the last deploy.
+# The live site publishes the packs commit it was built from at /packs-version.txt.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare and rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          latest=$(git ls-remote https://github.com/fleasion/packs.git refs/heads/main | cut -f1)
+          live=$(curl -fsS "https://fleasion.github.io/packs-version.txt?t=$(date +%s)" | tr -d '[:space:]' || true)
+          echo "packs repo: $latest"
+          echo "live site:  ${live:-unknown}"
+          if [ -z "$latest" ] || [ "$latest" = "$live" ]; then echo "Up to date."; exit 0; fi
+          busy=$(gh run list --repo "$REPO" --workflow deploy.yml --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$busy" != "0" ]; then echo "A deploy is already running."; exit 0; fi
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          echo "Started a deploy."

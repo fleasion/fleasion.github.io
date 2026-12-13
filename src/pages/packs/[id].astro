@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import site from '../../data/site.json';
 import Base from '../../layouts/Base.astro';
 import PackCard from '../../components/PackCard.astro';
 import { packs, imageFor, iconFor, bannerFor, type Pack } from '../../lib/packs';
@@ -13,7 +14,7 @@ const icon = iconFor(pack);
 const banner = bannerFor(pack);
 const more = packs.filter((p) => p.id !== pack.id && p.game === pack.game && !p.inApp).slice(0, 3);
 const file = decodeURIComponent(pack.config.split('/').pop() ?? 'config.json');
-const report = `https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml&title=${encodeURIComponent(`Report: ${pack.id}`)}`;
+const report = `${site.packsRepo}/issues/new?template=report-pack.yml&title=${encodeURIComponent(`Report: ${pack.id}`)}`;
 ---
 <Base title={`${pack.title} for ${pack.game}`} description={`${pack.title}: a Fleasion ${pack.kind.join(' and ').toLowerCase()} pack for ${pack.game} by ${pack.creator}. ${pack.description}`}>
   <section class="band-tight">
