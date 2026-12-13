@@ -34,7 +34,7 @@ const install = [
   <section class="band tight">
     <div class="wrap">
       <h1>Download Fleasion</h1>
-      <p class="lede">Every file comes straight from our <a href={site.releases}>GitHub Releases</a>. Free, no account, no installer extras.</p>
+      <p class="lede">Every file comes straight from our <a href={site.releases}>GitHub Releases</a>. Free, with no account required.</p>
 
       {down && (
         <div class="warn glass" role="note">
@@ -85,12 +85,12 @@ const install = [
   <section class="band tight" id="verify">
     <div class="wrap two">
       <div>
-        <h2>Check you have the real thing</h2>
+        <h2>Verify your download</h2>
         <p class="muted">Copies of Fleasion with malware in them are out there, including on fleasion.com, which is not ours. The only official sources are this site, <a href={site.releases}>GitHub Releases</a> and our <a href={site.discord}>Discord</a>.</p>
         <ul class="red">
-          <li>There is no paid, "premium" or mobile version.</li>
+          <li>There is no paid or mobile version.</li>
           <li>We never post builds on file hosts like gofile, Mediafire or Google Drive.</li>
-          <li>Videos offering an early "fixed" build are not from us.</li>
+          <li>Builds shared in videos or elsewhere are not official.</li>
         </ul>
       </div>
       <div>
@@ -104,7 +104,7 @@ shasum -a 256 Fleasion-*-MacOS-Universal.zip
 
 <span class="c"># Linux</span>
 sha256sum Fleasion-*-Linux</code></pre>
-        <p class="small">Want to build it yourself? It's all on <a href={site.repo}>GitHub</a>; see CONTRIBUTING.md.</p>
+        <p class="small">To build from source, see CONTRIBUTING.md in the <a href={site.repo}>repository</a>.</p>
       </div>
     </div>
   </section>

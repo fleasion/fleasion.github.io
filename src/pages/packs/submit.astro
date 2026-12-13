@@ -6,7 +6,7 @@ const steps = [
   ['Put your config on GitHub', 'Upload your .json config to a GitHub repository or a gist. Any extra files it uses (OBJ models, images) can go in the same repository.'],
   ['Take a screenshot', 'One in-game shot showing what your pack changes, ideally 1920×1080.'],
   ['Fill in the form', 'Name, game, a short description, the config link, and drag your screenshot in.'],
-  ['That\'s it', 'A bot checks the config and image and adds your pack to the gallery within a few minutes. If something needs fixing, it comments on your issue.'],
+  ['Automatic review', 'A bot checks the config and image and adds the pack within a few minutes. If something needs fixing, it comments on the issue.'],
 ];
 ---
 <Base title="Submit a pack" description="Add your Fleasion texture pack, sky, skin or sound config to the community gallery. Free, open to everyone, live in minutes.">
@@ -14,16 +14,15 @@ const steps = [
     <div class="wrap grid2">
       <div>
         <a class="back" href="/packs/"><span aria-hidden="true">←</span> All packs</a>
-        <p class="kicker">Open to everyone</p>
-        <h1>Share your pack</h1>
-        <p class="lede">The gallery is open. If you've made a config other people would like, add it. You only need a free GitHub account.</p>
+        <h1>Submit a pack</h1>
+        <p class="lede">Anyone with a GitHub account can add a pack to the gallery.</p>
         <a class="btn primary big" href={form}><Icon name="github" />Submit on GitHub</a>
         <ol class="steps">
           {steps.map(([t, d]) => <li><div><h3>{t}</h3><p>{d}</p></div></li>)}
         </ol>
       </div>
       <aside class="rules glass">
-        <h2>The rules</h2>
+        <h2>Rules</h2>
         <ul>
           <li><Icon name="check" size={18} />Configs are Fleasion JSON only. Never link programs or ask people to run anything.</li>
           <li><Icon name="check" size={18} />Safe for work. No adult, hateful or shocking content.</li>

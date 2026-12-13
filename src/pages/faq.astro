@@ -13,13 +13,13 @@ const groups: [string, [string, string, string][]][] = [
     ['platforms', 'What does it run on?', 'Windows 10 and 11, macOS 11 and later, and Linux through Sober and other supported clients. There is no mobile or console version.'],
     ['install', 'How do I install it?', 'Get it from the <a href="/download/">download page</a>. On Windows it\'s a single .exe with no installer and no Python needed. It runs from the system tray.'],
     ['packs', 'How do I use a pack?', 'Open a pack in the <a href="/packs/">gallery</a>, download its config, and import it in Fleasion\'s Replacer. Some games also have presets built into the app under PreJsons.'],
-    ['cost', 'Is it free?', `Yes, completely, and the code is open under GPL-3.0. If you want to help, you can <a href="${site.kofi}">support us on Ko-fi</a>, and supporters get a role in the Discord.`],
+    ['cost', 'Is it free?', `Yes. The code is open source under GPL-3.0. You can support development on <a href="${site.kofi}">Ko-fi</a>; supporters get a Discord role.`],
   ]],
   ['Safety', [
     ['fake', 'I downloaded Fleasion from somewhere else. What now?', 'Copies with malware in them circulate, including from fleasion.com, which is not ours. Delete the file, run a full antivirus scan, change your Roblox password, and sign out of all sessions in Roblox\'s security settings. Then get Fleasion from the <a href="/download/">download page</a>.'],
     ['official', 'Where are the official downloads?', `Only this site, <a href="${site.releases}">GitHub Releases</a> and our <a href="${site.discord}">Discord</a>. There's no paid, premium or mobile version, and we never post builds on file hosts.`],
     ['antivirus', 'My antivirus flags it. Is it safe?', 'Fleasion is packaged as a single executable and works as a local proxy, which some antivirus tools treat with suspicion. Check that your file\'s SHA-256 matches the one on the <a href="/download/#verify">download page</a>. If it does, it\'s our build. Windows Smart App Control may also block new releases; Fleasion explains what to do when that happens.'],
-    ['ban', 'Can I get banned?', 'There are no known bans for local asset replacement. But Roblox doesn\'t allow client modifications, and game moderators can still act, so use your judgement. Custom FastFlags are riskier: Roblox can ban accounts for them, and Fleasion asks you to confirm before turning them on.'],
+    ['ban', 'Can I get banned?', 'There are no known bans for local asset replacement. But Roblox doesn\'t allow client modifications, and game moderators can still act, so use it at your own discretion. Custom FastFlags are riskier: Roblox can ban accounts for them, and Fleasion asks you to confirm before turning them on.'],
     ['login', 'Why does Fleasion ask about my browser or Roblox login?', 'Some features, like the account manager and following friends, need your Roblox session. Fleasion reads it locally from the browser you choose, and the code that does it is open for anyone to check.'],
   ]],
   ['Troubleshooting', [
@@ -40,8 +40,8 @@ const jsonld = {
   <section class="band tight">
     <div class="wrap grid2">
       <div class="side">
-        <h1>Questions and answers</h1>
-        <p class="muted">Can't find it? Ask in the <a href={site.discord}>Discord</a>.</p>
+        <h1>FAQ</h1>
+        <p class="muted">For anything not covered here, ask in the <a href={site.discord}>Discord</a>.</p>
         <nav aria-label="FAQ sections">{groups.map(([g]) => <a href={`#${g.toLowerCase().replace(/\s+/g, '-')}`}>{g}</a>)}</nav>
       </div>
       <div>

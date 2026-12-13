@@ -9,7 +9,7 @@ const examples = [
 ---
 <div class="rb glass" data-rb>
   <div class="top">
-    <h3>Try it: write a rule</h3>
+    <h3>Rule builder</h3>
     <div class="ex" role="group" aria-label="Examples">
       {examples.map((e) => <button type="button" class="chip" data-ex={JSON.stringify(e)}>{e.label}</button>)}
     </div>
@@ -32,7 +32,7 @@ const examples = [
   <ol class="flow" aria-live="polite">
     <li><Icon name="windows" size={18} /><span>Roblox asks for <code data-o="ask">7658055825</code></span></li>
     <li class="me"><Icon name="swap" size={18} /><span>Fleasion matches <b data-o="rule">arena -&gt; invisible</b> and <span data-o="act">sends back nothing</span></span></li>
-    <li><Icon name="check" size={18} /><span data-o="out">The arena loads without that texture. Only you see it.</span></li>
+    <li><Icon name="check" size={18} /><span data-o="out">The arena loads without that texture.</span></li>
   </ol>
 
   <p class="err small" data-o="err" hidden></p>
@@ -127,7 +127,7 @@ const examples = [
         out('ask').textContent = String(r.replace_ids[0]) + (r.replace_ids.length > 1 ? ` (+${r.replace_ids.length - 1} more)` : '');
         out('rule').textContent = r.name;
         out('act').textContent = r.mode === 'remove' ? 'sends back nothing' : r.mode === 'id' ? `sends asset ${r.with_id} instead` : `downloads your file from ${new URL(r.cdn_url!).host}`;
-        out('out').textContent = r.mode === 'remove' ? 'The game loads without it. Only you see the change.' : 'The game loads your version. Only you see the change.';
+        out('out').textContent = r.mode === 'remove' ? 'The game loads without it.' : 'The game loads the replacement.';
         flow.classList.remove('pulse'); void flow.offsetWidth; flow.classList.add('pulse');
       }
       const all = [...saved, ...(typeof r === 'string' ? [] : [r])];

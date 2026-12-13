@@ -9,11 +9,11 @@ import mods from '../assets/app/modifications.png';
 import Icon from './Icon.astro';
 
 const views = [
-  { id: 'mesh', icon: 'cube', label: '3D meshes', title: 'Every mesh, in 3D', text: 'Fleasion records each asset the game downloads. Click a mesh to orbit around it, with its vertex and face count.', img: mesh },
-  { id: 'solid', icon: 'box', label: 'Unions', title: 'CSG unions too', text: 'SolidModels open in the same viewer, so you can find the exact part a map is built from.', img: solid },
-  { id: 'image', icon: 'image', label: 'Textures', title: 'Textures and clothing', text: 'Images preview at full size. Find the one you want to replace and copy its ID straight into a rule.', img: image },
-  { id: 'anim', icon: 'film', label: 'Animations', title: 'Animations, played back', text: 'Animations play on a standard rig with a timeline, so you know what you are swapping before you swap it.', img: anim },
-  { id: 'mods', icon: 'palette', label: 'Skyboxes', title: 'Skies and built-in textures', text: 'Replace the default sky faces and Roblox\'s own textures from one place, with a preview for each.', img: mods },
+  { id: 'mesh', icon: 'cube', label: '3D meshes', title: 'Meshes', text: 'Fleasion records each asset the game downloads. Meshes open in a 3D viewer with vertex and face counts.', img: mesh },
+  { id: 'solid', icon: 'box', label: 'Unions', title: 'Unions', text: 'SolidModels (CSG unions) open in the same viewer.', img: solid },
+  { id: 'image', icon: 'image', label: 'Textures', title: 'Textures', text: 'Images preview at full size, and their IDs can be copied into a rule.', img: image },
+  { id: 'anim', icon: 'film', label: 'Animations', title: 'Animations', text: 'Animations play back on a standard rig with a timeline.', img: anim },
+  { id: 'mods', icon: 'palette', label: 'Skyboxes', title: 'Skyboxes', text: 'The default sky faces and Roblox\'s built-in textures can be replaced from one page.', img: mods },
 ] as const;
 ---
 <div class="tour" data-tour>
@@ -35,7 +35,7 @@ const views = [
         </div>
       ))}
     </div>
-    <p class="cap small">Real screenshots from Fleasion 2.4 with a game scraped. v2.5.0 adds the new Glass look.</p>
+    <p class="cap small">Screenshots from Fleasion 2.4. The interface changes in v2.5.0.</p>
   </div>
 </div>
 

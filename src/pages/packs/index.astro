@@ -11,7 +11,7 @@ import { community, presets, games, kinds, creators, swaps, iconFor } from '../.
       <div class="head">
         <div>
           <h1>Packs</h1>
-          <p class="lede">{community.length} packs from {creators} creators, {swaps.toLocaleString('en-GB')} asset swaps in all. Pick one, download its config, and drop it into Fleasion. Anyone can add theirs.</p>
+          <p class="lede">{community.length} packs from {creators} creators, {swaps.toLocaleString('en-GB')} asset swaps in total. Download a config and load it in Fleasion. Anyone can submit a pack.</p>
         </div>
         <a class="btn primary" href="/packs/submit/"><Icon name="plus" />Submit a pack</a>
       </div>
@@ -51,8 +51,8 @@ import { community, presets, games, kinds, creators, swaps, iconFor } from '../.
         {community.map((p, i) => <PackCard pack={p} eager={i < 8} />)}
       </div>
       <div class="empty glass" id="empty" hidden>
-        <h2>Nothing here yet.</h2>
-        <p class="muted">No pack matches that. Made one? <a href="/packs/submit/">Add it to the gallery</a>.</p>
+        <h2>No packs found</h2>
+        <p class="muted">Try a different search or filter, or <a href="/packs/submit/">submit a pack</a>.</p>
       </div>
 
       </div>

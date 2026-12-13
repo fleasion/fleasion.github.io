@@ -20,7 +20,7 @@ const down = status.state === 'down';
 
 const stats = [
   [compact(downloads), 'downloads of Fleasion 2'],
-  [compact(site.discordMembers), 'people in the Discord'],
+  [compact(site.discordMembers), 'Discord members'],
   [String(community.length), `community packs for ${games.length} games`],
   ['16', 'languages in the app'],
 ];
@@ -29,7 +29,7 @@ const tools = [
   ['image', 'Cache viewer', 'Every asset Roblox downloads while you play, captured, searchable and previewable.'],
   ['cube', '3D mesh viewer', 'Orbit or fly around any mesh, with wireframe and vertex colours.'],
   ['film', 'Animation viewer', 'Play R6 and R15 animations on a live rig with a free camera.'],
-  ['file', 'Export anything', 'Textures to PNG, meshes and CSG to OBJ and glTF, audio as-is.'],
+  ['file', 'Export', 'Textures to PNG, meshes and CSG to OBJ and glTF, audio as-is.'],
   ['flag', 'FastFlags', 'Edit client flags live, in folders, with hotkey actions. Carries a ban risk, and Fleasion warns you first.'],
   ['users', 'Account tools', 'Account manager, multi-instance, subplaces, private servers, and following friends into their game.'],
 ] as const;
@@ -47,13 +47,13 @@ const jsonld = {
   sameAs: [site.repo, site.discord],
 };
 ---
-<Base description="Fleasion is a free, open-source app that replaces Roblox textures, skies, sounds, meshes and animations in real time. Only you see the changes. Windows, macOS and Linux." jsonld={jsonld}>
+<Base description="Fleasion is a free, open-source app that replaces Roblox textures, skies, sounds, meshes and animations on your computer. Changes are client-side. Windows, macOS and Linux." jsonld={jsonld}>
 
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="copy">
-        <h1>Make Roblox look and sound the way you want.</h1>
-        <p class="lede">Fleasion replaces Roblox textures, skies, sounds, meshes and animations as the game loads them. Use packs from the community or make your own. Only you see the changes.</p>
+        <h1>Replace textures, skies, sounds and models in Roblox.</h1>
+        <p class="lede">Fleasion is a free desktop app that swaps Roblox assets on your computer as the game loads them. Changes are client-side, so other players are not affected.</p>
         <div class="cta">
           {down
             ? <a class="btn primary big" href="/download/"><Icon name="download" />Download</a>
@@ -81,7 +81,7 @@ const jsonld = {
       <div class="head">
         <div>
           <h2>Community packs</h2>
-          <p class="sub">{community.length} packs from {creators} creators, for Rivals, Arsenal, Jailbreak, Nullscape and more.</p>
+          <p class="sub">{community.length} packs from {creators} creators.</p>
         </div>
         <div class="head-cta">
           <a class="btn" href="/packs/submit/"><Icon name="plus" />Submit a pack</a>
@@ -96,23 +96,23 @@ const jsonld = {
 
   <section class="band alt">
     <div class="wrap">
-      <h2>Change anything the game downloads</h2>
+      <h2>What you can replace</h2>
       <div class="bento">
         <a class="tile big" href="/packs/?kind=Textures">
           <Image src={imageFor(tex)!} alt="Rivals arena covered in Minecraft-style block textures" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 640px" />
-          <div><h3>Textures</h3><p>Re-skin maps, guns and characters, or strip textures out for a cleaner view.</p></div>
+          <div><h3>Textures</h3><p>Map, weapon and character textures, or remove them entirely.</p></div>
         </a>
         <a class="tile" href="/packs/?kind=Sky">
           <Image src={imageFor(sky)!} alt="A bright cloudscape sky in Rivals" widths={[400, 640]} sizes="(max-width: 860px) 100vw, 400px" />
-          <div><h3>Skies</h3><p>Any skybox, on every map.</p></div>
+          <div><h3>Skies</h3><p>Skybox faces for any map.</p></div>
         </a>
         <a class="tile plain" href="/packs/?kind=Sounds">
           <Icon name="sound" size={28} />
-          <h3>Sounds</h3><p>Hit sounds, kill sounds, gunshots, music, footsteps.</p>
+          <h3>Sounds</h3><p>Hit and kill sounds, weapon sounds, music and footsteps.</p>
         </a>
         <a class="tile plain" href="/packs/?kind=Models">
           <Icon name="cube" size={28} />
-          <h3>Models and animations</h3><p>Swap weapon meshes, avatar parts and animations, from IDs, links or your own files.</p>
+          <h3>Models and animations</h3><p>Meshes and animations, from asset IDs, links or local files.</p>
         </a>
       </div>
     </div>
@@ -140,7 +140,7 @@ const jsonld = {
           <li><span><b>Open Fleasion.</b> It runs from the system tray.</span></li>
           <li><span><b>Load a pack or add rules.</b> Replace by asset ID with another ID, a link or a file on your PC.</span></li>
           <li><span><b>Launch Roblox from Fleasion.</b> It clears the cache so assets download fresh.</span></li>
-          <li><span><b>Play.</b> Your swaps load in, and everything else streams straight through.</span></li>
+          <li><span><b>Play.</b> Matching assets are replaced; everything else loads normally.</span></li>
         </ol>
       </div>
       <RuleBuilder />
@@ -181,7 +181,7 @@ mesh.to_obj(out=<span class="s">"sword.obj"</span>)</code></pre>
       radial-gradient(60% 70% at 85% 10%, rgb(48 140 198 / 0.20), transparent 70%),
       radial-gradient(50% 60% at 0% 100%, rgb(138 180 255 / 0.08), transparent 70%); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-  .copy h1 { margin-bottom: 18px; font-size: clamp(38px, 4.2vw, 84px); }
+  .copy h1 { margin-bottom: 18px; font-size: clamp(34px, 3.3vw, 64px); }
   .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
   .cta.center { justify-content: center; }
   .facts { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); }
