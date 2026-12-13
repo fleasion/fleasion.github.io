@@ -1,8 +1,14 @@
 name: Pack submission
 
+# 1. Issue opened, edited or reopened: the bot checks the config and screenshot and comments.
+#    If the checks pass, the issue gets the "awaiting-review" label.
+# 2. A contributor (triage access or above) adds the "approved" label: the bot checks again,
+#    commits the pack to main, redeploys the site and closes the issue.
+# Any edit to the issue removes "approved", so changes are always reviewed again.
+
 on:
   issues:
-    types: [opened, edited, reopened]
+    types: [opened, edited, reopened, labeled]
 
 permissions:
   contents: write
@@ -10,37 +16,87 @@ permissions:
   actions: write
 
 concurrency:
-  group: pack-submission
+  group: pack-submission-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
-  add:
-    if: contains(github.event.issue.labels.*.name, 'pack-submission') && github.event.issue.state == 'open'
+  check:
+    if: >-
+      github.event.action != 'labeled' &&
+      contains(github.event.issue.labels.*.name, 'pack-submission') &&
+      github.event.issue.state == 'open'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Check the pack
+        id: check
+        continue-on-error: true
+        env:
+          MODE: check
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: bun scripts/add-pack.mjs
+      - name: Reply
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          [ -f pack-result.md ] || echo "Something went wrong on our side. A maintainer will take a look." > pack-result.md
+          gh issue comment "$NUMBER" --body-file pack-result.md
+          gh issue edit "$NUMBER" --remove-label approved || true
+          if [ "$OUTCOME" = "success" ]; then
+            gh issue edit "$NUMBER" --add-label awaiting-review
+          else
+            gh issue edit "$NUMBER" --remove-label awaiting-review || true
+          fi
+
+  publish:
+    if: >-
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'approved' &&
+      contains(github.event.issue.labels.*.name, 'pack-submission') &&
+      github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm the approver is a contributor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVER: ${{ github.event.sender.login }}
+        run: |
+          role=$(gh api "repos/${{ github.repository }}/collaborators/$APPROVER/permission" --jq .role_name)
+          case "$role" in
+            admin|maintain|write|triage) echo "Approved by $APPROVER ($role)" ;;
+            *) echo "$APPROVER can't approve packs (role: $role)"; exit 1 ;;
+          esac
+      - uses: actions/checkout@v5
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
+          ref: main
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
       - name: Check and add the pack
         id: add
         continue-on-error: true
         env:
+          MODE: publish
+          APPROVER: ${{ github.event.sender.login }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
-        run: node scripts/add-pack.mjs
+        run: bun scripts/add-pack.mjs
       - name: Publish
         if: steps.add.outcome == 'success'
         run: |
           git config user.name "fleasion-packs[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/packs src/assets/packs
-          git commit -m "packs: add pack from #${{ github.event.issue.number }}" || exit 0
+          git commit -m "packs: add pack from #${{ github.event.issue.number }}, approved by ${{ github.event.sender.login }}" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Deploy
@@ -53,10 +109,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.issue.number }}
+          OUTCOME: ${{ steps.add.outcome }}
         run: |
           [ -f pack-result.md ] || echo "Something went wrong on our side. A maintainer will take a look." > pack-result.md
           gh issue comment "$NUMBER" --body-file pack-result.md
-          if [ "${{ steps.add.outcome }}" = "success" ]; then
-            gh issue edit "$NUMBER" --add-label published
+          if [ "$OUTCOME" = "success" ]; then
+            gh issue edit "$NUMBER" --add-label published --remove-label awaiting-review
             gh issue close "$NUMBER" --reason completed
+          else
+            gh issue edit "$NUMBER" --remove-label approved --remove-label awaiting-review || true
           fi

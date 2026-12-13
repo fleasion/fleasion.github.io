@@ -1,6 +1,8 @@
-// Turns a "Submit a pack" issue into a gallery entry.
-// Reads the issue from env (ISSUE_BODY, ISSUE_NUMBER, ISSUE_AUTHOR), checks everything,
-// then writes src/data/packs/<id>.json and src/assets/packs/<id>.webp.
+// Turns a "Submit a pack" issue into a gallery entry. Runs in two passes:
+//   MODE=check   (issue opened or edited) checks everything and reports back; writes no pack files.
+//   MODE=publish (a contributor added the "approved" label) checks again, then writes
+//                src/data/packs/<id>.json and src/assets/packs/<id>.webp.
+// Reads the issue from env (ISSUE_BODY, ISSUE_NUMBER, ISSUE_AUTHOR, APPROVER).
 // On failure it writes the reasons to pack-result.md and exits 1, so the workflow can comment them.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -16,6 +18,8 @@ const SHOTS = 'src/assets/packs';
 const body = process.env.ISSUE_BODY ?? '';
 const issue = Number(process.env.ISSUE_NUMBER ?? 0);
 const author = process.env.ISSUE_AUTHOR ?? '';
+const publish = process.env.MODE === 'publish';
+const approver = process.env.APPROVER ?? '';
 const problems = [];
 
 // Issue forms render as "### Label\n\nvalue" blocks
@@ -109,9 +113,16 @@ else {
 }
 
 if (problems.length) {
-  await writeFile('pack-result.md', `Thanks for the submission! A few things need fixing first:\n\n${problems.map((p) => `- ${p}`).join('\n')}\n\nEdit this issue and I'll check again.`);
+  const intro = publish ? 'This pack was approved, but it no longer passes the checks:' : 'Thanks for the submission. A few things need fixing first:';
+  await writeFile('pack-result.md', `${intro}\n\n${problems.map((p) => `- ${p}`).join('\n')}\n\nEdit this issue and the bot will check it again.`);
   console.error(problems.join('\n'));
   process.exit(1);
+}
+
+if (!publish) {
+  await writeFile('pack-result.md', `The checks passed: the config is valid JSON and the screenshot works.\n\nNext, a Fleasion contributor reviews the pack. Once they approve it, it goes live in the gallery and this issue is closed. If you edit the issue before then, the bot checks it again.`);
+  console.log('checks passed');
+  process.exit(0);
 }
 
 // Reuse the id this issue made before, so editing the issue updates the same pack
@@ -134,5 +145,5 @@ const pack = {
 };
 await writeFile(`${SHOTS}/${id}.webp`, image);
 await writeFile(`${PACKS}/${id}.json`, JSON.stringify(pack, null, 2) + '\n');
-await writeFile('pack-result.md', `Your pack is in! It'll be live in a couple of minutes at https://fleasion.github.io/packs/${id}/\n\nTo change it later, edit this issue and reopen it.`);
+await writeFile('pack-result.md', `Approved${approver ? ` by @${approver}` : ''} and published. The pack will be live in a few minutes at https://fleasion.github.io/packs/${id}/\n\nTo change it later, edit this issue and reopen it. Changes are checked and approved again.`);
 console.log(`added ${id}`);

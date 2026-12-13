@@ -6,10 +6,9 @@ import RuleBuilder from '../components/RuleBuilder.astro';
 import Compare from '../components/Compare.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 import PackCard from '../components/PackCard.astro';
-import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 import status from '../data/status.json';
-import { packs, community, games, creators, imageFor } from '../lib/packs';
+import { packs, community, games, creators, swaps, imageFor } from '../lib/packs';
 import { totals, compact } from '../lib/releases';
 
 const { downloads } = await totals();
@@ -22,16 +21,16 @@ const stats = [
   [compact(downloads), 'downloads of Fleasion 2'],
   [compact(site.discordMembers), 'Discord members'],
   [String(community.length), `community packs for ${games.length} games`],
-  ['16', 'languages in the app'],
+  [swaps.toLocaleString('en-GB'), 'asset swaps in those packs'],
 ];
 
 const tools = [
-  ['image', 'Cache viewer', 'Every asset Roblox downloads while you play, captured, searchable and previewable.'],
-  ['cube', '3D mesh viewer', 'Orbit or fly around any mesh, with wireframe and vertex colours.'],
-  ['film', 'Animation viewer', 'Play R6 and R15 animations on a live rig with a free camera.'],
-  ['file', 'Export', 'Textures to PNG, meshes and CSG to OBJ and glTF, audio as-is.'],
-  ['flag', 'FastFlags', 'Edit client flags live, in folders, with hotkey actions. Carries a ban risk, and Fleasion warns you first.'],
-  ['users', 'Account tools', 'Account manager, multi-instance, subplaces, private servers, and following friends into their game.'],
+  ['i-lucide-database', 'Cache viewer', 'Every asset Roblox downloads while you play, captured, searchable and previewable.'],
+  ['i-lucide-box', '3D mesh viewer', 'Orbit or fly around any mesh, with wireframe and vertex colours.'],
+  ['i-lucide-film', 'Animation viewer', 'Play R6 and R15 animations on a live rig with a free camera.'],
+  ['i-lucide-file-output', 'Export', 'Textures to PNG, meshes and CSG to OBJ and glTF, audio as-is.'],
+  ['i-lucide-flag', 'FastFlags', 'Edit client flags live, in folders, with hotkey actions. Carries a ban risk, and Fleasion warns you first.'],
+  ['i-lucide-users', 'Account tools', 'Account manager, multi-instance, subplaces, private servers, and following friends into their game.'],
 ] as const;
 
 const jsonld = {
@@ -49,207 +48,144 @@ const jsonld = {
 ---
 <Base description="Fleasion is a free, open-source app that replaces Roblox textures, skies, sounds, meshes and animations on your computer. Changes are client-side. Windows, macOS and Linux." jsonld={jsonld}>
 
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="copy">
-        <h1>Replace textures, skies, sounds and models in Roblox.</h1>
+  <section class="glow-hero pb-[clamp(40px,6vw,80px)] pt-[clamp(36px,6vw,88px)]">
+    <div class="wrap grid items-center gap-[clamp(28px,4vw,64px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+      <div>
+        <h1 class="mb-4.5 text-[clamp(34px,3.3vw,64px)]">Replace textures, skies, sounds and models in Roblox.</h1>
         <p class="lede">Fleasion is a free desktop app that swaps Roblox assets on your computer as the game loads them. Changes are client-side, so other players are not affected.</p>
-        <div class="cta">
+        <div class="mt-7 flex flex-wrap items-start gap-3">
           {down
-            ? <a class="btn primary big" href="/download/"><Icon name="download" />Download</a>
+            ? <a class="btn-primary-lg" href="/download/"><span class="i-lucide-download size-5" />Download</a>
             : <DownloadButton />}
-          <a class="btn big" href="/packs/">Browse packs</a>
+          <a class="btn-lg" href="/packs/">Browse packs</a>
         </div>
-        <ul class="facts small">
-          <li><Icon name="check" size={16} />Free and open source</li>
-          <li><Icon name="check" size={16} />Windows, macOS and Linux</li>
-          <li><Icon name="check" size={16} />16 languages</li>
+        <ul class="small mt-5.5 flex flex-wrap gap-x-5 gap-y-2">
+          {['Free and open source', 'Windows, macOS and Linux', 'No account needed'].map((f) => (
+            <li class="flex items-center gap-1.5"><span class="i-lucide-check size-4 text-mint" />{f}</li>
+          ))}
         </ul>
       </div>
       <Compare />
     </div>
   </section>
 
-  <section class="stats">
-    <div class="wrap row">
-      {stats.map(([n, l]) => <div><b>{n}</b><span>{l}</span></div>)}
-    </div>
-  </section>
-
-  <section class="band">
+  <section class="band-well">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <h2>Community packs</h2>
-          <p class="sub">{community.length} packs from {creators} creators.</p>
-        </div>
-        <div class="head-cta">
-          <a class="btn" href="/packs/submit/"><Icon name="plus" />Submit a pack</a>
-          <a class="btn primary" href="/packs/">All packs<Icon name="arrow" /></a>
-        </div>
-      </div>
-      <div class="cards">
-        {featured.map((p, i) => <PackCard pack={p} eager={i < 4} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap">
-      <h2>What you can replace</h2>
-      <div class="bento">
-        <a class="tile big" href="/packs/?kind=Textures">
-          <Image src={imageFor(tex)!} alt="Rivals arena covered in Minecraft-style block textures" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 640px" />
-          <div><h3>Textures</h3><p>Map, weapon and character textures, or remove them entirely.</p></div>
-        </a>
-        <a class="tile" href="/packs/?kind=Sky">
-          <Image src={imageFor(sky)!} alt="A bright cloudscape sky in Rivals" widths={[400, 640]} sizes="(max-width: 860px) 100vw, 400px" />
-          <div><h3>Skies</h3><p>Skybox faces for any map.</p></div>
-        </a>
-        <a class="tile plain" href="/packs/?kind=Sounds">
-          <Icon name="sound" size={28} />
-          <h3>Sounds</h3><p>Hit and kill sounds, weapon sounds, music and footsteps.</p>
-        </a>
-        <a class="tile plain" href="/packs/?kind=Models">
-          <Icon name="cube" size={28} />
-          <h3>Models and animations</h3><p>Meshes and animations, from asset IDs, links or local files.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <h2>Built-in tools</h2>
-      <p class="sub">Fleasion keeps a searchable list of every asset a game downloads, with a viewer for each type.</p>
-      <AppTour />
-      <div class="tools">
-        {tools.map(([icon, t, d]) => (
-          <div class="tool"><Icon name={icon} size={24} /><div><h3>{t}</h3><p>{d}</p></div></div>
+      <div class="-mx-4 grid grid-cols-2 gap-px bg-line lg:(-mx-5 grid-cols-4)">
+        {stats.map(([n, l]) => (
+          <div class="bg-well px-4 py-6.5 lg:px-5">
+            <b class="block font-display text-[clamp(28px,3.4vw,40px)] font-extrabold leading-none [font-stretch:112%]">{n}</b>
+            <span class="text-sm text-muted">{l}</span>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="band alt">
-    <div class="wrap how">
+  <section class="band">
+    <div class="wrap">
+      <div class="mb-7 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h2 class="h-sec">Community packs</h2>
+          <p class="sub">{community.length} packs from {creators} creators.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a class="btn" href="/packs/submit/"><span class="i-lucide-plus size-5" />Submit a pack</a>
+          <a class="btn-primary" href="/packs/">All packs<span class="i-lucide-arrow-right size-5" /></a>
+        </div>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
+        {featured.map((p, i) => <PackCard pack={p} eager={i < 4} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="wrap">
+      <h2 class="h-sec">What you can replace</h2>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <a class="tile group relative flex min-h-75 flex-col justify-end overflow-hidden text-fg no-underline hover:text-fg sm:col-span-2 lg:(col-span-1 row-span-2 min-h-110)" href="/packs/?kind=Textures">
+          <Image class="absolute inset-0 size-full object-cover transition-transform duration-400 group-hover:scale-103" src={imageFor(tex)!} alt="Rivals arena covered in Minecraft-style block textures" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 640px" />
+          <div class="fade-up relative p-5 pt-15"><h3 class="mb-1">Textures</h3><p class="m-0 text-[15px] text-muted">Map, weapon and character textures, or remove them entirely.</p></div>
+        </a>
+        <a class="tile group relative flex min-h-55 flex-col justify-end overflow-hidden text-fg no-underline hover:text-fg sm:col-span-2" href="/packs/?kind=Sky">
+          <Image class="absolute inset-0 size-full object-cover transition-transform duration-400 group-hover:scale-103" src={imageFor(sky)!} alt="A bright cloudscape sky in Rivals" widths={[400, 640]} sizes="(max-width: 860px) 100vw, 400px" />
+          <div class="fade-up relative p-5 pt-15"><h3 class="mb-1">Skies</h3><p class="m-0 text-[15px] text-muted">Skybox faces for any map.</p></div>
+        </a>
+        {[
+          ['/packs/?kind=Sounds', 'i-lucide-volume-2', 'Sounds', 'Hit and kill sounds, weapon sounds, music and footsteps.'],
+          ['/packs/?kind=Models', 'i-lucide-box', 'Models and animations', 'Meshes and animations, from asset IDs, links or local files.'],
+        ].map(([href, icon, t, d]) => (
+          <a class="tile flex min-h-55 flex-col gap-1 p-5.5 text-fg no-underline transition-colors hover:(border-ice/40 text-fg)" href={href}>
+            <span class={`${icon} mb-4.5 size-7 text-ice`} />
+            <h3 class="mb-1">{t}</h3><p class="m-0 text-[15px] text-muted">{d}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="h-sec">Built-in tools</h2>
+      <p class="sub">Fleasion keeps a searchable list of every asset a game downloads, with a viewer for each type.</p>
+      <AppTour />
+      <div class="mt-14 grid gap-x-8 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+        {tools.map(([icon, t, d]) => (
+          <div class="grid grid-cols-[24px_minmax(0,1fr)] gap-4 border-b border-line py-6 pr-5">
+            <span class={`${icon} mt-0.5 size-6 text-ice`} />
+            <div><h3 class="mb-1">{t}</h3><p class="m-0 text-[15px] text-muted">{d}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="wrap grid items-start gap-[clamp(28px,5vw,72px)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <div>
-        <h2>How it works</h2>
+        <h2 class="h-sec">How it works</h2>
         <p class="sub">Fleasion runs a small proxy on your PC. When Roblox asks for an asset you have a rule for, it gets your version instead. Nothing changes on Roblox's side, and other players see the normal game.</p>
-        <ol class="steps">
-          <li><span><b>Open Fleasion.</b> It runs from the system tray.</span></li>
-          <li><span><b>Load a pack or add rules.</b> Replace by asset ID with another ID, a link or a file on your PC.</span></li>
-          <li><span><b>Launch Roblox from Fleasion.</b> It clears the cache so assets download fresh.</span></li>
-          <li><span><b>Play.</b> Matching assets are replaced; everything else loads normally.</span></li>
+        <ol class="mt-6 grid gap-3">
+          {[
+            ['Open Fleasion.', 'It runs from the system tray.'],
+            ['Load a pack or add rules.', 'Replace by asset ID with another ID, a link or a file on your PC.'],
+            ['Launch Roblox from Fleasion.', 'It clears the cache so assets download fresh.'],
+            ['Play.', 'Matching assets are replaced; everything else loads normally.'],
+          ].map(([t, d], i) => (
+            <li class="grid grid-cols-[34px_minmax(0,1fr)] gap-3 text-muted"><span class="num">{i + 1}</span><span><b class="text-fg">{t}</b> {d}</span></li>
+          ))}
         </ol>
       </div>
       <RuleBuilder />
     </div>
   </section>
 
-  <section class="band dev">
-    <div class="wrap dev-grid">
+  <section class="band band-well">
+    <div class="wrap grid items-center gap-[clamp(28px,5vw,72px)] lg:grid-cols-2">
       <div>
-        <h2>libfleasion</h2>
+        <h2 class="h-sec">libfleasion</h2>
         <p class="sub">The Rust library behind every conversion in Fleasion. It reads and writes Roblox textures, meshes, CSG, animations and place files, verified byte for byte, and you can use it in your own tools.</p>
-        <a class="btn" href="/libfleasion/">Developer docs<Icon name="arrow" /></a>
+        <a class="btn mt-2" href="/libfleasion/">Developer docs<span class="i-lucide-arrow-right size-5" /></a>
       </div>
-      <pre aria-label="Python example"><code><span class="c"># Convert a Roblox mesh to OBJ</span>
-<span class="k">from</span> libfleasion.mesh <span class="k">import</span> Mesh
+      <pre class="!bg-[#05060a] !px-7 !py-6.5 !text-[15px] shadow-[0_30px_60px_-30px_#000]" aria-label="Python example"><code><span class="syn-c"># Convert a Roblox mesh to OBJ</span>
+<span class="syn-k">from</span> libfleasion.mesh <span class="syn-k">import</span> Mesh
 
-mesh = Mesh.read(<span class="s">"sword.mesh"</span>)
-mesh.to_obj(out=<span class="s">"sword.obj"</span>)</code></pre>
+mesh = Mesh.read(<span class="syn-s">"sword.mesh"</span>)
+mesh.to_obj(out=<span class="syn-s">"sword.obj"</span>)</code></pre>
     </div>
   </section>
 
-  <section class="band final">
-    <div class="wrap final-inner">
-      <h2>Get Fleasion</h2>
-      <div class="cta center">
+  <section class="band glow-final text-center">
+    <div class="wrap grid justify-items-center">
+      <h2 class="h-sec">Get Fleasion</h2>
+      <div class="mt-7 flex flex-wrap items-start justify-center gap-3">
         {down
-          ? <a class="btn primary big" href="/download/"><Icon name="download" />Download</a>
+          ? <a class="btn-primary-lg" href="/download/"><span class="i-lucide-download size-5" />Download</a>
           : <DownloadButton />}
-        <a class="btn big" href={site.discord}><Icon name="discord" />Join the Discord</a>
+        <a class="btn-lg" href={site.discord}><span class="i-simple-icons-discord size-5" />Join the Discord</a>
       </div>
-      <p class="safe small"><Icon name="shield" size={16} />Only download Fleasion from this site, <a href={site.releases}>GitHub</a> or our Discord. fleasion.com is not ours and has served malware. <a href="/faq/#fake">More</a></p>
+      <p class="small mx-auto mt-7 max-w-[70ch]"><span class="i-lucide-shield-check mr-1.5 size-4 text-amber" />Only download Fleasion from this site, <a href={site.releases}>GitHub</a> or our Discord. fleasion.com is not ours and has served malware. <a href="/faq/#fake">More</a></p>
     </div>
   </section>
 </Base>
-
-<style>
-  .hero { padding-block: clamp(36px, 6vw, 88px) clamp(40px, 6vw, 80px); background:
-      radial-gradient(60% 70% at 85% 10%, rgb(48 140 198 / 0.20), transparent 70%),
-      radial-gradient(50% 60% at 0% 100%, rgb(138 180 255 / 0.08), transparent 70%); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-  .copy h1 { margin-bottom: 18px; font-size: clamp(34px, 3.3vw, 64px); }
-  .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
-  .cta.center { justify-content: center; }
-  .facts { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); }
-  .facts li { display: flex; align-items: center; gap: 6px; }
-  .facts :global(svg) { color: var(--mint); }
-  .sub { color: var(--muted); font-size: 17px; max-width: 64ch; margin: 0 0 8px; }
-  .head h2, .band > .wrap > h2, .how h2, .dev h2, .final h2 { font-size: clamp(28px, 2.8vw, 40px); margin-bottom: 10px; }
-
-  .stats { border-block: 1px solid var(--line); background: var(--well); }
-  .stats .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .stats .row div { padding: 26px 0 26px 24px; border-left: 1px solid var(--line); }
-  .stats .row div:first-child { border-left: 0; padding-left: 0; }
-  .stats b { display: block; font: 800 clamp(28px, 3.4vw, 40px)/1 var(--display); font-stretch: 112%; }
-  .stats span { color: var(--muted); font-size: 14px; }
-
-  .bento { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 16px; margin-top: 28px; }
-  .tile { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; }
-  .tile :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
-  .tile:hover :global(img) { transform: scale(1.03); }
-  .tile > div { position: relative; padding: 20px; background: linear-gradient(transparent, rgb(8 9 14 / 0.92) 45%); padding-top: 60px; }
-  .tile.big { grid-row: span 2; min-height: 440px; }
-  .tile.plain { padding: 22px; justify-content: flex-start; gap: 4px; }
-  .tile.plain :global(svg) { color: var(--ice); margin-bottom: 18px; }
-  .tile h3 { margin-bottom: 4px; }
-  .tile p { color: var(--muted); margin: 0; font-size: 15px; }
-  .bento > a.tile:nth-child(2) { grid-column: span 2; }
-
-  .alt { background: var(--surface); border-block: 1px solid var(--line); }
-  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
-  .head .lede { margin: 0; }
-  .head-cta { display: flex; gap: 10px; flex-wrap: wrap; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-
-
-  .how { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-  .steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; color: var(--muted); }
-  .steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--raised); border: 1px solid var(--line-strong); color: var(--text); font-weight: 600; font-size: 14px; }
-  .steps b { color: var(--text); }
-
-  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 56px; border-top: 1px solid var(--line); }
-  .tool { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; padding: 24px 20px 24px 0; border-bottom: 1px solid var(--line); }
-  .tool :global(svg) { color: var(--ice); margin-top: 2px; }
-  .tool h3 { margin-bottom: 4px; }
-  .tool p { color: var(--muted); margin: 0; font-size: 15px; }
-
-  .dev { background: var(--well); border-block: 1px solid var(--line); }
-  .dev-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-  .dev pre { font-size: 15px; padding: 26px 28px; background: #05060a; box-shadow: 0 30px 60px -30px #000; }
-  .dev .c { color: var(--faint); } .dev .k { color: #c7a2ff; } .dev .s { color: var(--mint); }
-
-  .safe { margin: 28px auto 0; max-width: 70ch; text-align: center; }
-  .safe :global(svg) { color: var(--amber); display: inline-block; vertical-align: -3px; margin-right: 6px; }
-
-  .final { text-align: center; background: radial-gradient(50% 80% at 50% 100%, rgb(48 140 198 / 0.18), transparent 70%); }
-  .final-inner { display: grid; justify-items: center; }
-
-  @media (max-width: 960px) {
-    .hero-grid, .how, .dev-grid { grid-template-columns: minmax(0, 1fr); }
-    .cards, .hl, .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .bento { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .tile.big { grid-column: 1 / -1; grid-row: auto; min-height: 300px; }
-    .bento > a.tile:nth-child(2) { grid-column: 1 / -1; }
-  }
-  @media (max-width: 620px) {
-    .stats .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .stats .row div:nth-child(3) { border-left: 0; padding-left: 0; }
-    .stats .row div:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .cards, .hl, .tools, .bento { grid-template-columns: minmax(0, 1fr); }
-    }
-</style>

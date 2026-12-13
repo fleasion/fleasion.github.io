@@ -1,6 +1,6 @@
 # fleasion.github.io
 
-The official Fleasion website: <https://fleasion.github.io/>. Built with [Astro](https://astro.build) and deployed to GitHub Pages by GitHub Actions.
+The official Fleasion website: <https://fleasion.github.io/>. Built with [Astro](https://astro.build) and [UnoCSS](https://unocss.dev) (Wind4 preset, Iconify icons), run with [Bun](https://bun.sh), and deployed to GitHub Pages by GitHub Actions. Colours, fonts and shared classes such as `btn` and `glass` live in `uno.config.ts`.
 
 ## Everyday edits (no coding needed)
 
@@ -17,7 +17,12 @@ Downloads, file sizes, SHA-256 checksums, download totals and the release histor
 
 ## Community packs
 
-Anyone can submit a pack with the **Submit a pack** issue form. The `Pack submission` workflow checks the config link (must be JSON on GitHub) and the screenshot, then commits the pack to `main` and redeploys. If something's wrong, it comments on the issue and the submitter can edit it to retry. Reports come in through the **Report a pack** form.
+Anyone can submit a pack with the **Submit a pack** issue form. Publishing takes a contributor's approval:
+
+1. When the issue is opened or edited, the `Pack submission` workflow checks the config link (must be JSON on GitHub) and the screenshot, and comments with the result. Passing submissions get the `awaiting-review` label.
+2. A contributor with triage access or above reviews the pack and adds the `approved` label. The workflow checks it again, commits the pack to `main`, redeploys and closes the issue.
+
+Editing an issue removes `approved`, so changes are always reviewed again. Reports come in through the **Report a pack** form.
 
 ## Rebuild after a Fleasion release
 
@@ -32,9 +37,9 @@ gh api repos/fleasion/fleasion.github.io/dispatches -f event_type=release
 Needs Node 22.
 
 ```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # outputs to dist/
+bun install
+bun run dev      # http://localhost:4321
+bun run build    # outputs to dist/
 ```
 
 ## One-time setup

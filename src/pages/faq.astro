@@ -37,21 +37,23 @@ const jsonld = {
 };
 ---
 <Base title="FAQ" description="Answers about Fleasion: whether it works right now, safety, bans, fake downloads, installing, packs, VPNs and troubleshooting." jsonld={jsonld}>
-  <section class="band tight">
-    <div class="wrap grid2">
-      <div class="side">
+  <section class="band-tight">
+    <div class="wrap grid items-start gap-[clamp(24px,5vw,72px)] lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+      <div class="lg:(sticky top-24)">
         <h1>FAQ</h1>
-        <p class="muted">For anything not covered here, ask in the <a href={site.discord}>Discord</a>.</p>
-        <nav aria-label="FAQ sections">{groups.map(([g]) => <a href={`#${g.toLowerCase().replace(/\s+/g, '-')}`}>{g}</a>)}</nav>
+        <p class="text-muted">For anything not covered here, ask in the <a href={site.discord}>Discord</a>.</p>
+        <nav class="mt-5 grid gap-1" aria-label="FAQ sections">{groups.map(([g]) => <a class="nav-link py-1.5" href={`#${g.toLowerCase().replace(/\s+/g, '-')}`}>{g}</a>)}</nav>
       </div>
       <div>
         {groups.map(([g, qs]) => (
-          <section class="group" id={g.toLowerCase().replace(/\s+/g, '-')}>
-            <h2>{g}</h2>
+          <section class="mb-10" id={g.toLowerCase().replace(/\s+/g, '-')}>
+            <h2 class="mb-3 text-2xl">{g}</h2>
             {qs.map(([id, q, a]) => (
-              <details id={id}>
-                <summary>{q}</summary>
-                <p set:html={a} />
+              <details class="group border-b border-line" id={id}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4.5 text-[17px] font-semibold group-target:text-ice [&::-webkit-details-marker]:hidden">
+                  {q}<span class="i-lucide-chevron-down size-5 text-muted transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p class="mb-5 max-w-[70ch] text-muted" set:html={a} />
               </details>
             ))}
           </section>
@@ -60,24 +62,6 @@ const jsonld = {
     </div>
   </section>
 </Base>
-
-<style>
-  .grid2 { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
-  .side { position: sticky; top: 96px; }
-  .side nav { display: grid; gap: 4px; margin-top: 20px; }
-  .side nav a { color: var(--muted); text-decoration: none; padding: 6px 0; }
-  .side nav a:hover { color: var(--text); }
-  .group { margin-bottom: 40px; }
-  .group h2 { font-size: 24px; margin-bottom: 12px; }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; list-style: none; padding: 18px 40px 18px 0; font-weight: 600; font-size: 17px; position: relative; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: ''; position: absolute; right: 8px; top: 24px; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); rotate: 45deg; transition: rotate 0.2s; }
-  details[open] summary::after { rotate: 225deg; top: 28px; }
-  details p { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
-  details:target summary { color: var(--ice); }
-  @media (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
-</style>
 
 <script>
   // Open the question in the URL, e.g. /faq/#fake

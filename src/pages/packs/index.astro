@@ -1,125 +1,87 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PackCard from '../../components/PackCard.astro';
-import Icon from '../../components/Icon.astro';
 import { Image } from 'astro:assets';
 import { community, presets, games, kinds, creators, swaps, iconFor } from '../../lib/packs';
 ---
 <Base title="Community packs" description={`${community.length} Fleasion packs made by the community: texture packs, skies, sounds and models for ${games.slice(0, 5).join(", ")} and more, plus the presets built into Fleasion.`}>
-  <section class="band tight top">
+  <section class="band-tight">
     <div class="wrap">
-      <div class="head">
+      <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
           <h1>Packs</h1>
-          <p class="lede">{community.length} packs from {creators} creators, {swaps.toLocaleString('en-GB')} asset swaps in total. Download a config and load it in Fleasion. Anyone can submit a pack.</p>
+          <p class="lede m-0">{community.length} packs from {creators} creators, {swaps.toLocaleString('en-GB')} asset swaps in total. Download a config and load it in Fleasion. Anyone can submit a pack.</p>
         </div>
-        <a class="btn primary" href="/packs/submit/"><Icon name="plus" />Submit a pack</a>
+        <a class="btn-primary" href="/packs/submit/"><span class="i-lucide-plus size-5" />Submit a pack</a>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Pack source">
-        <a class="tab" href="#community" role="tab" aria-selected="true" data-tab="community">Community <span>{community.length}</span></a>
-        <a class="tab" href="#in-app" role="tab" aria-selected="false" data-tab="in-app">Built into Fleasion <span>{presets.length}</span></a>
+      <div class="mt-8 inline-flex max-w-full gap-1 rounded-[14px] border border-line bg-well p-1" role="tablist" aria-label="Pack source">
+        <a class="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[10px] px-3 py-2.5 text-sm sm:(px-4 text-[15px]) font-semibold text-muted no-underline hover:text-fg aria-selected:(bg-raised text-fg shadow-[inset_0_0_0_1px_rgb(245_247_251/0.16)])" href="#community" role="tab" aria-selected="true" data-tab="community">Community <span class="rounded-full bg-raised px-2 py-0.5 text-xs text-faint group-aria-selected:(bg-ice text-on-ice)">{community.length}</span></a>
+        <a class="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[10px] px-3 py-2.5 text-sm sm:(px-4 text-[15px]) font-semibold text-muted no-underline hover:text-fg aria-selected:(bg-raised text-fg shadow-[inset_0_0_0_1px_rgb(245_247_251/0.16)])" href="#in-app" role="tab" aria-selected="false" data-tab="in-app">Built into Fleasion <span class="rounded-full bg-raised px-2 py-0.5 text-xs text-faint group-aria-selected:(bg-ice text-on-ice)">{presets.length}</span></a>
       </div>
 
-      <div id="community" class="panel">
-      <div class="filters glass">
-        <label class="search">
-          <Icon name="search" size={18} />
-          <span class="sr">Search packs</span>
-          <input id="q" type="search" placeholder="Search packs, games or creators" autocomplete="off" />
-        </label>
-        <div class="chips" role="group" aria-label="Game">
-          <button class="chip" type="button" data-game="" aria-pressed="true">All games</button>
-          {games.map((g) => <button class="chip" type="button" data-game={g} aria-pressed="false">{g}</button>)}
+      <div id="community" data-panel>
+        <div class="glass z-5 mt-5 grid gap-3.5 !bg-surface/86 p-4 backdrop-blur-[16px] md:(sticky top-19)">
+          <label class="flex min-h-12 items-center gap-2.5 rounded-xl border border-line bg-well px-3.5 text-muted focus-within:border-ice">
+            <span class="i-lucide-search size-4.5" />
+            <span class="sr-only">Search packs</span>
+            <input class="min-h-11.5 flex-1 border-0 bg-transparent text-base text-fg outline-none" id="q" type="search" placeholder="Search packs, games or creators" autocomplete="off" />
+          </label>
+          <div class="no-scrollbar flex gap-2 overflow-x-auto pb-0.5" role="group" aria-label="Game">
+            <button class="chip" type="button" data-game="" aria-pressed="true">All games</button>
+            {games.map((g) => <button class="chip" type="button" data-game={g} aria-pressed="false">{g}</button>)}
+          </div>
+          <div class="no-scrollbar flex gap-2 overflow-x-auto pb-0.5" role="group" aria-label="Type">
+            <button class="chip" type="button" data-kind="" aria-pressed="true">All types</button>
+            {kinds.map((k) => <button class="chip" type="button" data-kind={k} aria-pressed="false">{k}</button>)}
+          </div>
+          <label class="small flex items-center gap-2.5 justify-self-end">Sort
+            <select class="rounded-[10px] border border-line bg-well px-3 py-2 text-sm text-fg" id="sort">
+              <option value="featured">Featured</option>
+              <option value="new">Newest</option>
+              <option value="big">Most swaps</option>
+              <option value="az">A to Z</option>
+            </select>
+          </label>
         </div>
-        <div class="chips" role="group" aria-label="Type">
-          <button class="chip" type="button" data-kind="" aria-pressed="true">All types</button>
-          {kinds.map((k) => <button class="chip" type="button" data-kind={k} aria-pressed="false">{k}</button>)}
+
+        <p class="small mb-3.5 mt-6" aria-live="polite"><span id="n">{community.length}</span> packs</p>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-4" id="cards">
+          {community.map((p, i) => <PackCard pack={p} eager={i < 8} />)}
         </div>
-        <label class="sort small">Sort
-          <select id="sort">
-            <option value="featured">Featured</option>
-            <option value="new">Newest</option>
-            <option value="big">Most swaps</option>
-            <option value="az">A to Z</option>
-          </select>
-        </label>
-      </div>
-
-      <p class="small count" aria-live="polite"><span id="n">{community.length}</span> packs</p>
-      <div class="cards" id="cards">
-        {community.map((p, i) => <PackCard pack={p} eager={i < 8} />)}
-      </div>
-      <div class="empty glass" id="empty" hidden>
-        <h2>No packs found</h2>
-        <p class="muted">Try a different search or filter, or <a href="/packs/submit/">submit a pack</a>.</p>
-      </div>
-
-      </div>
-
-      <div id="in-app" class="panel" hidden>
-        <div class="appnote glass">
-          <Icon name="box" size={22} />
-          <p>These presets ship inside Fleasion and stay up to date on their own. Open Fleasion, go to <b>PreJsons</b>, and pick a game: you get its full asset list and ready-made replacements, with nothing to download here.</p>
+        <div class="glass p-10 text-center" id="empty" hidden>
+          <h2>No packs found</h2>
+          <p class="text-muted">Try a different search or filter, or <a href="/packs/submit/">submit a pack</a>.</p>
         </div>
-        <div class="presets">
+      </div>
+
+      <div id="in-app" data-panel hidden>
+        <div class="glass mb-4.5 mt-6 flex items-start gap-3.5 px-5 py-4.5">
+          <span class="i-lucide-package mt-0.5 size-5.5 text-ice" />
+          <p class="m-0 text-muted">These presets ship inside Fleasion and stay up to date on their own. Open Fleasion, go to <b class="text-fg">PreJsons</b>, and pick a game: you get its full asset list and ready-made replacements, with nothing to download here.</p>
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-3">
           {presets.map((p) => {
             const icon = iconFor(p);
             return (
-              <a class="preset" href={`/packs/${p.id}/`}>
-                {icon ? <Image src={icon} alt="" width={64} height={64} /> : <span class="noicon"><Icon name="globe" size={26} /></span>}
-                <span><b>{p.game}</b><small>{p.title} · by {p.creator}</small></span>
-                <Icon name="arrow" size={18} />
+              <a class="tile grid grid-cols-[56px_minmax(0,1fr)_18px] items-center gap-3.5 py-3 pl-3 pr-4 text-fg no-underline transition-colors hover:(border-ice/40 bg-raised text-fg)" href={`/packs/${p.id}/`}>
+                {icon ? <Image class="size-14 rounded-[14px]" src={icon} alt="" width={64} height={64} /> : <span class="grid size-14 place-items-center rounded-[14px] bg-raised text-ice"><span class="i-lucide-globe size-6.5" /></span>}
+                <span><b class="block">{p.game}</b><small class="block truncate text-[13px] text-faint">{p.title} · by {p.creator}</small></span>
+                <span class="i-lucide-arrow-right size-4.5 text-faint" />
               </a>
             );
           })}
         </div>
       </div>
 
-      <p class="small foot">Packs are made by the community, not the Fleasion team. Configs are JSON files: they can't run code, but always check what a pack replaces before you use it. <a href="https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml">Report a pack</a>.</p>
+      <p class="small mt-10 max-w-[80ch]">Packs are made by the community and approved by Fleasion contributors. Configs are JSON files: they can't run code, but always check what a pack replaces before you use it. <a href="https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml">Report a pack</a>.</p>
     </div>
   </section>
 </Base>
 
-<style>
-  .tabs { display: inline-flex; gap: 4px; padding: 4px; margin-top: 32px; border-radius: 14px; background: var(--well); border: 1px solid var(--line); }
-  .tab { white-space: nowrap; padding: 10px 16px; border-radius: 10px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
-  .tab span { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--raised); color: var(--faint); }
-  .tab[aria-selected='true'] { background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
-  .tab[aria-selected='true'] span { background: var(--ice); color: var(--on-ice); }
-  .sort { display: flex; align-items: center; gap: 10px; justify-self: end; color: var(--muted); }
-  .sort select { background: var(--well); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 14px var(--body); }
-  .appnote { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; margin: 24px 0 18px; }
-  .appnote :global(svg) { color: var(--ice); flex: none; margin-top: 2px; }
-  .appnote p { margin: 0; color: var(--muted); }
-  .appnote b { color: var(--text); }
-  .presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
-  .preset { display: grid; grid-template-columns: 56px minmax(0, 1fr) 18px; gap: 14px; align-items: center; padding: 12px 16px 12px 12px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.2s, background 0.2s; }
-  .preset:hover { border-color: rgb(138 180 255 / 0.4); background: var(--raised); color: var(--text); }
-  .preset :global(img), .noicon { width: 56px; height: 56px; border-radius: 14px; }
-  .noicon { display: grid; place-items: center; background: var(--raised); color: var(--ice); }
-  .preset b { display: block; font-size: 16px; }
-  .preset small { display: block; color: var(--faint); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .preset > :global(svg) { color: var(--faint); }
-  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-  .head .lede { margin: 0; }
-  .filters { margin-top: 20px; padding: 16px; display: grid; gap: 14px; position: sticky; top: 76px; z-index: 5; background: rgb(16 17 24 / 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .search { display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 48px; border-radius: 12px; background: var(--well); border: 1px solid var(--line); color: var(--muted); }
-  .search:focus-within { border-color: var(--ice); }
-  .search input { flex: 1; background: none; border: 0; outline: 0; color: var(--text); font: 16px var(--body); min-height: 46px; }
-  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .chips .chip { flex: none; }
-  .count { margin: 24px 0 14px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
-  .cards :global(.card[hidden]) { display: none; }
-  .empty { padding: 40px; text-align: center; }
-  .foot { margin-top: 40px; max-width: 80ch; }
-  @media (max-width: 700px) { .filters { position: static; } }
-</style>
-
 <script>
   const q = document.getElementById('q') as HTMLInputElement;
-  const cards = [...document.querySelectorAll<HTMLElement>('#cards .card')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#cards .pack-card')];
   const n = document.getElementById('n')!;
   const empty = document.getElementById('empty')!;
   const url = new URL(location.href);
@@ -128,7 +90,7 @@ import { community, presets, games, kinds, creators, swaps, iconFor } from '../.
   q.value = url.searchParams.get('q') ?? '';
 
   function press(attr: string, value: string) {
-    document.querySelectorAll<HTMLButtonElement>(`.chip[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === value)));
+    document.querySelectorAll<HTMLButtonElement>(`button[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === value)));
   }
   function apply() {
     const text = q.value.trim().toLowerCase();
@@ -145,8 +107,8 @@ import { community, presets, games, kinds, creators, swaps, iconFor } from '../.
     for (const [k, v] of [['game', game], ['kind', kind], ['q', q.value.trim()]]) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
     history.replaceState(null, '', u);
   }
-  document.querySelectorAll<HTMLButtonElement>('.chip[data-game]').forEach((b) => b.addEventListener('click', () => { game = b.dataset.game!; apply(); }));
-  document.querySelectorAll<HTMLButtonElement>('.chip[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind!; apply(); }));
+  document.querySelectorAll<HTMLButtonElement>('button[data-game]').forEach((b) => b.addEventListener('click', () => { game = b.dataset.game!; apply(); }));
+  document.querySelectorAll<HTMLButtonElement>('button[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind!; apply(); }));
   q.addEventListener('input', apply);
 
   const grid = document.getElementById('cards')!;
@@ -162,10 +124,10 @@ import { community, presets, games, kinds, creators, swaps, iconFor } from '../.
     [...cards].sort(by[sort.value]).forEach((c) => grid.append(c));
   });
 
-  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.tab')];
+  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
   function show(id: string) {
     for (const t of tabs) t.setAttribute('aria-selected', String(t.dataset.tab === id));
-    document.querySelectorAll<HTMLElement>('.panel').forEach((p) => (p.hidden = p.id !== id));
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.id !== id));
   }
   tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); show(t.dataset.tab!); history.replaceState(null, '', `${location.search}#${t.dataset.tab}`); }));
   if (location.hash === '#in-app') show('in-app');

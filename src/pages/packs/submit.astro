@@ -1,52 +1,44 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
 const form = 'https://github.com/fleasion/fleasion.github.io/issues/new?template=submit-pack.yml';
 const steps = [
   ['Put your config on GitHub', 'Upload your .json config to a GitHub repository or a gist. Any extra files it uses (OBJ models, images) can go in the same repository.'],
   ['Take a screenshot', 'One in-game shot showing what your pack changes, ideally 1920×1080.'],
   ['Fill in the form', 'Name, game, a short description, the config link, and drag your screenshot in.'],
-  ['Automatic review', 'A bot checks the config and image and adds the pack within a few minutes. If something needs fixing, it comments on the issue.'],
+  ['Automatic checks', 'Within a few minutes a bot checks the config and image and comments on the issue. If something needs fixing, edit the issue and it checks again.'],
+  ['Contributor approval', 'A Fleasion contributor reviews the pack and approves it. The pack then goes live in the gallery and the issue is closed.'],
+];
+const rules = [
+  'Configs are Fleasion JSON only. Never link programs or ask people to run anything.',
+  'Safe for work. No adult, hateful or shocking content.',
+  'Your own work, or credit the people whose work you used.',
+  'The screenshot shows the pack honestly.',
 ];
 ---
-<Base title="Submit a pack" description="Add your Fleasion texture pack, sky, skin or sound config to the community gallery. Free, open to everyone, live in minutes.">
-  <section class="band tight">
-    <div class="wrap grid2">
+<Base title="Submit a pack" description="Add your Fleasion texture pack, sky, skin or sound config to the community gallery. Open to anyone with a GitHub account; a contributor approves each pack.">
+  <section class="band-tight">
+    <div class="wrap grid items-start gap-[clamp(24px,5vw,72px)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <div>
-        <a class="back" href="/packs/"><span aria-hidden="true">←</span> All packs</a>
+        <a class="nav-link mb-5 inline-block" href="/packs/"><span aria-hidden="true">←</span> All packs</a>
         <h1>Submit a pack</h1>
-        <p class="lede">Anyone with a GitHub account can add a pack to the gallery.</p>
-        <a class="btn primary big" href={form}><Icon name="github" />Submit on GitHub</a>
-        <ol class="steps">
-          {steps.map(([t, d]) => <li><div><h3>{t}</h3><p>{d}</p></div></li>)}
+        <p class="lede">Anyone with a GitHub account can submit a pack. Each one is checked automatically, then approved by a contributor before it appears in the gallery.</p>
+        <a class="btn-primary-lg" href={form}><span class="i-simple-icons-github size-5" />Submit on GitHub</a>
+        <ol class="mt-10 grid gap-5.5">
+          {steps.map(([t, d], i) => (
+            <li class="grid grid-cols-[40px_minmax(0,1fr)] gap-3.5">
+              <span class="num size-9 rounded-[10px] text-base font-bold">{i + 1}</span>
+              <div><h3 class="mb-0.5">{t}</h3><p class="m-0 text-muted">{d}</p></div>
+            </li>
+          ))}
         </ol>
       </div>
-      <aside class="rules glass">
-        <h2>Rules</h2>
-        <ul>
-          <li><Icon name="check" size={18} />Configs are Fleasion JSON only. Never link programs or ask people to run anything.</li>
-          <li><Icon name="check" size={18} />Safe for work. No adult, hateful or shocking content.</li>
-          <li><Icon name="check" size={18} />Your own work, or credit the people whose work you used.</li>
-          <li><Icon name="check" size={18} />The screenshot shows the pack honestly.</li>
+      <aside class="glass p-6.5 lg:(sticky top-24)">
+        <h2 class="text-[22px]">Rules</h2>
+        <ul class="mb-4.5 grid gap-3">
+          {rules.map((r) => <li class="grid grid-cols-[18px_minmax(0,1fr)] gap-2.5 text-muted"><span class="i-lucide-check mt-1 size-4.5 text-mint" />{r}</li>)}
         </ul>
-        <p class="small">Packs that break the rules are removed, and anyone can <a href="https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml">report a pack</a>. To update yours, edit your original issue and reopen it.</p>
+        <p class="small">Packs that break the rules are removed, and anyone can <a href="https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml">report a pack</a>. To update yours, edit your original issue and reopen it; a contributor approves the change again.</p>
       </aside>
     </div>
   </section>
 </Base>
-
-<style>
-  .grid2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
-  .back { color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 20px; }
-  .steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 22px; counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
-  .steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line-strong); font-weight: 700; }
-  .steps h3 { margin-bottom: 2px; }
-  .steps p { color: var(--muted); margin: 0; }
-  .rules { padding: 26px; position: sticky; top: 96px; }
-  .rules h2 { font-size: 22px; }
-  .rules ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 12px; }
-  .rules li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; color: var(--muted); }
-  .rules li :global(svg) { color: var(--mint); margin-top: 3px; }
-  @media (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } .rules { position: static; } }
-</style>

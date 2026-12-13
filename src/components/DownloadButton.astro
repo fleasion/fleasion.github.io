@@ -1,7 +1,6 @@
 ---
 // Download button that picks the visitor's platform. Renders Windows first (88% of downloads),
 // then a small script swaps in macOS or Linux when it detects them.
-import Icon from './Icon.astro';
 import { latest, byPlatform, mb, platformLabel } from '../lib/releases';
 const rel = await latest();
 const files = byPlatform(rel);
@@ -9,33 +8,26 @@ const order = ['windows', 'macos', 'linux'] as const;
 const data = Object.fromEntries(order.filter((p) => files[p]).map((p) => [p, { url: files[p]!.url, size: mb(files[p]!.size) }]));
 const { big = true } = Astro.props;
 ---
-<div class="dlb" data-files={JSON.stringify(data)} data-version={rel.tag}>
-  <a class={`btn primary ${big ? 'big' : ''}`} href={files.windows?.url ?? '/download/'} data-main>
-    <span data-icon="windows"><Icon name="windows" /></span>
-    <span data-icon="macos" hidden><Icon name="apple" /></span>
-    <span data-icon="linux" hidden><Icon name="linux" /></span>
+<div class="grid justify-items-start gap-2.5" data-dlb data-files={JSON.stringify(data)} data-version={rel.tag}>
+  <a class={big ? 'btn-primary-lg' : 'btn-primary'} href={files.windows?.url ?? '/download/'} data-main>
+    <span class="i-simple-icons-windows size-5" data-icon="windows" />
+    <span class="i-simple-icons-apple size-5" data-icon="macos" hidden />
+    <span class="i-simple-icons-linux size-5" data-icon="linux" hidden />
     <span data-label>Download {rel.tag} for Windows</span>
   </a>
-  <p class="small sub">
+  <p class="small m-0 [&_a]:nav-link [&_a]:underline">
     <span data-size>{files.windows ? mb(files.windows.size) : ''}</span> ·
-    {order.filter((p) => files[p]).map((p, i) => <>{i > 0 && ' · '}<a href={files[p]!.url} data-alt={p}>{platformLabel[p]}</a></>)}
+    {order.filter((p) => files[p]).map((p, i) => <>{i > 0 && ' · '}<a href={files[p]!.url}>{platformLabel[p]}</a></>)}
     · <a href="/download/">checksums</a>
   </p>
 </div>
-
-<style>
-  .dlb { display: grid; gap: 10px; justify-items: start; }
-  .sub { margin: 0; }
-  .sub a { color: var(--muted); }
-  .sub a:hover { color: var(--text); }
-</style>
 
 <script>
   const names = { windows: 'Windows', macos: 'macOS', linux: 'Linux' } as const;
   type P = keyof typeof names;
   const ua = navigator.userAgent;
   const p: P = /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua) ? 'macos' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : 'windows';
-  for (const box of document.querySelectorAll<HTMLElement>('.dlb')) {
+  for (const box of document.querySelectorAll<HTMLElement>('[data-dlb]')) {
     const files = JSON.parse(box.dataset.files ?? '{}');
     const f = files[p];
     if (!f || p === 'windows') continue;

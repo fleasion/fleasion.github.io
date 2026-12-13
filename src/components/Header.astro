@@ -1,6 +1,5 @@
 ---
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
 import site from '../data/site.json';
 const path = Astro.url.pathname;
 const nav = [
@@ -11,49 +10,26 @@ const nav = [
 ];
 const here = (href: string) => path.startsWith(href);
 ---
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Fleasion home"><Logo size={34} /><span>Fleasion</span></a>
-    <nav aria-label="Main">
-      {nav.map(([href, label]) => <a href={href} aria-current={here(href) ? 'page' : undefined}>{label}</a>)}
+<header class="sticky top-0 z-50 border-b border-line bg-page/78 backdrop-blur-[18px] backdrop-saturate-140">
+  <div class="wrap flex min-h-17 items-center gap-7">
+    <a class="flex items-center gap-2.5 font-display text-xl font-extrabold leading-none text-fg no-underline [font-stretch:112%] hover:text-fg" href="/" aria-label="Fleasion home"><Logo size={34} /><span>Fleasion</span></a>
+    <nav class="hidden gap-1 lg:flex" aria-label="Main">
+      {nav.map(([href, label]) => (
+        <a class="rounded-[10px] px-3 py-2 text-[15px] font-medium text-muted no-underline hover:(bg-fg/6 text-fg) aria-[current=page]:(bg-fg/6 text-fg)" href={href} aria-current={here(href) ? 'page' : undefined}>{label}</a>
+      ))}
     </nav>
-    <div class="end">
-      <a class="ico" href={site.discord} aria-label="Discord"><Icon name="discord" /></a>
-      <a class="ico" href={site.repo} aria-label="GitHub"><Icon name="github" /></a>
-      <a class="btn primary dl" href="/download/"><Icon name="download" size={18} />Download</a>
-      <details class="more">
-        <summary aria-label="Menu"><Icon name="menu" /></summary>
-        <div class="sheet glass">
-          {nav.map(([href, label]) => <a href={href}>{label}</a>)}
-          <a href="/download/">Download</a>
-          <a href={site.discord}>Discord</a>
-          <a href={site.repo}>GitHub</a>
+    <div class="ml-auto flex items-center gap-1.5">
+      <a class="icon-btn hidden lg:grid" href={site.discord} aria-label="Discord"><span class="i-simple-icons-discord size-5" /></a>
+      <a class="icon-btn hidden lg:grid" href={site.repo} aria-label="GitHub"><span class="i-simple-icons-github size-5" /></a>
+      <a class="btn-primary-sm ml-1.5 hidden xs:inline-flex" href="/download/"><span class="i-lucide-download size-4.5" />Download</a>
+      <details class="group relative lg:hidden">
+        <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-xl text-fg [&::-webkit-details-marker]:hidden" aria-label="Menu"><span class="i-lucide-menu size-5.5 group-open:i-lucide-x" /></summary>
+        <div class="glass absolute right-0 top-13 grid w-55 bg-popup p-2">
+          {[...nav, ['/download/', 'Download'], [site.discord, 'Discord'], [site.repo, 'GitHub']].map(([href, label]) => (
+            <a class="rounded-[10px] px-3.5 py-3 text-fg no-underline hover:(bg-fg/6 text-fg)" href={href}>{label}</a>
+          ))}
         </div>
       </details>
     </div>
   </div>
 </header>
-
-<style>
-  .top { position: sticky; top: 0; z-index: 50; background: rgb(11 12 18 / 0.78); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; gap: 28px; min-height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 800 20px/1 var(--display); font-stretch: 112%; }
-  nav { display: flex; gap: 4px; }
-  nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; padding: 8px 12px; border-radius: 10px; }
-  nav a:hover, nav a[aria-current] { color: var(--text); background: rgb(245 247 251 / 0.06); }
-  .end { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-  .ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--muted); }
-  .ico:hover { color: var(--text); background: rgb(245 247 251 / 0.06); }
-  .dl { min-height: 42px; padding: 0 16px; margin-left: 6px; font-size: 15px; }
-  .more { display: none; position: relative; }
-  .more summary { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; cursor: pointer; color: var(--text); }
-  .more summary::-webkit-details-marker { display: none; }
-  .sheet { position: absolute; right: 0; top: 52px; width: 220px; padding: 8px; display: grid; background: var(--popup); }
-  .sheet a { color: var(--text); text-decoration: none; padding: 12px 14px; border-radius: 10px; }
-  .sheet a:hover { background: rgb(245 247 251 / 0.06); }
-  @media (max-width: 900px) {
-    nav, .ico { display: none; }
-    .more { display: block; }
-  }
-  @media (max-width: 420px) { .dl { display: none; } }
-</style>

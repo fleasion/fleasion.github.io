@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 
 const areas = [
-  ['image', 'texture', 'KTX, KTX2 and ordinary images in, PNG out. Resolves TexturePacks into colour, normal, metalness and roughness maps, and writes RGBA8 KTX2 with Roblox-style mip chains.'],
-  ['cube', 'mesh', 'Reads every Roblox FileMesh version, writes v2, converts to and from Wavefront OBJ, and exports skinned meshes as binary glTF.'],
-  ['box', 'csg', 'Unions and other SolidModels, converted to and from meshes.'],
-  ['film', 'animation', 'Keyframes and curves, playback, and retargeting onto R6 and R15 rigs.'],
-  ['file', 'rbx', 'Roblox places and models in binary (.rbxl, .rbxm) and XML (.rbxlx, .rbxmx). Read and edit them without opening Studio.'],
-  ['bolt', 'compression', 'LZ4, Zstandard and gzip as Roblox uses them, all in pure Rust.'],
+  ['i-lucide-image', 'texture', 'KTX, KTX2 and ordinary images in, PNG out. Resolves TexturePacks into colour, normal, metalness and roughness maps, and writes RGBA8 KTX2 with Roblox-style mip chains.'],
+  ['i-lucide-box', 'mesh', 'Reads every Roblox FileMesh version, writes v2, converts to and from Wavefront OBJ, and exports skinned meshes as binary glTF.'],
+  ['i-lucide-shapes', 'csg', 'Unions and other SolidModels, converted to and from meshes.'],
+  ['i-lucide-film', 'animation', 'Keyframes and curves, playback, and retargeting onto R6 and R15 rigs.'],
+  ['i-lucide-file-code', 'rbx', 'Roblox places and models in binary (.rbxl, .rbxm) and XML (.rbxlx, .rbxmx). Read and edit them without opening Studio.'],
+  ['i-lucide-archive', 'compression', 'LZ4, Zstandard and gzip as Roblox uses them, all in pure Rust.'],
 ] as const;
 const points = [
   ['Byte-for-byte verified', 'Conversions are checked against the original data, byte for byte.'],
@@ -26,102 +25,73 @@ const ideas = [
 ];
 ---
 <Base title="libfleasion" description="libfleasion is Fleasion's conversion engine as a standalone Rust library with Python bindings: Roblox textures, meshes, CSG, animations and place files, verified byte for byte.">
-  <section class="band hero">
-    <div class="wrap grid2">
+  <section class="band glow-lib">
+    <div class="wrap grid items-center gap-[clamp(28px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div>
-        <h1>libfleasion</h1>
+        <h1 class="font-mono font-bold tracking-[-0.03em] [font-stretch:100%]">libfleasion</h1>
         <p class="lede">A Rust library with Python bindings that reads, converts and writes Roblox textures, meshes, CSG, animations and place files, and verifies every output byte for byte.</p>
-        <div class="btns">
-          <a class="btn primary" href={`${site.repo}/tree/main/libfleasion`}><Icon name="github" />View the source</a>
-          <a class="btn" href={site.discord}><Icon name="discord" />Discord</a>
+        <div class="mt-6.5 flex flex-wrap gap-2.5">
+          <a class="btn-primary" href={`${site.repo}/tree/main/libfleasion`}><span class="i-simple-icons-github size-5" />View the source</a>
+          <a class="btn" href={site.discord}><span class="i-simple-icons-discord size-5" />Discord</a>
         </div>
       </div>
-      <div class="code">
-        <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="py" type="button">Mesh to OBJ</button>
-          <button role="tab" aria-selected="false" data-tab="mesh" type="button">OBJ to mesh</button>
+      <div data-code>
+        <div class="flex gap-0.5" role="tablist">
+          <button class="rounded-t-[10px] border border-b-0 border-line bg-transparent px-4 py-2.5 min-h-10 text-sm font-medium text-muted cursor-pointer aria-selected:(bg-[#05060a] text-fg)" role="tab" aria-selected="true" data-tab="py" type="button">Mesh to OBJ</button>
+          <button class="rounded-t-[10px] border border-b-0 border-line bg-transparent px-4 py-2.5 min-h-10 text-sm font-medium text-muted cursor-pointer aria-selected:(bg-[#05060a] text-fg)" role="tab" aria-selected="false" data-tab="mesh" type="button">OBJ to mesh</button>
         </div>
-<pre data-panel="py"><code><span class="c"># Turn a Roblox mesh into an OBJ for Blender</span>
-<span class="k">from</span> libfleasion.mesh <span class="k">import</span> Mesh
+<pre class="!rounded-tl-none !bg-[#05060a] !px-6.5 !py-6 !text-[15px] shadow-[0_30px_60px_-30px_#000]" data-panel="py"><code><span class="syn-c"># Turn a Roblox mesh into an OBJ for Blender</span>
+<span class="syn-k">from</span> libfleasion.mesh <span class="syn-k">import</span> Mesh
 
-mesh = Mesh.read(<span class="s">"sword.mesh"</span>)
-mesh.to_obj(out=<span class="s">"sword.obj"</span>)</code></pre>
-<pre data-panel="mesh" hidden><code><span class="c"># And back again: OBJ to Roblox mesh v2</span>
-<span class="k">from</span> libfleasion.mesh <span class="k">import</span> Mesh
+mesh = Mesh.read(<span class="syn-s">"sword.mesh"</span>)
+mesh.to_obj(out=<span class="syn-s">"sword.obj"</span>)</code></pre>
+<pre class="!rounded-tl-none !bg-[#05060a] !px-6.5 !py-6 !text-[15px] shadow-[0_30px_60px_-30px_#000]" data-panel="mesh" hidden><code><span class="syn-c"># And back again: OBJ to Roblox mesh v2</span>
+<span class="syn-k">from</span> libfleasion.mesh <span class="syn-k">import</span> Mesh
 
-obj = open(<span class="s">"sword.obj"</span>).read()
-Mesh.from_obj(obj).to_v2(out=<span class="s">"sword.mesh"</span>)</code></pre>
-        <p class="small">API shown as of the v2.5.0 code and may change before a packaged release.</p>
+obj = open(<span class="syn-s">"sword.obj"</span>).read()
+Mesh.from_obj(obj).to_v2(out=<span class="syn-s">"sword.mesh"</span>)</code></pre>
+        <p class="small mt-3">API shown as of the v2.5.0 code and may change before a packaged release.</p>
       </div>
     </div>
   </section>
 
-  <section class="band tight pts">
-    <div class="wrap row">
-      {points.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
+  <section class="band-tight band-well">
+    <div class="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {points.map(([t, d]) => <div><h3 class="mb-1.5">{t}</h3><p class="m-0 text-[15px] text-muted">{d}</p></div>)}
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
       <h2>Modules</h2>
-      <div class="areas">
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {areas.map(([icon, name, d]) => (
-          <div class="area glass">
-            <div class="ah"><Icon name={icon} size={22} /><code>libfleasion.{name}</code></div>
-            <p>{d}</p>
+          <div class="glass p-5.5">
+            <div class="mb-3 flex items-center gap-2.5"><span class={`${icon} size-5.5 text-ice`} /><code class="!border-0 !bg-transparent !p-0 text-[15px] text-fg">libfleasion.{name}</code></div>
+            <p class="m-0 text-[15px] text-muted">{d}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="band tight alt">
-    <div class="wrap grid2">
+  <section class="band-tight band-alt">
+    <div class="wrap grid items-center gap-[clamp(28px,5vw,72px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div>
         <h2>Example uses</h2>
-        <ul class="ideas">{ideas.map((i) => <li><Icon name="arrow" size={18} />{i}</li>)}</ul>
+        <ul class="grid gap-3">{ideas.map((i) => <li class="grid grid-cols-[18px_minmax(0,1fr)] gap-3 text-muted"><span class="i-lucide-arrow-right mt-1 size-4.5 text-ice" />{i}</li>)}</ul>
       </div>
-      <div class="glass cta">
+      <div class="glass p-7">
         <h3>Contributing</h3>
-        <p class="muted">libfleasion lives in the <code>libfleasion/</code> folder of the Fleasion repository. It builds with Cargo for Rust, or with maturin for the Python package. Pull requests are welcome.</p>
-        <a class="btn" href={`${site.repo}/blob/main/CONTRIBUTING.md`}>Contributing guide<Icon name="arrow" /></a>
+        <p class="text-muted">libfleasion lives in the <code>libfleasion/</code> folder of the Fleasion repository. It builds with Cargo for Rust, or with maturin for the Python package. Pull requests are welcome.</p>
+        <a class="btn" href={`${site.repo}/blob/main/CONTRIBUTING.md`}>Contributing guide<span class="i-lucide-arrow-right size-5" /></a>
       </div>
     </div>
   </section>
 </Base>
 
-<style>
-  .hero { background: radial-gradient(60% 80% at 90% 0%, rgb(199 162 255 / 0.12), transparent 70%), radial-gradient(50% 60% at 0% 100%, rgb(138 180 255 / 0.08), transparent 70%); }
-  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-  h1 { font-family: var(--mono); font-stretch: 100%; font-weight: 700; letter-spacing: -0.03em; }
-  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
-  .code pre { background: #05060a; padding: 24px 26px; font-size: 15px; box-shadow: 0 30px 60px -30px #000; border-top-left-radius: 0; }
-  .tabs { display: flex; gap: 2px; }
-  .tabs button { font: 500 14px var(--body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-bottom: 0; padding: 10px 16px; border-radius: 10px 10px 0 0; cursor: pointer; min-height: 40px; }
-  .tabs button[aria-selected='true'] { background: #05060a; color: var(--text); }
-  .c { color: var(--faint); } .k { color: #c7a2ff; } .s { color: var(--mint); }
-  .pts { border-block: 1px solid var(--line); background: var(--well); }
-  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-  .row h3 { margin-bottom: 6px; }
-  .row p { color: var(--muted); margin: 0; font-size: 15px; }
-  .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
-  .area { padding: 22px; }
-  .ah { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .ah :global(svg) { color: var(--ice); }
-  .ah code { font-size: 15px; background: none; border: 0; padding: 0; color: var(--text); }
-  .area p { color: var(--muted); margin: 0; font-size: 15px; }
-  .alt { background: var(--surface); border-block: 1px solid var(--line); }
-  .ideas { list-style: none; padding: 0; display: grid; gap: 12px; }
-  .ideas li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; color: var(--muted); }
-  .ideas :global(svg) { color: var(--ice); margin-top: 3px; }
-  .cta { padding: 28px; }
-  @media (max-width: 960px) { .grid2 { grid-template-columns: minmax(0, 1fr); } .row, .areas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  @media (max-width: 600px) { .row, .areas { grid-template-columns: minmax(0, 1fr); } }
-</style>
-
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-code] [role=tab]');
   tabs.forEach((t) => t.addEventListener('click', () => {
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b === t)));
     document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.tab));

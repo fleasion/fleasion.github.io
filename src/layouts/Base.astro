@@ -1,7 +1,6 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource-variable/archivo/wdth.css';
-import '../styles/global.css';
 import StatusBar from '../components/StatusBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -35,7 +34,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   </head>
   <body>
-    <a class="sr skip" href="#main">Skip to content</a>
+    <a class="sr-only focus:(not-sr-only fixed left-3 top-3 z-100 rounded-[10px] bg-ice px-3.5 py-2.5 text-on-ice)" href="#main">Skip to content</a>
     <StatusBar />
     <Header />
     <main id="main"><slot /></main>
@@ -43,6 +42,3 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
   </body>
 </html>
 
-<style>
-  .skip:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; clip: auto; z-index: 100; background: var(--ice); color: var(--on-ice); padding: 10px 14px; border-radius: 10px; }
-</style>

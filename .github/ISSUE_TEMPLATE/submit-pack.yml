@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Fill this in and a bot checks your pack and adds it to the gallery within a few minutes. If something's wrong it'll comment here, and you can edit this issue to try again.
+        Fill this in and a bot checks the config and screenshot within a few minutes. If something needs fixing it comments here, and you can edit this issue to try again. Once the checks pass, a Fleasion contributor reviews the pack and approves it, and it then goes live in the gallery.
   - type: input
     id: name
     attributes:

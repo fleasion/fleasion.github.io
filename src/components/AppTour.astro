@@ -6,84 +6,65 @@ import image from '../assets/app/scraper-image.png';
 import anim from '../assets/app/scraper-anim.png';
 import solid from '../assets/app/scraper-solid.png';
 import mods from '../assets/app/modifications.png';
-import Icon from './Icon.astro';
 
 const views = [
-  { id: 'mesh', icon: 'cube', label: '3D meshes', title: 'Meshes', text: 'Fleasion records each asset the game downloads. Meshes open in a 3D viewer with vertex and face counts.', img: mesh },
-  { id: 'solid', icon: 'box', label: 'Unions', title: 'Unions', text: 'SolidModels (CSG unions) open in the same viewer.', img: solid },
-  { id: 'image', icon: 'image', label: 'Textures', title: 'Textures', text: 'Images preview at full size, and their IDs can be copied into a rule.', img: image },
-  { id: 'anim', icon: 'film', label: 'Animations', title: 'Animations', text: 'Animations play back on a standard rig with a timeline.', img: anim },
-  { id: 'mods', icon: 'palette', label: 'Skyboxes', title: 'Skyboxes', text: 'The default sky faces and Roblox\'s built-in textures can be replaced from one page.', img: mods },
+  { id: 'mesh', icon: 'i-lucide-box', title: 'Meshes', text: 'Fleasion records each asset the game downloads. Meshes open in a 3D viewer with vertex and face counts.', img: mesh },
+  { id: 'solid', icon: 'i-lucide-shapes', title: 'Unions', text: 'SolidModels (CSG unions) open in the same viewer.', img: solid },
+  { id: 'image', icon: 'i-lucide-image', title: 'Textures', text: 'Images preview at full size, and their IDs can be copied into a rule.', img: image },
+  { id: 'anim', icon: 'i-lucide-film', title: 'Animations', text: 'Animations play back on a standard rig with a timeline.', img: anim },
+  { id: 'mods', icon: 'i-lucide-palette', title: 'Skyboxes', text: 'The default sky faces and Roblox\'s built-in textures can be replaced from one page.', img: mods },
 ] as const;
 ---
-<div class="tour" data-tour>
-  <div class="side" role="tablist" aria-label="Fleasion features">
+<div class="mt-8 grid items-start gap-[clamp(20px,3vw,48px)] lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.6fr)]" data-tour>
+  <div class="no-scrollbar grid auto-cols-max grid-flow-col gap-1.5 overflow-x-auto lg:(grid-flow-row auto-cols-auto overflow-visible)" role="tablist" aria-label="Fleasion features">
     {views.map((v, i) => (
-      <button type="button" role="tab" id={`tab-${v.id}`} aria-controls={`view-${v.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}>
-        <Icon name={v.icon} size={20} />
-        <span><b>{v.title}</b><small>{v.text}</small></span>
-        <i class="bar" />
+      <button type="button" role="tab" id={`tab-${v.id}`} aria-controls={`view-${v.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}
+        class="group relative grid cursor-pointer grid-cols-[20px_auto] gap-3.5 overflow-hidden rounded-[14px] border border-transparent bg-transparent px-3.5 py-2.5 text-left text-muted hover:bg-fg/3 aria-selected:(border-line bg-surface text-fg) lg:(grid-cols-[22px_minmax(0,1fr)] px-4.5 py-4)">
+        <span class={`${v.icon} mt-0.5 size-5 text-faint group-aria-selected:text-ice`} />
+        <span>
+          <b class="block text-base">{v.title}</b>
+          <small class="mt-1 hidden text-sm leading-normal text-muted lg:group-aria-selected:block">{v.text}</small>
+        </span>
+        <i class="absolute bottom-0 left-0 h-0.5 w-0 bg-ice" data-bar />
       </button>
     ))}
   </div>
-  <div class="window">
-    <div class="chrome"><span /><span /><span /><em>Fleasion</em></div>
-    <div class="screens">
+  <div class="overflow-hidden rounded-2xl border border-line-strong bg-[#0d0e14] shadow-[0_40px_80px_-40px_#000,0_0_0_1px_rgb(0_0_0/0.4)]">
+    <div class="flex items-center gap-1.75 border-b border-line px-3.5 py-2.5">
+      <span class="size-2.75 rounded-full bg-[#2a2c38]" /><span class="size-2.75 rounded-full bg-[#2a2c38]" /><span class="size-2.75 rounded-full bg-[#2a2c38]" />
+      <span class="ml-2 text-[13px] text-faint">Fleasion</span>
+    </div>
+    <div class="grid">
       {views.map((v, i) => (
-        <div class="screen" role="tabpanel" id={`view-${v.id}`} aria-labelledby={`tab-${v.id}`} data-on={i === 0 ? 'true' : 'false'}>
-          <Image src={v.img} alt={`Fleasion: ${v.title.toLowerCase()}`} widths={[640, 1020]} sizes="(max-width: 1000px) 100vw, 900px" loading="lazy" />
+        <div class="pointer-events-none opacity-0 transition-opacity duration-350 [grid-area:1/1] data-[on=true]:(pointer-events-auto opacity-100)" role="tabpanel" id={`view-${v.id}`} aria-labelledby={`tab-${v.id}`} data-on={i === 0 ? 'true' : 'false'}>
+          <Image class="h-auto w-full" src={v.img} alt={`Fleasion: ${v.title.toLowerCase()}`} widths={[640, 1020]} sizes="(max-width: 1000px) 100vw, 900px" loading="lazy" />
         </div>
       ))}
     </div>
-    <p class="cap small">Screenshots from Fleasion 2.4. The interface changes in v2.5.0.</p>
+    <p class="small m-0 border-t border-line px-3.5 py-2.5">Screenshots from Fleasion 2.4. The interface changes in v2.5.0.</p>
   </div>
 </div>
-
-<style>
-  .tour { display: grid; grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.6fr); gap: clamp(20px, 3vw, 48px); align-items: start; margin-top: 32px; }
-  .side { display: grid; gap: 6px; }
-  .side button { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; text-align: left; padding: 16px 18px; border-radius: 14px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; font: inherit; overflow: hidden; }
-  .side button:hover { background: rgb(245 247 251 / 0.03); }
-  .side button[aria-selected='true'] { background: var(--surface); border-color: var(--line); color: var(--text); }
-  .side button :global(svg) { margin-top: 2px; color: var(--faint); }
-  .side button[aria-selected='true'] :global(svg) { color: var(--ice); }
-  .side b { display: block; font-size: 16px; color: inherit; }
-  .side small { display: none; font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-  .side button[aria-selected='true'] small { display: block; }
-  .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--ice); }
-  .tour.auto .side button[aria-selected='true'] .bar { animation: fill 6s linear forwards; }
-  @keyframes fill { to { width: 100%; } }
-  .window { border-radius: 16px; border: 1px solid var(--line-strong); background: #0d0e14; box-shadow: 0 40px 80px -40px #000, 0 0 0 1px rgb(0 0 0 / 0.4); overflow: hidden; }
-  .chrome { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-  .chrome span { width: 11px; height: 11px; border-radius: 50%; background: #2a2c38; }
-  .chrome em { font-style: normal; font-size: 13px; color: var(--faint); margin-left: 8px; }
-  .screens { display: grid; }
-  .screen { grid-area: 1 / 1; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
-  .screen[data-on='true'] { opacity: 1; pointer-events: auto; }
-  .screen :global(img) { width: 100%; height: auto; }
-  .cap { margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); }
-  @media (max-width: 900px) {
-    .tour { grid-template-columns: minmax(0, 1fr); }
-    .side { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; }
-    .side button { grid-template-columns: 20px auto; padding: 10px 14px; }
-    .side button small { display: none !important; }
-  }
-  @media (prefers-reduced-motion: reduce) { .screen { transition: none; } .tour.auto .bar { animation: none; } }
-</style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-tour]').forEach((tour) => {
     const tabs = [...tour.querySelectorAll<HTMLButtonElement>('[role=tab]')];
-    const screens = [...tour.querySelectorAll<HTMLElement>('.screen')];
+    const screens = [...tour.querySelectorAll<HTMLElement>('[role=tabpanel]')];
     let i = 0;
     let timer: number | undefined;
+    // Progress line under the selected tab while the tour cycles on its own
+    const progress = () => tabs.forEach((t, k) => {
+      const bar = t.querySelector<HTMLElement>('[data-bar]')!;
+      bar.style.animation = 'none'; void bar.offsetWidth;
+      bar.style.animation = timer && k === i ? 'fill 6s linear forwards' : 'none';
+    });
     const show = (n: number, focus = false) => {
       i = (n + tabs.length) % tabs.length;
       tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
       screens.forEach((s, k) => (s.dataset.on = String(k === i)));
+      progress();
       if (focus) tabs[i].focus();
     };
-    const stop = () => { clearInterval(timer); tour.classList.remove('auto'); };
+    const stop = () => { clearInterval(timer); timer = undefined; progress(); };
     tabs.forEach((t, k) => t.addEventListener('click', () => { stop(); show(k); }));
     tour.querySelector('[role=tablist]')!.addEventListener('keydown', (e) => {
       const k = (e as KeyboardEvent).key;
@@ -93,7 +74,7 @@ const views = [
     // Cycle through the views while the tour is on screen, until someone clicks
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const io = new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !timer) { tour.classList.add('auto'); timer = window.setInterval(() => { show(i + 1); tour.classList.remove('auto'); void tour.offsetWidth; tour.classList.add('auto'); }, 6000); }
+        if (e.isIntersecting && !timer) { timer = window.setInterval(() => show(i + 1), 6000); progress(); }
       }, { threshold: 0.4 });
       io.observe(tour);
       tour.addEventListener('pointerdown', () => { stop(); io.disconnect(); }, { once: true });

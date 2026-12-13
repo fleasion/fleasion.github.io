@@ -6,40 +6,23 @@ const shot = imageFor(pack);
 const banner = shot ? undefined : bannerFor(pack);
 const icon = iconFor(pack);
 const load = eager ? 'eager' : 'lazy';
+const pill = 'rounded-full border border-white/12 bg-page/60 px-2.25 py-0.75 text-xs font-semibold text-fg backdrop-blur-[6px]';
 ---
-<a class="card" href={`/packs/${pack.id}/`} data-game={pack.game} data-kind={pack.kind.join('|')} data-rules={pack.rules ?? 0} data-added={pack.added} data-text={`${pack.title} ${pack.game} ${pack.creator} ${pack.kind.join(' ')}`.toLowerCase()}>
-  <div class={`pic ${shot ? '' : 'art'}`}>
-    {shot && <Image src={shot} alt="" widths={[360, 640]} sizes="(max-width: 700px) 100vw, 420px" loading={load} />}
-    {banner && <Image src={banner} alt="" width={480} class="bg" loading={load} />}
+<a class="pack-card tile group flex flex-col overflow-hidden text-fg no-underline transition duration-200 hover:(-translate-y-0.75 border-ice/40 text-fg shadow-[0_18px_40px_-24px_rgb(138_180_255/0.5)])" href={`/packs/${pack.id}/`} data-game={pack.game} data-kind={pack.kind.join('|')} data-rules={pack.rules ?? 0} data-added={pack.added} data-text={`${pack.title} ${pack.game} ${pack.creator} ${pack.kind.join(' ')}`.toLowerCase()}>
+  <div class="relative aspect-video overflow-hidden bg-raised">
+    {shot && <Image class="size-full object-cover transition-transform duration-400 group-hover:scale-104" src={shot} alt="" widths={[360, 640]} sizes="(max-width: 700px) 100vw, 420px" loading={load} />}
+    {banner && <Image class="size-full object-cover blur-[1px] brightness-45 saturate-85 transition-transform duration-400 group-hover:scale-104" src={banner} alt="" width={480} loading={load} />}
     {!shot && (
-      <div class="over">
-        {icon && <Image src={icon} alt="" width={64} height={64} loading={load} />}
-        <div class="kinds">{pack.kind.map((k) => <span>{k}</span>)}</div>
+      <div class="fade-card absolute inset-0 flex items-end gap-3 p-3.5">
+        {icon && <Image class="size-14 rounded-[14px] border border-white/12 shadow-[0_10px_24px_-8px_#000]" src={icon} alt="" width={64} height={64} loading={load} />}
+        <div class="flex flex-wrap gap-1.5">{pack.kind.map((k) => <span class={pill}>{k}</span>)}</div>
       </div>
     )}
-    {pack.rules && pack.rules > 1 && <span class="swaps">{pack.rules.toLocaleString('en-GB')} swaps</span>}
+    {pack.rules && pack.rules > 1 && <span class="absolute right-2.5 top-2.5 rounded-full bg-page/75 px-2.5 py-1 text-xs font-semibold text-ice backdrop-blur-[8px]">{pack.rules.toLocaleString('en-GB')} swaps</span>}
   </div>
-  <div class="meta">
-    <h3>{pack.title}</h3>
-    <p>{pack.game} · {pack.kind.join(', ')}</p>
-    <p class="by">by {pack.creator}</p>
+  <div class="px-4 pb-4 pt-3.5 [&_p]:m-0 [&_p]:text-sm">
+    <h3 class="mb-1 text-[17px]">{pack.title}</h3>
+    <p class="text-muted">{pack.game} · {pack.kind.join(', ')}</p>
+    <p class="mt-0.5 text-faint">by {pack.creator}</p>
   </div>
 </a>
-
-<style>
-  .card { display: flex; flex-direction: column; text-decoration: none; color: var(--text); border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
-  .card:hover { border-color: rgb(138 180 255 / 0.4); transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgb(138 180 255 / 0.5); color: var(--text); }
-  .pic { position: relative; aspect-ratio: 16 / 9; background: var(--raised); overflow: hidden; }
-  .pic > :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
-  .card:hover .pic > :global(img) { transform: scale(1.04); }
-  .art > :global(img.bg) { filter: saturate(0.85) brightness(0.45) blur(1px); }
-  .over { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 12px; padding: 14px; background: linear-gradient(180deg, transparent 30%, rgb(11 12 18 / 0.7)); }
-  .over :global(img) { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 10px 24px -8px #000; border: 1px solid rgb(255 255 255 / 0.12); }
-  .kinds { display: flex; gap: 6px; flex-wrap: wrap; }
-  .kinds span { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: rgb(11 12 18 / 0.6); border: 1px solid rgb(255 255 255 / 0.12); color: var(--text); backdrop-filter: blur(6px); }
-  .swaps { position: absolute; right: 10px; top: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: rgb(11 12 18 / 0.75); color: var(--ice); backdrop-filter: blur(8px); }
-  .meta { padding: 14px 16px 16px; }
-  h3 { font-size: 17px; margin: 0 0 4px; }
-  p { margin: 0; font-size: 14px; color: var(--muted); }
-  .by { color: var(--faint); margin-top: 2px; }
-</style>

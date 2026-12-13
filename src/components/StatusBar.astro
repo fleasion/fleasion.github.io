@@ -1,37 +1,26 @@
 ---
 // The status line on every page. Edit src/data/status.json to change it.
 import status from '../data/status.json';
-const labels = { working: 'Working', down: 'Not working', update: 'Update out' } as const;
-const state = (status.state in labels ? status.state : 'working') as keyof typeof labels;
+const states = {
+  working: { label: 'Working', text: 'text-mint', dot: 'bg-mint shadow-[0_0_0_4px_rgb(79_224_166/0.22)]' },
+  down: { label: 'Not working', text: 'text-amber', dot: 'bg-amber shadow-[0_0_0_4px_rgb(255_190_69/0.22)]' },
+  update: { label: 'Update out', text: 'text-ice', dot: 'bg-ice shadow-[0_0_0_4px_rgb(138_180_255/0.22)]' },
+} as const;
+const s = states[(status.state in states ? status.state : 'working') as keyof typeof states];
 ---
-<div class={`status ${state}`} role="status">
-  <div class="wrap row">
-    <span class="dot" aria-hidden="true"></span>
-    <strong>{labels[state]}</strong>
-    <span class="headline">{status.headline}</span>
-    {status.date && <span class="count" data-date={status.date}></span>}
-    <a href="/faq/#working">Details</a>
+<div class="border-b border-line bg-well text-sm" role="status">
+  <div class="wrap flex min-h-10.5 flex-wrap items-center gap-2.5 py-2">
+    <span class={`size-2.25 shrink-0 rotate-45 rounded-[2px] ${s.dot}`} aria-hidden="true"></span>
+    <strong class={`font-semibold ${s.text}`}>{s.label}</strong>
+    <span>{status.headline}</span>
+    {status.date && <span class="text-muted empty:hidden" data-countdown={status.date}></span>}
+    <a class="text-muted sm:ml-auto" href="/faq/#working">Details</a>
   </div>
 </div>
 
-<style>
-  .status { font-size: 14px; border-bottom: 1px solid var(--line); background: var(--well); }
-  .row { display: flex; align-items: center; gap: 10px; min-height: 42px; flex-wrap: wrap; padding-block: 8px; }
-  .dot { width: 9px; height: 9px; transform: rotate(45deg); border-radius: 2px; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); flex: none; }
-  strong { color: var(--c); font-weight: 600; }
-  .headline { color: var(--text); }
-  .count { color: var(--muted); }
-  .count:empty { display: none; }
-  a { margin-left: auto; color: var(--muted); }
-  .working { --c: var(--mint); }
-  .down { --c: var(--amber); }
-  .update { --c: var(--ice); }
-  @media (max-width: 640px) { a { margin-left: 0; } }
-</style>
-
 <script>
-  for (const el of document.querySelectorAll<HTMLElement>('.status .count')) {
-    const [y, m, d] = (el.dataset.date ?? '').split('-').map(Number);
+  for (const el of document.querySelectorAll<HTMLElement>('[data-countdown]')) {
+    const [y, m, d] = (el.dataset.countdown ?? '').split('-').map(Number);
     if (!y) continue;
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const days = Math.round((new Date(y, m - 1, d).getTime() - today.getTime()) / 864e5);

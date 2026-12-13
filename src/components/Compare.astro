@@ -14,51 +14,38 @@ const img = async (p: typeof before) => {
 const b = await img(before);
 const a = await Promise.all(after.map(img));
 const sizes = '(max-width: 960px) 100vw, 700px';
+const label = 'pointer-events-none absolute top-3.5 rounded-full bg-page/72 px-2.75 py-1.25 text-[13px] font-semibold backdrop-blur-[8px]';
 ---
-<figure class="cmp" data-afters={JSON.stringify(a)}>
-  <div class="stage">
-    <img class="after" src={a[0].src} srcset={a[0].srcset} sizes={sizes} alt={`Rivals arena with the ${a[0].title} texture pack`} width="1400" height="788" fetchpriority="high" />
-    <div class="clip">
+<figure class="m-0" data-cmp data-afters={JSON.stringify(a)}>
+  <div class="relative aspect-video select-none touch-pan-y overflow-hidden rounded-[18px] border border-line-strong bg-raised shadow-[0_40px_80px_-30px_#000,0_0_0_6px_rgb(245_247_251/0.03)] has-[:focus-visible]:(outline-2 outline-ice outline-offset-3) [--x:50%] [&_img]:(absolute inset-0 size-full object-cover)" data-stage>
+    <img data-after src={a[0].src} srcset={a[0].srcset} sizes={sizes} alt={`Rivals arena with the ${a[0].title} texture pack`} width="1400" height="788" fetchpriority="high" />
+    <div class="absolute inset-0 [clip-path:inset(0_calc(100%-var(--x))_0_0)]">
       <img src={b.src} srcset={b.srcset} sizes={sizes} alt="The same Rivals arena with plain, untextured surfaces" width="1400" height="788" />
     </div>
-    <div class="handle" aria-hidden="true"><span></span></div>
-    <span class="lab l">No textures</span>
-    <span class="lab r" data-name>{a[0].title}</span>
-    <label class="sr" for="cmp-range">Drag to compare before and after</label>
-    <input id="cmp-range" type="range" min="0" max="100" value="50" />
+    <div class="pointer-events-none absolute inset-y-0 left-[var(--x)] w-0" aria-hidden="true">
+      <div class="absolute inset-y-0 -left-[1.5px] w-0.75 bg-white shadow-[0_0_12px_rgb(0_0_0/0.5)]"></div>
+      <div class="absolute left-0 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-on-ice shadow-[0_6px_20px_rgb(0_0_0/0.45)]"><span class="i-lucide-move-horizontal size-5" /></div>
+    </div>
+    <span class={`${label} left-3.5`}>No textures</span>
+    <span class={`${label} right-3.5 text-ice`} data-name>{a[0].title}</span>
+    <label class="sr-only" for="cmp-range">Drag to compare before and after</label>
+    <input class="absolute inset-0 m-0 size-full cursor-ew-resize opacity-0" id="cmp-range" type="range" min="0" max="100" value="50" />
   </div>
-  <figcaption>
+  <figcaption class="mt-3.5 flex flex-wrap items-center justify-between gap-3">
     <span class="small">Rivals with textures removed, compared with community texture packs.</span>
-    <div class="chips" role="group" aria-label="Pick a texture pack">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Pick a texture pack">
       {a.map((x, i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-i={i}>{x.title}</button>)}
     </div>
   </figcaption>
 </figure>
 
-<style>
-  .cmp { margin: 0; }
-  .stage { --x: 50%; position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 40px 80px -30px #000, 0 0 0 6px rgb(245 247 251 / 0.03); background: var(--raised); user-select: none; touch-action: pan-y; }
-  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .clip { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
-  .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; pointer-events: none; }
-  .handle::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #fff; box-shadow: 0 0 12px rgb(0 0 0 / 0.5); }
-  .handle span { position: absolute; top: 50%; left: 0; width: 44px; height: 44px; translate: -50% -50%; rotate: 45deg; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px rgb(0 0 0 / 0.45); }
-  .handle span::after { content: ''; position: absolute; inset: 14px; rotate: -45deg; background: linear-gradient(90deg, transparent 0 20%, var(--on-ice) 20% 30%, transparent 30% 70%, var(--on-ice) 70% 80%, transparent 80%); }
-  .lab { position: absolute; top: 14px; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 99px; background: rgb(11 12 18 / 0.72); backdrop-filter: blur(8px); pointer-events: none; }
-  .lab.l { left: 14px; }
-  .lab.r { right: 14px; color: var(--ice); }
-  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-  input:focus-visible + * , .stage:has(input:focus-visible) { outline: 2px solid var(--ice); outline-offset: 3px; }
-  figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
-  .chip { min-height: 36px; }
-</style>
-
 <script>
-  for (const fig of document.querySelectorAll<HTMLElement>('.cmp')) {
-    const stage = fig.querySelector<HTMLElement>('.stage')!;
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-cmp]')) {
+    const stage = fig.querySelector<HTMLElement>('[data-stage]')!;
     const range = fig.querySelector<HTMLInputElement>('input')!;
-    const after = fig.querySelector<HTMLImageElement>('img.after')!;
+    const after = fig.querySelector<HTMLImageElement>('[data-after]')!;
     const name = fig.querySelector<HTMLElement>('[data-name]')!;
+    const chips = fig.querySelectorAll<HTMLButtonElement>('[data-i]');
     const list = JSON.parse(fig.dataset.afters ?? '[]');
     const set = (v: number) => stage.style.setProperty('--x', `${v}%`);
     range.addEventListener('input', () => set(+range.value));
@@ -69,11 +56,11 @@ const sizes = '(max-width: 960px) 100vw, 700px';
       const v = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
       range.value = String(v); set(v);
     });
-    fig.querySelectorAll<HTMLButtonElement>('.chip').forEach((btn) => btn.addEventListener('click', () => {
+    chips.forEach((btn) => btn.addEventListener('click', () => {
       const x = list[+btn.dataset.i!];
       after.srcset = x.srcset; after.src = x.src; after.alt = `Rivals arena with the ${x.title} texture pack`;
       name.textContent = x.title;
-      fig.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
     }));
   }
 </script>

@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PackCard from '../../components/PackCard.astro';
-import Icon from '../../components/Icon.astro';
 import { packs, imageFor, iconFor, bannerFor, type Pack } from '../../lib/packs';
 
 export function getStaticPaths() {
@@ -17,43 +16,43 @@ const file = decodeURIComponent(pack.config.split('/').pop() ?? 'config.json');
 const report = `https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml&title=${encodeURIComponent(`Report: ${pack.id}`)}`;
 ---
 <Base title={`${pack.title} for ${pack.game}`} description={`${pack.title}: a Fleasion ${pack.kind.join(' and ').toLowerCase()} pack for ${pack.game} by ${pack.creator}. ${pack.description}`}>
-  <section class="band tight">
+  <section class="band-tight">
     <div class="wrap">
-      <a class="back" href="/packs/"><span aria-hidden="true">←</span> All packs</a>
-      <div class="grid2">
-        <div class="pic">
+      <a class="nav-link mb-5 inline-block" href="/packs/"><span aria-hidden="true">←</span> All packs</a>
+      <div class="grid items-start gap-[clamp(24px,4vw,56px)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div class="aspect-video overflow-hidden rounded-[18px] border border-line-strong bg-raised">
           {shot
-            ? <Image src={shot} alt={`${pack.title} in ${pack.game}`} widths={[640, 1000, 1400]} sizes="(max-width: 960px) 100vw, 760px" loading="eager" />
-            : <div class="iconwrap">
-                {banner && <Image src={banner} alt="" width={768} class="bg" loading="eager" />}
-                {icon && <Image src={icon} alt={`${pack.game} game icon`} width={220} height={220} loading="eager" />}
+            ? <Image class="size-full object-cover" src={shot} alt={`${pack.title} in ${pack.game}`} widths={[640, 1000, 1400]} sizes="(max-width: 960px) 100vw, 760px" loading="eager" />
+            : <div class="relative grid h-full place-items-center bg-raised">
+                {banner && <Image class="absolute inset-0 size-full object-cover blur-[2px] brightness-40 saturate-85" src={banner} alt="" width={768} loading="eager" />}
+                {icon && <Image class="relative size-40 rounded-[34px] shadow-[0_20px_50px_-15px_#000]" src={icon} alt={`${pack.game} game icon`} width={220} height={220} loading="eager" />}
               </div>}
         </div>
-        <div class="info">
-          <p class="kicker">{pack.game} · {pack.kind.join(', ')}</p>
-          <h1>{pack.title}</h1>
+        <div>
+          <p class="mb-3.5 text-[15px] font-semibold text-muted">{pack.game} · {pack.kind.join(', ')}</p>
+          <h1 class="text-[clamp(32px,4vw,48px)]">{pack.title}</h1>
           <p class="lede">{pack.description}</p>
-          <p class="by">Made by {pack.creatorUrl ? <a href={pack.creatorUrl}>{pack.creator}</a> : pack.creator}{pack.license && <> · {pack.license} licence</>}{pack.rules && <> · {pack.rules.toLocaleString('en-GB')} {pack.rules === 1 ? 'swap' : 'swaps'}</>}</p>
+          <p class="text-muted">Made by {pack.creatorUrl ? <a href={pack.creatorUrl}>{pack.creator}</a> : pack.creator}{pack.license && <> · {pack.license} licence</>}{pack.rules && <> · {pack.rules.toLocaleString('en-GB')} {pack.rules === 1 ? 'swap' : 'swaps'}</>}</p>
 
           {pack.inApp ? (
-            <div class="howto glass">
-              <h2>Already in Fleasion</h2>
-              <p>This one ships with the app. Open the Dashboard, choose <b>PreJsons</b> and pick <b>{pack.game}</b>. It updates itself when the maintainer changes it.</p>
+            <div class="glass mt-5.5 p-5.5">
+              <h2 class="text-xl">Already in Fleasion</h2>
+              <p class="m-0 text-muted">This one ships with the app. Open the Dashboard, choose <b class="text-fg">PreJsons</b> and pick <b class="text-fg">{pack.game}</b>. It updates itself when the maintainer changes it.</p>
             </div>
           ) : (
-            <div class="howto glass">
-              <a class="btn primary big" href={pack.config} data-save={file}><Icon name="download" />Download config</a>
-              <ol>
+            <div class="glass mt-5.5 p-5.5">
+              <a class="btn-primary-lg" href={pack.config} data-save={file}><span class="i-lucide-download size-5" />Download config</a>
+              <ol class="mb-0 mt-4.5 grid list-decimal gap-1.5 pl-5 text-muted [&_b]:text-fg">
                 <li>In Fleasion's <b>Replacer</b>, import <code>{file}</code>, or drop it into your configs folder.</li>
                 <li>Turn the config on. Fleasion clears the Roblox cache for you on launch.</li>
                 <li>Launch {pack.game} and play.</li>
               </ol>
             </div>
           )}
-          <p class="small links">
-            {pack.source && <a href={pack.source}><Icon name="github" size={16} />Source</a>}
-            <a href={pack.config}><Icon name="file" size={16} />View JSON</a>
-            <a href={report}><Icon name="flag" size={16} />Report</a>
+          <p class="small mt-4.5 flex flex-wrap gap-4.5 [&_a]:(inline-flex items-center gap-1.5 text-muted hover:text-fg)">
+            {pack.source && <a href={pack.source}><span class="i-simple-icons-github size-4" />Source</a>}
+            <a href={pack.config}><span class="i-lucide-file-json size-4" />View JSON</a>
+            <a href={report}><span class="i-lucide-flag size-4" />Report</a>
           </p>
         </div>
       </div>
@@ -61,40 +60,14 @@ const report = `https://github.com/fleasion/fleasion.github.io/issues/new?templa
   </section>
 
   {more.length > 0 && (
-    <section class="band tight more">
+    <section class="band-tight border-t border-line">
       <div class="wrap">
-        <h2>More for {pack.game}</h2>
-        <div class="cards">{more.map((p) => <PackCard pack={p} />)}</div>
+        <h2 class="text-[26px]">More for {pack.game}</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{more.map((p) => <PackCard pack={p} />)}</div>
       </div>
     </section>
   )}
 </Base>
-
-<style>
-  .back { color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 20px; }
-  .back:hover { color: var(--text); }
-  .grid2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-  .pic { border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); aspect-ratio: 16 / 9; background: var(--raised); }
-  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .iconwrap { position: relative; height: 100%; display: grid; place-items: center; background: radial-gradient(120% 120% at 50% 0%, #22263a, var(--raised)); }
-  .iconwrap :global(img.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; filter: brightness(0.4) saturate(0.85) blur(2px); }
-  .iconwrap :global(img:not(.bg)) { position: relative; width: 160px; height: 160px; border-radius: 34px; box-shadow: 0 20px 50px -15px #000; }
-  h1 { font-size: clamp(32px, 4vw, 48px); }
-  .by { color: var(--muted); }
-  .howto { padding: 22px; margin-top: 22px; }
-  .howto h2 { font-size: 20px; }
-  .howto p { color: var(--muted); margin: 0; }
-  .howto ol { margin: 18px 0 0; padding-left: 1.2em; color: var(--muted); display: grid; gap: 6px; }
-  .howto b { color: var(--text); }
-  .links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px; }
-  .links a { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
-  .links a:hover { color: var(--text); }
-  .more { border-top: 1px solid var(--line); }
-  .more h2 { font-size: 26px; }
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-  @media (max-width: 960px) { .grid2 { grid-template-columns: minmax(0, 1fr); } .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  @media (max-width: 620px) { .cards { grid-template-columns: minmax(0, 1fr); } }
-</style>
 
 <script>
   // Configs live on GitHub, which shows JSON in the browser. Save it as a file instead.

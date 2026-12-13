@@ -7,40 +7,24 @@ const cols = [
   ['Developers', [['/libfleasion/', 'libfleasion'], [site.repo, 'Source code'], [`${site.repo}/issues`, 'Report a bug'], [site.siteRepo, 'This website']]],
 ] as const;
 ---
-<footer>
+<footer class="border-t border-line bg-well pb-8 pt-14 text-[15px]">
   <div class="wrap">
-    <div class="top">
-      <div class="about">
-        <a class="brand" href="/"><Logo size={30} />Fleasion</a>
-        <p>Free, open-source Roblox asset replacement, developed by volunteers.</p>
-        <p class="kofi">You can support development on <a href={site.kofi}>Ko-fi</a>. Supporters get a Discord role.</p>
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+      <div class="col-span-2 md:col-span-1">
+        <a class="mb-3.5 inline-flex items-center gap-2.5 font-display text-[19px] font-extrabold text-fg no-underline [font-stretch:112%] hover:text-fg" href="/"><Logo size={30} />Fleasion</a>
+        <p class="max-w-[40ch] text-muted">Free, open-source Roblox asset replacement, developed by volunteers.</p>
+        <p class="max-w-[40ch] text-sm text-muted">You can support development on <a href={site.kofi}>Ko-fi</a>. Supporters get a Discord role.</p>
       </div>
       {cols.map(([title, links]) => (
         <div>
-          <h2>{title}</h2>
-          <ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+          <h2 class="mb-3 font-sans text-sm font-semibold tracking-normal [font-stretch:100%]">{title}</h2>
+          <ul class="grid gap-1">{links.map(([href, label]) => <li><a class="nav-link inline-block py-1" href={href}>{label}</a></li>)}</ul>
         </div>
       ))}
     </div>
-    <div class="legal">
+    <div class="mt-11 grid gap-1 border-t border-line pt-5.5 text-[13px] text-faint [&_a]:text-muted [&_p]:m-0">
       <p>Official downloads come only from <a href={site.releases}>GitHub Releases</a>. Sites such as fleasion.com are not ours and have served malware.</p>
       <p>Fleasion is not affiliated with or endorsed by Roblox Corporation. GPL-3.0. © {new Date().getFullYear()} Fleasion contributors.</p>
     </div>
   </div>
 </footer>
-
-<style>
-  footer { border-top: 1px solid var(--line); background: var(--well); padding-block: 56px 32px; font-size: 15px; }
-  .top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 800 19px var(--display); font-stretch: 112%; margin-bottom: 14px; }
-  .about p { color: var(--muted); max-width: 40ch; }
-  .kofi { font-size: 14px; }
-  h2 { font: 600 14px var(--body); color: var(--text); margin-bottom: 12px; letter-spacing: 0; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  li a { color: var(--muted); text-decoration: none; display: inline-block; padding: 4px 0; }
-  li a:hover { color: var(--text); }
-  .legal { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; display: grid; gap: 4px; }
-  .legal p { margin: 0; }
-  .legal a { color: var(--muted); }
-  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .about { grid-column: 1 / -1; } }
-</style>

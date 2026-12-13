@@ -1,91 +1,63 @@
 ---
 // A small, working Fleasion config builder. Output uses the same replacement_rules format the app reads.
-import Icon from './Icon.astro';
 const examples = [
   { label: 'Remove the Rivals arena texture', name: 'arena -> invisible', ids: '7658055825', mode: 'remove', value: '' },
   { label: 'Swap a sound', name: 'heal sound', ids: '17138490999', mode: 'id', value: '1721952882' },
   { label: 'Use your own image', name: 'my sky back', ids: '12221870', mode: 'cdn', value: 'https://raw.githubusercontent.com/you/your-pack/main/sky-back.png' },
 ];
 ---
-<div class="rb glass" data-rb>
-  <div class="top">
-    <h3>Rule builder</h3>
-    <div class="ex" role="group" aria-label="Examples">
+<div class="glass grid gap-4.5 p-[clamp(18px,2.4vw,28px)]" data-rb>
+  <div>
+    <h3 class="mb-2.5 text-xl">Rule builder</h3>
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Examples">
       {examples.map((e) => <button type="button" class="chip" data-ex={JSON.stringify(e)}>{e.label}</button>)}
     </div>
   </div>
 
-  <div class="form">
-    <label>Rule name<input name="name" value="arena -> invisible" autocomplete="off" /></label>
-    <label>Asset IDs to replace<input name="ids" value="7658055825" inputmode="numeric" autocomplete="off" placeholder="e.g. 7658055825, 1234567" /></label>
-    <fieldset>
-      <legend>Replace with</legend>
-      <div class="seg">
-        <label><input type="radio" name="mode" value="id" />Another asset ID</label>
-        <label><input type="radio" name="mode" value="cdn" />A link</label>
-        <label><input type="radio" name="mode" value="remove" checked />Nothing (remove it)</label>
+  <div class="grid gap-x-3.5 gap-y-3 sm:grid-cols-2 [&_label]:(grid gap-1.5 text-[13px] font-semibold text-muted)">
+    <label>Rule name<input class="field" name="name" value="arena -> invisible" autocomplete="off" /></label>
+    <label>Asset IDs to replace<input class="field" name="ids" value="7658055825" inputmode="numeric" autocomplete="off" placeholder="e.g. 7658055825, 1234567" /></label>
+    <fieldset class="m-0 border-0 p-0 sm:col-span-2">
+      <legend class="mb-1.5 text-[13px] font-semibold text-muted">Replace with</legend>
+      <div class="grid gap-1 rounded-xl border border-line bg-well p-1 sm:grid-cols-3">
+        {[['id', 'Another asset ID'], ['cdn', 'A link'], ['remove', 'Nothing (remove it)']].map(([v, t]) => (
+          <label class="!flex min-h-10 cursor-pointer items-center justify-center rounded-[9px] px-2 py-1.5 text-center !text-sm !font-normal has-[:checked]:(bg-raised !text-fg shadow-[inset_0_0_0_1px_rgb(245_247_251/0.16)]) has-[:focus-visible]:(outline-2 outline-ice)"><input class="sr-only" type="radio" name="mode" value={v} checked={v === 'remove'} />{t}</label>
+        ))}
       </div>
     </fieldset>
-    <label class="val" hidden>Replacement<input name="value" autocomplete="off" /></label>
+    <label class="sm:col-span-2" data-val hidden>Replacement<input class="field" name="value" autocomplete="off" /></label>
   </div>
 
-  <ol class="flow" aria-live="polite">
-    <li><Icon name="windows" size={18} /><span>Roblox asks for <code data-o="ask">7658055825</code></span></li>
-    <li class="me"><Icon name="swap" size={18} /><span>Fleasion matches <b data-o="rule">arena -&gt; invisible</b> and <span data-o="act">sends back nothing</span></span></li>
-    <li><Icon name="check" size={18} /><span data-o="out">The arena loads without that texture.</span></li>
+  <ol class="grid [&_b]:text-fg [&_code]:text-fg" aria-live="polite">
+    {[
+      ['i-simple-icons-roblox', 'bg-raised text-fg', <span>Roblox asks for <code data-o="ask">7658055825</code></span>],
+      ['i-lucide-arrow-left-right', 'bg-ice text-on-ice', <span>Fleasion matches <b data-o="rule">arena -&gt; invisible</b> and <span data-o="act">sends back nothing</span></span>],
+      ['i-lucide-check', 'bg-raised text-fg', <span data-o="out">The arena loads without that texture.</span>],
+    ].map(([icon, tone, text], k) => (
+      <li class="relative grid grid-cols-[34px_minmax(0,1fr)] items-center gap-3 py-2.5 text-[15px] text-muted">
+        <span class={`grid size-8.5 place-items-center rounded-[10px] ${tone}`} data-step={k}><span class={`${icon} size-4.5`} /></span>
+        {text}
+        {k < 2 && <span class="absolute -bottom-2 left-4 top-10.5 w-0.5 bg-ice/40" aria-hidden="true" />}
+      </li>
+    ))}
   </ol>
 
-  <p class="err small" data-o="err" hidden></p>
+  <p class="small -mt-2 mb-0 !text-amber" data-o="err" hidden></p>
 
-  <div class="actions">
-    <button type="button" class="btn" data-a="add"><Icon name="plus" />Add another rule</button>
-    <span class="count small" data-o="count">1 rule</span>
-    <span class="grow"></span>
-    <button type="button" class="btn" data-a="copy"><Icon name="copy" />Copy</button>
-    <button type="button" class="btn primary" data-a="save"><Icon name="download" />Download config</button>
+  <div class="flex flex-wrap items-center gap-2.5">
+    <button type="button" class="btn" data-a="add"><span class="i-lucide-plus size-5" />Add another rule</button>
+    <span class="small" data-o="count">1 rule</span>
+    <span class="flex-1"></span>
+    <button type="button" class="btn" data-a="copy"><span class="i-lucide-copy size-5" /><span>Copy</span></button>
+    <button type="button" class="btn-primary" data-a="save"><span class="i-lucide-download size-5" />Download config</button>
   </div>
 
-  <details class="json">
-    <summary>See the config file</summary>
-    <pre><code data-o="json"></code></pre>
+  <details>
+    <summary class="w-fit cursor-pointer text-sm text-ice">See the config file</summary>
+    <pre class="mt-2.5 max-h-65 overflow-auto !text-[13px]"><code data-o="json"></code></pre>
   </details>
-  <p class="small hint">Save it into Fleasion's configs folder (Replacer → Open Configs), then turn it on. Find asset IDs with Fleasion's cache scraper.</p>
+  <p class="small m-0">Save it into Fleasion's configs folder (Replacer → Open Configs), then turn it on. Find asset IDs with Fleasion's cache scraper.</p>
 </div>
-
-<style>
-  .rb { padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 18px; }
-  .top h3 { margin: 0 0 10px; font-size: 20px; }
-  .ex { display: flex; flex-wrap: wrap; gap: 8px; }
-  .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; }
-  .form > label, .val { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
-  input:not([type='radio']) { background: var(--well); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 15px var(--body); padding: 0 12px; min-height: 44px; width: 100%; }
-  input:focus-visible { outline: 2px solid var(--ice); outline-offset: 1px; }
-  fieldset { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; }
-  legend { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--well); border: 1px solid var(--line); border-radius: 12px; }
-  .seg label { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 6px 8px; border-radius: 9px; font-size: 14px; color: var(--muted); cursor: pointer; }
-  .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg label:has(input:checked) { background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
-  .seg label:has(input:focus-visible) { outline: 2px solid var(--ice); }
-  .val { grid-column: 1 / -1; }
-  .val[hidden] { display: none !important; }
-  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  .flow li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; color: var(--muted); font-size: 15px; }
-  .flow li:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 42px; bottom: -8px; width: 2px; background: linear-gradient(var(--ice), transparent); opacity: 0.5; }
-  .flow :global(svg) { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--raised); color: var(--text); }
-  .flow .me :global(svg) { background: var(--ice); color: var(--on-ice); }
-  .flow b, .flow code { color: var(--text); }
-  .flow.pulse .me :global(svg) { animation: pop 0.45s ease; }
-  @keyframes pop { 50% { transform: scale(1.15); } }
-  .err { color: var(--amber); margin: -8px 0 0; }
-  .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .grow { flex: 1; }
-  .json summary { cursor: pointer; color: var(--ice); font-size: 14px; width: fit-content; }
-  .json pre { margin-top: 10px; max-height: 260px; overflow: auto; font-size: 13px; background: var(--well); }
-  .hint { margin: 0; }
-  @media (max-width: 600px) { .form, .seg { grid-template-columns: minmax(0, 1fr); } }
-  @media (prefers-reduced-motion: reduce) { .flow.pulse .me :global(svg) { animation: none; } }
-</style>
 
 <script>
   type Rule = { name: string; replace_ids: number[]; mode: string; enabled: boolean; with_id?: number; cdn_url?: string };
@@ -95,8 +67,8 @@ const examples = [
     const name = $<HTMLInputElement>('input[name=name]');
     const ids = $<HTMLInputElement>('input[name=ids]');
     const value = $<HTMLInputElement>('input[name=value]');
-    const valWrap = $<HTMLElement>('.val');
-    const flow = $<HTMLElement>('.flow');
+    const valWrap = $<HTMLElement>('[data-val]');
+    const pulse = $<HTMLElement>('[data-step="1"]');
     const saved: Rule[] = [];
     const mode = () => $<HTMLInputElement>('input[name=mode]:checked').value;
 
@@ -128,7 +100,7 @@ const examples = [
         out('rule').textContent = r.name;
         out('act').textContent = r.mode === 'remove' ? 'sends back nothing' : r.mode === 'id' ? `sends asset ${r.with_id} instead` : `downloads your file from ${new URL(r.cdn_url!).host}`;
         out('out').textContent = r.mode === 'remove' ? 'The game loads without it.' : 'The game loads the replacement.';
-        flow.classList.remove('pulse'); void flow.offsetWidth; flow.classList.add('pulse');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pulse.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease' });
       }
       const all = [...saved, ...(typeof r === 'string' ? [] : [r])];
       out('count').textContent = `${all.length} ${all.length === 1 ? 'rule' : 'rules'}`;
