@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { imageFor, iconFor, type Pack } from '../lib/packs';
+const { pack, eager = false } = Astro.props as { pack: Pack; eager?: boolean };
+const shot = imageFor(pack);
+const icon = iconFor(pack);
+---
+<a class="card" href={`/packs/${pack.id}/`} data-game={pack.game} data-kind={pack.kind.join('|')} data-text={`${pack.title} ${pack.game} ${pack.creator} ${pack.kind.join(' ')}`.toLowerCase()}>
+  <div class="pic">
+    {shot
+      ? <Image src={shot} alt="" widths={[360, 640]} sizes="(max-width: 700px) 100vw, 400px" loading={eager ? 'eager' : 'lazy'} />
+      : icon
+        ? <div class="iconwrap"><Image src={icon} alt="" width={160} height={160} loading={eager ? 'eager' : 'lazy'} /></div>
+        : <div class="iconwrap blank" />}
+    {pack.inApp && <span class="badge">In the app</span>}
+  </div>
+  <div class="meta">
+    <h3>{pack.title}</h3>
+    <p>{pack.game} · {pack.kind.join(', ')}</p>
+    <p class="by">by {pack.creator}</p>
+  </div>
+</a>
+
+<style>
+  .card { display: flex; flex-direction: column; text-decoration: none; color: var(--text); border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; transition: border-color 0.15s, transform 0.15s; }
+  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); color: var(--text); }
+  .pic { position: relative; aspect-ratio: 16 / 9; background: var(--raised); overflow: hidden; }
+  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .iconwrap { height: 100%; display: grid; place-items: center; background: radial-gradient(120% 120% at 50% 0%, #22263a, var(--raised)); }
+  .iconwrap :global(img) { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 30px -10px #000; }
+  .badge { position: absolute; left: 10px; top: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: rgb(11 12 18 / 0.75); color: var(--ice); backdrop-filter: blur(8px); }
+  .meta { padding: 14px 16px 16px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { margin: 0; font-size: 14px; color: var(--muted); }
+  .by { color: var(--faint); margin-top: 2px; }
+</style>

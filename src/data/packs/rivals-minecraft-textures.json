@@ -1,0 +1,18 @@
+{
+  "id": "rivals-minecraft-textures",
+  "title": "Minecraft textures",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures"
+  ],
+  "creator": "AbegAshford",
+  "creatorUrl": "https://github.com/AbegAshford",
+  "source": "https://github.com/AbegAshford/fleasion-rivals-configs",
+  "config": "https://raw.githubusercontent.com/AbegAshford/fleasion-rivals-configs/main/texture/Minecraft%20textures.json",
+  "image": "rivals-minecraft-textures.webp",
+  "description": "Every arena surface redrawn as Minecraft-style blocks, under a night sky.",
+  "license": "MIT",
+  "featured": true,
+  "added": "2026-07-28"
+}

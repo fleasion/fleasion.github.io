@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page doesn't exist on the Fleasion website.">
+  <section class="band">
+    <div class="wrap nf">
+      <p class="kicker">404</p>
+      <h1>This asset didn't load.</h1>
+      <p class="lede">The page you wanted isn't here. It may have moved when the site was rebuilt.</p>
+      <div class="btns">
+        <a class="btn primary" href="/">Home</a>
+        <a class="btn" href="/packs/">Packs</a>
+        <a class="btn" href="/download/">Download</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 50vh; display: grid; align-content: center; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+</style>

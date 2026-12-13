@@ -1,0 +1,18 @@
+{
+  "id": "rivals-heaven-sky",
+  "title": "Heaven sky",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Sky"
+  ],
+  "creator": "AbegAshford",
+  "creatorUrl": "https://github.com/AbegAshford",
+  "source": "https://github.com/AbegAshford/fleasion-rivals-configs",
+  "config": "https://raw.githubusercontent.com/AbegAshford/fleasion-rivals-configs/main/sky/heaven.json",
+  "image": "rivals-heaven-sky.webp",
+  "description": "A bright cloudscape with a stairway into the light.",
+  "license": "MIT",
+  "featured": true,
+  "added": "2026-07-28"
+}

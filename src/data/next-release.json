@@ -1,0 +1,60 @@
+{
+  "_help": "Highlights for the upcoming release, shown on the home page and /whats-new/. Once it ships, set released to true; the full notes then come from GitHub Releases.",
+  "version": "v2.5.0",
+  "date": "2026-12-25",
+  "released": false,
+  "commits": 485,
+  "summary": "The biggest Fleasion update yet: it works again, it's faster, it looks new, and its conversion engine is now a standalone Rust library anyone can use.",
+  "highlights": [
+    {
+      "icon": "shield",
+      "title": "Works again, without patching Roblox",
+      "text": "A new transport reads Roblox's own encrypted session instead of installing certificates or editing your hosts file. It covers Windows, macOS and Linux, including Sober and other Linux clients."
+    },
+    {
+      "icon": "check",
+      "title": "Your changes apply every time",
+      "text": "Fleasion has always had a rare bug where replacements silently didn't load with big configs or after server hopping. New batch detection fixes it for good."
+    },
+    {
+      "icon": "cube",
+      "title": "libfleasion: a new conversion engine in Rust",
+      "text": "Textures, meshes, CSG, animations and place files are all rebuilt from scratch, and every output is verified byte for byte against the original. It's also a standalone library for your own tools."
+    },
+    {
+      "icon": "palette",
+      "title": "A brand new look",
+      "text": "The Glass interface, colour themes with a choice of accents, Flat and Ambient backdrops, a command palette and a mod conflict checker."
+    },
+    {
+      "icon": "swap",
+      "title": "A smarter replacer",
+      "text": "Filter rules by audio length and file size, replace moderated or private assets, and apply rules to direct CDN downloads too."
+    },
+    {
+      "icon": "users",
+      "title": "Account tools",
+      "text": "Follow a friend into their server from the account manager, and set a profile picture that only you can see."
+    },
+    {
+      "icon": "flag",
+      "title": "FastFlags, organised",
+      "text": "Folders, one-key actions with hotkeys, a browser of every flag your client knows, and live delivery while you play."
+    },
+    {
+      "icon": "globe",
+      "title": "16 languages",
+      "text": "New: Arabic with right-to-left layout, Dutch, Filipino, Italian, Swedish and Vietnamese."
+    },
+    {
+      "icon": "bolt",
+      "title": "Faster everywhere",
+      "text": "Quicker startup, lower CPU use, and assets Fleasion doesn't touch stream straight through over HTTP/2."
+    }
+  ],
+  "platforms": [
+    { "name": "Windows", "text": "Clear guidance when Smart App Control blocks Fleasion, and Bloxstrap launches keep their Discord status without opening Roblox twice." },
+    { "name": "macOS", "text": "A managed Rosemary runtime with signed updates, so interception works without a hosts-file helper or certificate patch." },
+    { "name": "Linux", "text": "Sober plus Mocktail, Cordial, Nightcap and Stud, with automatic client detection and a warning when the system blocks Fleasion." }
+  ]
+}

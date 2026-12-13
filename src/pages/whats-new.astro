@@ -1,0 +1,83 @@
+---
+import { marked } from 'marked';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import next from '../data/next-release.json';
+import { changelog, fmtDate } from '../lib/releases';
+
+const list = (await changelog()).filter((r) => !r.prerelease);
+const shipped = list.some((r) => r.tag === next.version);
+// GitHub release notes are written by the maintainers; render them as Markdown, headings shifted down
+const render = (md: string) => marked.parse(md.replace(/^#{1,2} /gm, '### '), { async: false }) as string;
+const day = new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="What's new" description={`What's new in Fleasion ${next.version} and every release before it: ${next.summary}`}>
+  {!shipped && (
+    <section class="band next">
+      <div class="wrap">
+        <p class="kicker">{next.released ? 'Out now' : `Coming ${day}`}</p>
+        <h1>Fleasion {next.version}</h1>
+        <p class="lede">{next.summary}</p>
+        <p class="small">{next.commits} changes since v2.4.1, from the Fleasion team and community contributors.</p>
+        <div class="hl">
+          {next.highlights.map((h, i) => (
+            <div class={`glass ${i < 3 ? 'big' : ''}`}>
+              <Icon name={h.icon as any} size={26} />
+              <h2>{h.title}</h2>
+              <p>{h.text}</p>
+            </div>
+          ))}
+        </div>
+        <h2 class="sub">On each platform</h2>
+        <div class="plat">
+          {next.platforms.map((p) => <div><h3>{p.name}</h3><p>{p.text}</p></div>)}
+        </div>
+        {!next.released && <a class="btn primary" href={site.discord}><Icon name="discord" />Get told on release day</a>}
+      </div>
+    </section>
+  )}
+
+  <section class="band tight log">
+    <div class="wrap">
+      <h2>Release history</h2>
+      <p class="muted">Straight from <a href={site.releases}>GitHub Releases</a>, updated every time the site rebuilds.</p>
+      {list.map((r) => (
+        <article id={r.tag}>
+          <header>
+            <h3><a href={`#${r.tag}`}>{r.tag}</a></h3>
+            <span class="small">{fmtDate(r.published)} · <a href={r.url}>on GitHub</a></span>
+          </header>
+          <details open={r === list[0]}>
+            <summary>{r === list[0] ? 'Release notes' : 'Show release notes'}</summary>
+            <div class="prose" set:html={render(r.body || 'No notes for this release.')} />
+          </details>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .next { background: radial-gradient(70% 60% at 30% 0%, rgb(138 180 255 / 0.12), transparent 70%); }
+  .hl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 48px; }
+  .hl > div { padding: 24px; }
+  .hl > div.big { background: linear-gradient(180deg, rgb(138 180 255 / 0.12), rgb(138 180 255 / 0.03)); border-color: rgb(138 180 255 / 0.3); }
+  .hl :global(svg) { color: var(--ice); margin-bottom: 14px; }
+  .hl h2 { font-size: 20px; font-stretch: 105%; margin-bottom: 8px; }
+  .hl p { color: var(--muted); margin: 0; }
+  .sub { font-size: 26px; }
+  .plat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 16px 0 36px; }
+  .plat p { color: var(--muted); margin: 0; }
+  .log { border-top: 1px solid var(--line); }
+  article { border-bottom: 1px solid var(--line); padding: 22px 0; }
+  article header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  article h3 { font-size: 24px; margin: 0; }
+  article h3 a { color: var(--text); text-decoration: none; }
+  summary { cursor: pointer; color: var(--ice); margin-top: 10px; width: fit-content; }
+  .prose { margin-top: 12px; color: var(--muted); }
+  .prose :global(h3) { color: var(--text); font-size: 17px; }
+  .prose :global(strong) { color: var(--text); }
+  @media (max-width: 900px) { .hl, .plat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 600px) { .hl, .plat { grid-template-columns: minmax(0, 1fr); } }
+</style>

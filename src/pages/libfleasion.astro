@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+
+const areas = [
+  ['image', 'texture', 'KTX, KTX2 and ordinary images in, PNG out. Resolves TexturePacks into colour, normal, metalness and roughness maps, and writes RGBA8 KTX2 with Roblox-style mip chains.'],
+  ['cube', 'mesh', 'Reads every Roblox FileMesh version, writes v2, converts to and from Wavefront OBJ, and exports skinned meshes as binary glTF.'],
+  ['box', 'csg', 'Unions and other SolidModels, converted to and from meshes.'],
+  ['film', 'animation', 'Keyframes and curves, playback, and retargeting onto R6 and R15 rigs.'],
+  ['file', 'rbx', 'Roblox places and models in binary (.rbxl, .rbxm) and XML (.rbxlx, .rbxmx). Read and edit them without opening Studio.'],
+  ['bolt', 'compression', 'LZ4, Zstandard and gzip as Roblox uses them, all in pure Rust.'],
+] as const;
+const points = [
+  ['Byte-for-byte verified', 'Every conversion is checked against the original source, so what comes out is exactly what Roblox would produce.'],
+  ['Fast', 'Written in Rust. Fleasion now does all of its conversions through it.'],
+  ['Standalone', 'It doesn\'t need Fleasion. Use it from Rust directly, or from Python through the built-in bindings.'],
+  ['Open source', 'Developed in the open in the Fleasion repository, under the same licence.'],
+] as const;
+const ideas = [
+  'Batch-convert a folder of meshes to OBJ or glTF for Blender',
+  'Edit or audit a place file in a script, without Studio',
+  'Build texture packs from your own images, with correct mip chains',
+  'Inspect animations and preview them on standard rigs',
+  'Write your own tools on top of the same engine Fleasion uses',
+];
+---
+<Base title="libfleasion" description="libfleasion is Fleasion's conversion engine as a standalone Rust library with Python bindings: Roblox textures, meshes, CSG, animations and place files, verified byte for byte.">
+  <section class="band hero">
+    <div class="wrap grid2">
+      <div>
+        <p class="kicker">For developers · new in v2.5.0</p>
+        <h1>libfleasion</h1>
+        <p class="lede">The engine behind Fleasion, now a library anyone can use. It reads, converts and writes Roblox textures, meshes, CSG, animations and place files, and verifies every output byte for byte.</p>
+        <div class="btns">
+          <a class="btn primary" href={`${site.repo}/tree/main/libfleasion`}><Icon name="github" />View the source</a>
+          <a class="btn" href={site.discord}><Icon name="discord" />Talk to the developers</a>
+        </div>
+      </div>
+      <div class="code">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="py" type="button">Mesh to OBJ</button>
+          <button role="tab" aria-selected="false" data-tab="mesh" type="button">OBJ to mesh</button>
+        </div>
+<pre data-panel="py"><code><span class="c"># Turn a Roblox mesh into an OBJ for Blender</span>
+<span class="k">from</span> libfleasion.mesh <span class="k">import</span> Mesh
+
+mesh = Mesh.read(<span class="s">"sword.mesh"</span>)
+mesh.to_obj(out=<span class="s">"sword.obj"</span>)</code></pre>
+<pre data-panel="mesh" hidden><code><span class="c"># And back again: OBJ to Roblox mesh v2</span>
+<span class="k">from</span> libfleasion.mesh <span class="k">import</span> Mesh
+
+obj = open(<span class="s">"sword.obj"</span>).read()
+Mesh.from_obj(obj).to_v2(out=<span class="s">"sword.mesh"</span>)</code></pre>
+        <p class="small">API shown as of the v2.5.0 code and may change before a packaged release.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight pts">
+    <div class="wrap row">
+      {points.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="kicker">What's inside</p>
+      <h2>One library, every Roblox format Fleasion touches.</h2>
+      <div class="areas">
+        {areas.map(([icon, name, d]) => (
+          <div class="area glass">
+            <div class="ah"><Icon name={icon} size={22} /><code>libfleasion.{name}</code></div>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight alt">
+    <div class="wrap grid2">
+      <div>
+        <h2>What you could build</h2>
+        <ul class="ideas">{ideas.map((i) => <li><Icon name="arrow" size={18} />{i}</li>)}</ul>
+      </div>
+      <div class="glass cta">
+        <h3>Using it, or want to help?</h3>
+        <p class="muted">libfleasion lives in the <code>libfleasion/</code> folder of the Fleasion repository. It builds with Cargo for Rust, or with maturin for the Python package. Pull requests are welcome.</p>
+        <a class="btn" href={`${site.repo}/blob/main/CONTRIBUTING.md`}>Contributing guide<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: radial-gradient(60% 80% at 90% 0%, rgb(199 162 255 / 0.12), transparent 70%), radial-gradient(50% 60% at 0% 100%, rgb(138 180 255 / 0.08), transparent 70%); }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  h1 { font-family: var(--mono); font-stretch: 100%; font-weight: 700; letter-spacing: -0.03em; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .code pre { background: #05060a; padding: 24px 26px; font-size: 15px; box-shadow: 0 30px 60px -30px #000; border-top-left-radius: 0; }
+  .tabs { display: flex; gap: 2px; }
+  .tabs button { font: 500 14px var(--body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-bottom: 0; padding: 10px 16px; border-radius: 10px 10px 0 0; cursor: pointer; min-height: 40px; }
+  .tabs button[aria-selected='true'] { background: #05060a; color: var(--text); }
+  .c { color: var(--faint); } .k { color: #c7a2ff; } .s { color: var(--mint); }
+  .pts { border-block: 1px solid var(--line); background: var(--well); }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .row h3 { margin-bottom: 6px; }
+  .row p { color: var(--muted); margin: 0; font-size: 15px; }
+  .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .area { padding: 22px; }
+  .ah { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .ah :global(svg) { color: var(--ice); }
+  .ah code { font-size: 15px; background: none; border: 0; padding: 0; color: var(--text); }
+  .area p { color: var(--muted); margin: 0; font-size: 15px; }
+  .alt { background: var(--surface); border-block: 1px solid var(--line); }
+  .ideas { list-style: none; padding: 0; display: grid; gap: 12px; }
+  .ideas li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; color: var(--muted); }
+  .ideas :global(svg) { color: var(--ice); margin-top: 3px; }
+  .cta { padding: 28px; }
+  @media (max-width: 960px) { .grid2 { grid-template-columns: minmax(0, 1fr); } .row, .areas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 600px) { .row, .areas { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b === t)));
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.tab));
+  }));
+</script>

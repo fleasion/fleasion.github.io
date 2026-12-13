@@ -1,0 +1,28 @@
+name: Report a pack
+description: Tell the maintainers about a broken, stolen or unsafe pack in the gallery
+title: "Report: "
+labels: ["pack-report"]
+body:
+  - type: input
+    id: pack
+    attributes:
+      label: Pack link
+      placeholder: https://fleasion.github.io/packs/rivals-minecraft-textures/
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: What's wrong?
+      options:
+        - It doesn't work or the link is broken
+        - It's someone else's work without credit
+        - Adult, hateful or shocking content
+        - It tries to get people to download or run something
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details

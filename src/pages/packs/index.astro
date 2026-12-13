@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import PackCard from '../../components/PackCard.astro';
+import Icon from '../../components/Icon.astro';
+import { packs, games, kinds, creators } from '../../lib/packs';
+---
+<Base title="Community packs" description={`${packs.length} Fleasion packs made by the community: texture packs, skies, skins, sounds and presets for ${games.slice(0, 5).join(', ')} and more.`}>
+  <section class="band tight top">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">Community packs</p>
+          <h1>Packs</h1>
+          <p class="lede">{packs.length} packs from {creators} creators. Pick one, download its config, and drop it into Fleasion. Anyone can add theirs.</p>
+        </div>
+        <a class="btn primary" href="/packs/submit/"><Icon name="plus" />Submit a pack</a>
+      </div>
+
+      <div class="filters glass">
+        <label class="search">
+          <Icon name="search" size={18} />
+          <span class="sr">Search packs</span>
+          <input id="q" type="search" placeholder="Search packs, games or creators" autocomplete="off" />
+        </label>
+        <div class="chips" role="group" aria-label="Game">
+          <button class="chip" type="button" data-game="" aria-pressed="true">All games</button>
+          {games.map((g) => <button class="chip" type="button" data-game={g} aria-pressed="false">{g}</button>)}
+        </div>
+        <div class="chips" role="group" aria-label="Type">
+          <button class="chip" type="button" data-kind="" aria-pressed="true">All types</button>
+          {kinds.map((k) => <button class="chip" type="button" data-kind={k} aria-pressed="false">{k}</button>)}
+        </div>
+      </div>
+
+      <p class="small count" aria-live="polite"><span id="n">{packs.length}</span> packs</p>
+      <div class="cards" id="cards">
+        {packs.map((p, i) => <PackCard pack={p} eager={i < 6} />)}
+      </div>
+      <div class="empty glass" id="empty" hidden>
+        <h2>Nothing here yet.</h2>
+        <p class="muted">No pack matches that. Made one? <a href="/packs/submit/">Add it to the gallery</a>.</p>
+      </div>
+
+      <p class="small foot">Packs are made by the community, not the Fleasion team. Configs are JSON files: they can't run code, but always check what a pack replaces before you use it. <a href="https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml">Report a pack</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .head .lede { margin: 0; }
+  .filters { margin-top: 32px; padding: 16px; display: grid; gap: 14px; position: sticky; top: 76px; z-index: 5; background: rgb(16 17 24 / 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .search { display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 48px; border-radius: 12px; background: var(--well); border: 1px solid var(--line); color: var(--muted); }
+  .search:focus-within { border-color: var(--ice); }
+  .search input { flex: 1; background: none; border: 0; outline: 0; color: var(--text); font: 16px var(--body); min-height: 46px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chips .chip { flex: none; }
+  .count { margin: 24px 0 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .cards :global(.card[hidden]) { display: none; }
+  .empty { padding: 40px; text-align: center; }
+  .foot { margin-top: 40px; max-width: 80ch; }
+  @media (max-width: 700px) { .filters { position: static; } }
+</style>
+
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('#cards .card')];
+  const n = document.getElementById('n')!;
+  const empty = document.getElementById('empty')!;
+  const url = new URL(location.href);
+  let game = url.searchParams.get('game') ?? '';
+  let kind = url.searchParams.get('kind') ?? '';
+  q.value = url.searchParams.get('q') ?? '';
+
+  function press(attr: string, value: string) {
+    document.querySelectorAll<HTMLButtonElement>(`.chip[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === value)));
+  }
+  function apply() {
+    const text = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (!game || c.dataset.game === game) && (!kind || c.dataset.kind!.split('|').includes(kind)) && (!text || c.dataset.text!.includes(text));
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    n.textContent = String(shown);
+    empty.hidden = shown > 0;
+    press('game', game); press('kind', kind);
+    const u = new URL(location.href);
+    for (const [k, v] of [['game', game], ['kind', kind], ['q', q.value.trim()]]) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+    history.replaceState(null, '', u);
+  }
+  document.querySelectorAll<HTMLButtonElement>('.chip[data-game]').forEach((b) => b.addEventListener('click', () => { game = b.dataset.game!; apply(); }));
+  document.querySelectorAll<HTMLButtonElement>('.chip[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind!; apply(); }));
+  q.addEventListener('input', apply);
+  apply();
+</script>

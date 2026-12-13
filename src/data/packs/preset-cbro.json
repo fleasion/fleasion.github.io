@@ -1,0 +1,16 @@
+{
+  "id": "preset-cbro",
+  "title": "CBRO asset list",
+  "game": "Counter Blox",
+  "placeId": 301549746,
+  "kind": [
+    "Preset"
+  ],
+  "creator": "Tyler",
+  "config": "https://raw.githubusercontent.com/FleaNafo/Cb-Ro.json/refs/heads/main/CBRO.json",
+  "originals": "https://raw.githubusercontent.com/FleaNafo/Cb-Ro.json/refs/heads/main/CBRO.json",
+  "inApp": true,
+  "icon": "cbro",
+  "description": "Ships inside Fleasion's PreJsons menu: the game's asset list, kept up to date by its maintainer.",
+  "added": "2026-07-01"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rivals-no-textures",
+  "title": "No textures",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures",
+    "Removal"
+  ],
+  "creator": "AbegAshford",
+  "creatorUrl": "https://github.com/AbegAshford",
+  "source": "https://github.com/AbegAshford/fleasion-rivals-configs",
+  "config": "https://raw.githubusercontent.com/AbegAshford/fleasion-rivals-configs/main/texture/no%20textures.json",
+  "image": "rivals-no-textures.webp",
+  "description": "Strips the arena back to flat surfaces for the cleanest possible view.",
+  "license": "MIT",
+  "featured": false,
+  "added": "2026-07-28"
+}

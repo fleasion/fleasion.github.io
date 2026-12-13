@@ -1,0 +1,16 @@
+{
+  "id": "preset-mmm2",
+  "title": "MMM2 asset list",
+  "game": "Murder Mystery 2",
+  "placeId": 142823291,
+  "kind": [
+    "Preset"
+  ],
+  "creator": "Sky",
+  "config": "https://raw.githubusercontent.com/CfwSky/MM2-Floppr/refs/heads/main/ORIGINAL.json",
+  "originals": "https://raw.githubusercontent.com/CfwSky/MM2-Floppr/refs/heads/main/ORIGINAL.json",
+  "inApp": true,
+  "icon": "mmm2",
+  "description": "Ships inside Fleasion's PreJsons menu: the game's asset list, kept up to date by its maintainer.",
+  "added": "2026-07-01"
+}

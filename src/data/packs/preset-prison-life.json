@@ -1,0 +1,16 @@
+{
+  "id": "preset-prison-life",
+  "title": "Prison Life preset",
+  "game": "Prison Life",
+  "placeId": 155615604,
+  "kind": [
+    "Preset"
+  ],
+  "creator": "Sky",
+  "config": "https://raw.githubusercontent.com/CfwSky/PrisonLife-Floppr/refs/heads/main/REPLACEMENT.json",
+  "originals": "https://raw.githubusercontent.com/CfwSky/PrisonLife-Floppr/refs/heads/main/ORIGINAL.json",
+  "inApp": true,
+  "icon": "prison-life",
+  "description": "Ships inside Fleasion's PreJsons menu: the game's asset list plus ready-made replacements, kept up to date by its maintainer.",
+  "added": "2026-07-01"
+}

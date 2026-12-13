@@ -1,0 +1,84 @@
+name: Submit a pack
+description: Add your Fleasion pack to the community gallery on fleasion.github.io/packs
+title: "Pack: "
+labels: ["pack-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and a bot checks your pack and adds it to the gallery within a few minutes. If something's wrong it'll comment here, and you can edit this issue to try again.
+  - type: input
+    id: name
+    attributes:
+      label: Pack name
+      placeholder: Minecraft textures
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: The Roblox game it's for. Use "Multiple games" if it works everywhere.
+      placeholder: Rivals
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Game link or place ID (optional)
+      placeholder: https://www.roblox.com/games/17625359962/RIVALS
+  - type: checkboxes
+    id: kind
+    attributes:
+      label: What does it change?
+      options:
+        - label: Textures
+        - label: Sky
+        - label: Skins
+        - label: Sounds
+        - label: Removal
+        - label: Models
+        - label: Animations
+        - label: Modpack
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One or two sentences, up to 300 characters.
+    validations:
+      required: true
+  - type: input
+    id: config
+    attributes:
+      label: Config link
+      description: A link to your config's .json file on GitHub (a repository file or a gist).
+      placeholder: https://github.com/you/your-pack/blob/main/pack.json
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Preview screenshot
+      description: Drag a 16:9 in-game screenshot into this box. PNG, JPG or WebP, under 8 MB.
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: Creator name to show (optional)
+      description: Leave empty to use your GitHub name.
+  - type: input
+    id: source
+    attributes:
+      label: Source or repository link (optional)
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: My config is a Fleasion JSON file, and nothing in it asks people to download or run programs.
+          required: true
+        - label: It's safe for work, with no adult, hateful or shocking content.
+          required: true
+        - label: I made it, or I have permission and credit the original creators in the description.
+          required: true

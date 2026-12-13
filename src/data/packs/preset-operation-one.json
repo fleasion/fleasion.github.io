@@ -1,0 +1,16 @@
+{
+  "id": "preset-operation-one",
+  "title": "Operation One asset list",
+  "game": "Operation One",
+  "placeId": 72920620366355,
+  "kind": [
+    "Preset"
+  ],
+  "creator": "lia",
+  "config": "https://raw.githubusercontent.com/pipluplia/Fleasion-PreJSONs/refs/heads/main/OperationOne.json",
+  "originals": "https://raw.githubusercontent.com/pipluplia/Fleasion-PreJSONs/refs/heads/main/OperationOne.json",
+  "inApp": true,
+  "icon": "operation-one",
+  "description": "Ships inside Fleasion's PreJsons menu: the game's asset list, kept up to date by its maintainer.",
+  "added": "2026-07-01"
+}

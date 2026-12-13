@@ -1,0 +1,16 @@
+{
+  "id": "preset-arsenal",
+  "title": "Arsenal preset",
+  "game": "Arsenal",
+  "placeId": 286090429,
+  "kind": [
+    "Preset"
+  ],
+  "creator": "Sky",
+  "config": "https://raw.githubusercontent.com/CfwSky/ARSENAL-FLOPPR/refs/heads/main/REPLACEMENT.json",
+  "originals": "https://raw.githubusercontent.com/CfwSky/ARSENAL-FLOPPR/refs/heads/main/ORIGINAL.json",
+  "inApp": true,
+  "icon": "arsenal",
+  "description": "Ships inside Fleasion's PreJsons menu: the game's asset list plus ready-made replacements, kept up to date by its maintainer.",
+  "added": "2026-07-01"
+}

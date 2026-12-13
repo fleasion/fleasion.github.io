@@ -1,0 +1,16 @@
+{
+  "id": "preset-town",
+  "title": "Town preset",
+  "game": "Town",
+  "placeId": 4991214437,
+  "kind": [
+    "Preset"
+  ],
+  "creator": "Altruissms",
+  "config": "https://raw.githubusercontent.com/fentanylgaming7-ctrl/fleasion-town/refs/heads/main/town-replacements.json",
+  "originals": "https://raw.githubusercontent.com/fentanylgaming7-ctrl/fleasion-town/refs/heads/main/town-originals.json",
+  "inApp": true,
+  "icon": "town",
+  "description": "Ships inside Fleasion's PreJsons menu: the game's asset list plus ready-made replacements, kept up to date by its maintainer.",
+  "added": "2026-07-01"
+}

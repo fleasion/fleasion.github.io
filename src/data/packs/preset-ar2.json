@@ -1,0 +1,16 @@
+{
+  "id": "preset-ar2",
+  "title": "AR2 asset list",
+  "game": "Apocalypse Rising 2",
+  "placeId": 863266079,
+  "kind": [
+    "Preset"
+  ],
+  "creator": "tinyperruzo",
+  "config": "https://raw.githubusercontent.com/standingmcdonalds/ar2fleasion/refs/heads/main/ar2%20new.json",
+  "originals": "https://raw.githubusercontent.com/standingmcdonalds/ar2fleasion/refs/heads/main/ar2%20new.json",
+  "inApp": true,
+  "icon": "ar2",
+  "description": "Ships inside Fleasion's PreJsons menu: the game's asset list, kept up to date by its maintainer.",
+  "added": "2026-07-01"
+}

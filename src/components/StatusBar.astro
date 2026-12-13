@@ -1,0 +1,40 @@
+---
+// The status line on every page. Edit src/data/status.json to change it.
+import status from '../data/status.json';
+const labels = { working: 'Working', down: 'Not working', update: 'Update out' } as const;
+const state = (status.state in labels ? status.state : 'working') as keyof typeof labels;
+---
+<div class={`status ${state}`} role="status">
+  <div class="wrap row">
+    <span class="dot" aria-hidden="true"></span>
+    <strong>{labels[state]}</strong>
+    <span class="headline">{status.headline}</span>
+    {status.date && <span class="count" data-date={status.date}></span>}
+    <a href="/faq/#working">Details</a>
+  </div>
+</div>
+
+<style>
+  .status { font-size: 14px; border-bottom: 1px solid var(--line); background: var(--well); }
+  .row { display: flex; align-items: center; gap: 10px; min-height: 42px; flex-wrap: wrap; padding-block: 8px; }
+  .dot { width: 9px; height: 9px; transform: rotate(45deg); border-radius: 2px; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); flex: none; }
+  strong { color: var(--c); font-weight: 600; }
+  .headline { color: var(--text); }
+  .count { color: var(--muted); }
+  .count:empty { display: none; }
+  a { margin-left: auto; color: var(--muted); }
+  .working { --c: var(--mint); }
+  .down { --c: var(--amber); }
+  .update { --c: var(--ice); }
+  @media (max-width: 640px) { a { margin-left: 0; } }
+</style>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('.status .count')) {
+    const [y, m, d] = (el.dataset.date ?? '').split('-').map(Number);
+    if (!y) continue;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const days = Math.round((new Date(y, m - 1, d).getTime() - today.getTime()) / 864e5);
+    el.textContent = days > 1 ? `${days} days to go` : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : '';
+  }
+</script>

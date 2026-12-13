@@ -1,0 +1,18 @@
+{
+  "id": "rivals-teal-pattern-textures",
+  "title": "Teal pattern textures",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures"
+  ],
+  "creator": "AbegAshford",
+  "creatorUrl": "https://github.com/AbegAshford",
+  "source": "https://github.com/AbegAshford/fleasion-rivals-configs",
+  "config": "https://raw.githubusercontent.com/AbegAshford/fleasion-rivals-configs/main/texture/teal%20pattern%20arena%20textures.json",
+  "image": "rivals-teal-pattern-textures.webp",
+  "description": "Patterned floors and walls in a muted palette.",
+  "license": "MIT",
+  "featured": false,
+  "added": "2026-07-28"
+}

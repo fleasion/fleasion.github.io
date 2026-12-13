@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import status from '../data/status.json';
+import next from '../data/next-release.json';
+import { latest, byPlatform, mb, sha, fmtDate, platformLabel, platformNote } from '../lib/releases';
+
+const rel = await latest();
+const files = byPlatform(rel);
+const icons = { windows: 'windows', macos: 'apple', linux: 'linux' } as const;
+const order = ['windows', 'macos', 'linux'] as const;
+const down = status.state === 'down';
+
+const install = [
+  ['Windows', [
+    'Download the .exe and run it. Windows may show a SmartScreen warning for new releases: choose More info, then Run anyway.',
+    'If you see "DLL load failed", move the .exe to another folder such as Documents, and clear %temp% of old _MEI folders.',
+    'Fleasion opens in the system tray. Left-click the icon to show the window.',
+  ]],
+  ['macOS', [
+    'Unzip the download and move Fleasion to Applications.',
+    'On first launch Fleasion asks which browser you use for roblox.com. Choose Always Allow when macOS asks about browser data, so it only asks once.',
+    'Launch Roblox from Fleasion. Opening it from a browser link skips the proxy.',
+  ]],
+  ['Linux', [
+    'Fleasion works with the Sober Flatpak (org.vinegarhq.Sober).',
+    'Install PortAudio from your package manager. On Arch, also run: sudo pacman -S --needed qt6-base',
+    'Make the file executable (chmod +x) and run it.',
+  ]],
+] as const;
+---
+<Base title="Download" description={`Download Fleasion ${rel.tag} for Windows, macOS or Linux. Free and open source, from the official GitHub releases, with SHA-256 checksums.`}>
+  <section class="band tight">
+    <div class="wrap">
+      <p class="kicker">Official downloads</p>
+      <h1>Download Fleasion</h1>
+      <p class="lede">Every file comes straight from our <a href={site.releases}>GitHub Releases</a>. Free, no account, no installer extras.</p>
+
+      {down && (
+        <div class="warn glass" role="note">
+          <Icon name="alert" size={22} />
+          <div>
+            <strong>{status.headline}</strong>
+            <p>{status.detail} {rel.tag} is below for reference, but it won't work until {next.version} is out. <a href={site.discord}>Join the Discord</a> to hear the moment it lands.</p>
+          </div>
+        </div>
+      )}
+
+      <div class="plats">
+        {order.filter((p) => files[p]).map((p) => {
+          const a = files[p]!;
+          const hash = sha(a);
+          return (
+            <div class="plat glass">
+              <div class="ph"><Icon name={icons[p]} size={28} /><h2>{platformLabel[p]}</h2></div>
+              <p class="muted">{platformNote[p]}</p>
+              <a class="btn primary" href={a.url}><Icon name="download" />Download {rel.tag}</a>
+              <p class="small">{a.name} · {mb(a.size)}</p>
+              {hash && (
+                <div class="hash">
+                  <span class="small">SHA-256</span>
+                  <code>{hash}</code>
+                  <button type="button" class="copy" data-copy={hash} aria-label={`Copy ${platformLabel[p]} SHA-256`}><Icon name="copy" size={16} /></button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <p class="small">Released {fmtDate(rel.published)}. <a href={rel.url}>Release notes</a> · <a href={site.releases}>All releases</a> · <a href="/whats-new/">What's new</a></p>
+    </div>
+  </section>
+
+  <section class="band tight alt">
+    <div class="wrap">
+      <h2>Installing</h2>
+      <div class="inst">
+        {install.map(([os, steps]) => (
+          <div>
+            <h3>{os}</h3>
+            <ol>{steps.map((s) => <li>{s}</li>)}</ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight" id="verify">
+    <div class="wrap two">
+      <div>
+        <h2>Check you have the real thing</h2>
+        <p class="muted">Copies of Fleasion with malware in them are out there, including on fleasion.com, which is not ours. The only official sources are this site, <a href={site.releases}>GitHub Releases</a> and our <a href={site.discord}>Discord</a>.</p>
+        <ul class="red">
+          <li>There is no paid, "premium" or mobile version.</li>
+          <li>We never post builds on file hosts like gofile, Mediafire or Google Drive.</li>
+          <li>Videos offering an early "fixed" build are not from us.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Compare the checksum</h3>
+        <p class="muted">The SHA-256 above must match your file exactly.</p>
+        <pre><code><span class="c"># Windows (PowerShell)</span>
+Get-FileHash .\Fleasion-*-Windows.exe
+
+<span class="c"># macOS</span>
+shasum -a 256 Fleasion-*-MacOS-Universal.zip
+
+<span class="c"># Linux</span>
+sha256sum Fleasion-*-Linux</code></pre>
+        <p class="small">Want to build it yourself? It's all on <a href={site.repo}>GitHub</a>; see CONTRIBUTING.md.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .warn { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; padding: 18px 20px; margin: 28px 0 8px; border-color: rgb(255 190 69 / 0.35); background: rgb(255 190 69 / 0.07); }
+  .warn :global(svg) { color: var(--amber); margin-top: 2px; }
+  .warn p { margin: 4px 0 0; color: var(--muted); }
+  .plats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 18px; }
+  .plat { padding: 24px; display: grid; gap: 12px; align-content: start; }
+  .plat p { margin: 0; }
+  .ph { display: flex; gap: 12px; align-items: center; }
+  .ph h2 { font-size: 24px; margin: 0; }
+  .hash { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--well); border: 1px solid var(--line); }
+  .hash .small { grid-column: 1 / -1; font-size: 12px; }
+  .hash code { background: none; border: 0; padding: 0; font-size: 12px; color: var(--muted); }
+  .copy { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; }
+  .copy:hover { color: var(--text); }
+  .alt { background: var(--surface); border-block: 1px solid var(--line); }
+  .inst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 18px; }
+  .inst ol { padding-left: 1.2em; color: var(--muted); display: grid; gap: 8px; margin: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); }
+  .red { padding-left: 1.2em; color: var(--muted); display: grid; gap: 6px; }
+  .c { color: var(--faint); }
+  @media (max-width: 900px) { .plats, .inst, .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); b.style.color = 'var(--mint)'; setTimeout(() => (b.style.color = ''), 1200); } catch {}
+    });
+  }
+</script>

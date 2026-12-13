@@ -1,0 +1,46 @@
+---
+import Logo from './Logo.astro';
+import site from '../data/site.json';
+const cols = [
+  ['Fleasion', [['/download/', 'Download'], ['/whats-new/', "What's new"], ['/faq/', 'FAQ'], [site.releases, 'All releases']]],
+  ['Community', [['/packs/', 'Packs'], ['/packs/submit/', 'Submit a pack'], [site.discord, 'Discord'], [site.kofi, 'Ko-fi']]],
+  ['Developers', [['/libfleasion/', 'libfleasion'], [site.repo, 'Source code'], [`${site.repo}/issues`, 'Report a bug'], [site.siteRepo, 'This website']]],
+] as const;
+---
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <a class="brand" href="/"><Logo size={30} />Fleasion</a>
+        <p>Free, open-source Roblox asset replacement. Made by volunteers and kept going by its community.</p>
+        <p class="kofi">Like it? You can <a href={site.kofi}>support us on Ko-fi</a>. Supporters get a role in the Discord.</p>
+      </div>
+      {cols.map(([title, links]) => (
+        <div>
+          <h2>{title}</h2>
+          <ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="legal">
+      <p>Official downloads come only from <a href={site.releases}>GitHub Releases</a>. Sites such as fleasion.com are not ours and have served malware.</p>
+      <p>Fleasion is not affiliated with or endorsed by Roblox Corporation. GPL-3.0. © {new Date().getFullYear()} Fleasion contributors.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--line); background: var(--well); padding-block: 56px 32px; font-size: 15px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 800 19px var(--display); font-stretch: 112%; margin-bottom: 14px; }
+  .about p { color: var(--muted); max-width: 40ch; }
+  .kofi { font-size: 14px; }
+  h2 { font: 600 14px var(--body); color: var(--text); margin-bottom: 12px; letter-spacing: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  li a { color: var(--muted); text-decoration: none; display: inline-block; padding: 4px 0; }
+  li a:hover { color: var(--text); }
+  .legal { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; display: grid; gap: 4px; }
+  .legal p { margin: 0; }
+  .legal a { color: var(--muted); }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .about { grid-column: 1 / -1; } }
+</style>

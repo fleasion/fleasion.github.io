@@ -1,0 +1,18 @@
+{
+  "id": "rivals-gray-arena-textures",
+  "title": "Gray Arena textures",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures"
+  ],
+  "creator": "AbegAshford",
+  "creatorUrl": "https://github.com/AbegAshford",
+  "source": "https://github.com/AbegAshford/fleasion-rivals-configs",
+  "config": "https://raw.githubusercontent.com/AbegAshford/fleasion-rivals-configs/main/texture/Gray%20arena%20textures.json",
+  "image": "rivals-gray-arena-textures.webp",
+  "description": "A soft gray grid across the whole arena.",
+  "license": "MIT",
+  "featured": false,
+  "added": "2026-07-28"
+}

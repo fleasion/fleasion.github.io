@@ -1,0 +1,16 @@
+{
+  "id": "preset-redliner",
+  "title": "Redliner asset list",
+  "game": "Redliner",
+  "placeId": 94987506187454,
+  "kind": [
+    "Preset"
+  ],
+  "creator": "lia",
+  "config": "https://raw.githubusercontent.com/pipluplia/Fleasion-PreJSONs/refs/heads/main/Redliner.json",
+  "originals": "https://raw.githubusercontent.com/pipluplia/Fleasion-PreJSONs/refs/heads/main/Redliner.json",
+  "inApp": true,
+  "icon": "redliner",
+  "description": "Ships inside Fleasion's PreJsons menu: the game's asset list, kept up to date by its maintainer.",
+  "added": "2026-07-01"
+}

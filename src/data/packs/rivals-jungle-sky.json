@@ -1,0 +1,18 @@
+{
+  "id": "rivals-jungle-sky",
+  "title": "Jungle sky",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Sky"
+  ],
+  "creator": "AbegAshford",
+  "creatorUrl": "https://github.com/AbegAshford",
+  "source": "https://github.com/AbegAshford/fleasion-rivals-configs",
+  "config": "https://raw.githubusercontent.com/AbegAshford/fleasion-rivals-configs/main/sky/Junglesky.json",
+  "image": "rivals-jungle-sky.webp",
+  "description": "Misty green mountains around the whole map.",
+  "license": "MIT",
+  "featured": false,
+  "added": "2026-07-28"
+}
