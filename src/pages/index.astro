@@ -7,7 +7,7 @@ import Compare from '../components/Compare.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 import PackCard from '../components/PackCard.astro';
 import site from '../data/site.json';
-import status from '../data/status.json';
+import { state } from '../lib/release';
 import { packs, community, games, creators, swaps, imageFor } from '../lib/packs';
 import { totals, compact } from '../lib/releases';
 
@@ -15,7 +15,7 @@ const { downloads } = await totals();
 const featured = community.filter((p) => p.featured).slice(0, 8);
 const sky = packs.find((p) => p.id === 'rivals-heaven-sky')!;
 const tex = packs.find((p) => p.id === 'rivals-minecraft-textures')!;
-const down = status.state === 'down';
+const down = state === 'down';
 
 const stats = [
   [compact(downloads), 'downloads of Fleasion 2'],

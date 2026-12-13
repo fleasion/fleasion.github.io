@@ -6,6 +6,7 @@ import image from '../assets/app/scraper-image.png';
 import anim from '../assets/app/scraper-anim.png';
 import solid from '../assets/app/scraper-solid.png';
 import mods from '../assets/app/modifications.png';
+import { next } from '../lib/release';
 
 const views = [
   { id: 'mesh', icon: 'i-lucide-box', title: 'Meshes', text: 'Fleasion records each asset the game downloads. Meshes open in a 3D viewer with vertex and face counts.', img: mesh },
@@ -41,7 +42,7 @@ const views = [
         </div>
       ))}
     </div>
-    <p class="small m-0 border-t border-line px-3.5 py-2.5">Screenshots from Fleasion 2.4. The interface changes in v2.5.0.</p>
+    <p class="small m-0 border-t border-line px-3.5 py-2.5">Screenshots from Fleasion 2.4. The interface changes in {next.version}.</p>
   </div>
 </div>
 

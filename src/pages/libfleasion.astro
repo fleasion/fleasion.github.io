@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import { next } from '../lib/release';
 
 const areas = [
   ['i-lucide-image', 'texture', 'KTX, KTX2 and ordinary images in, PNG out. Resolves TexturePacks into colour, normal, metalness and roughness maps, and writes RGBA8 KTX2 with Roblox-style mip chains.'],
@@ -50,7 +51,7 @@ mesh.to_obj(out=<span class="syn-s">"sword.obj"</span>)</code></pre>
 
 obj = open(<span class="syn-s">"sword.obj"</span>).read()
 Mesh.from_obj(obj).to_v2(out=<span class="syn-s">"sword.mesh"</span>)</code></pre>
-        <p class="small mt-3">API shown as of the v2.5.0 code and may change before a packaged release.</p>
+        <p class="small mt-3">API shown as of the {next.version} code and may change before a packaged release.</p>
       </div>
     </div>
   </section>

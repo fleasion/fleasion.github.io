@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import status from '../data/status.json';
-import next from '../data/next-release.json';
+import { headline, detail, next } from '../lib/release';
 
 // [id, question, answer as HTML]
 const groups: [string, [string, string, string][]][] = [
   ['Getting started', [
-    ['working', 'Does Fleasion work right now?', `${status.headline} ${status.detail} The status bar at the top of every page always shows the latest.`],
+    ['working', 'Does Fleasion work right now?', `${headline} ${detail} The status bar at the top of every page always shows the latest.`],
     ['what', 'What is Fleasion?', 'A free, open-source desktop app that replaces Roblox assets (textures, skies, sounds, meshes, animations) as the game downloads them. It also captures, previews and exports everything Roblox loads.'],
     ['others', 'Can other players see my changes?', 'No. Everything happens on your computer, so only you see them. Nothing on Roblox\'s servers changes.'],
     ['platforms', 'What does it run on?', 'Windows 10 and 11, macOS 11 and later, and Linux through Sober and other supported clients. There is no mobile or console version.'],

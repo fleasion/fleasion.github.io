@@ -1,19 +1,20 @@
 ---
-// The status line on every page. Edit src/data/status.json to change it.
-import status from '../data/status.json';
+// The status line on every page. Edit src/data/status.json to change it;
+// the release date and version come from src/data/next-release.json.
+import { state, headline, countdown } from '../lib/release';
 const states = {
   working: { label: 'Working', text: 'text-mint', dot: 'bg-mint shadow-[0_0_0_4px_rgb(79_224_166/0.22)]' },
   down: { label: 'Not working', text: 'text-amber', dot: 'bg-amber shadow-[0_0_0_4px_rgb(255_190_69/0.22)]' },
   update: { label: 'Update out', text: 'text-ice', dot: 'bg-ice shadow-[0_0_0_4px_rgb(138_180_255/0.22)]' },
 } as const;
-const s = states[(status.state in states ? status.state : 'working') as keyof typeof states];
+const s = states[state];
 ---
 <div class="border-b border-line bg-well text-sm" role="status">
   <div class="wrap flex min-h-10.5 flex-wrap items-center gap-2.5 py-2">
     <span class={`size-2.25 shrink-0 rotate-45 rounded-[2px] ${s.dot}`} aria-hidden="true"></span>
     <strong class={`font-semibold ${s.text}`}>{s.label}</strong>
-    <span>{status.headline}</span>
-    {status.date && <span class="text-muted empty:hidden" data-countdown={status.date}></span>}
+    <span>{headline}</span>
+    {countdown && <span class="text-muted empty:hidden" data-countdown={countdown}></span>}
     <a class="text-muted sm:ml-auto" href="/faq/#working">Details</a>
   </div>
 </div>

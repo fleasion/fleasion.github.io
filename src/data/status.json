@@ -1,8 +1,7 @@
 {
-  "_help": "Edit this file to change the status bar on every page. state is one of: working, down, update. Keep headline short. Set date to an upcoming release day (YYYY-MM-DD) to show a countdown, or null.",
+  "_help": "Status bar on every page. state is one of: working, down, update. In headline and detail, {version} and {when} are filled in from next-release.json (for example \"v2.5.0\" and \"on 25 December\"), so the release date is only ever set there. The countdown shows while state is not working and the next release is not out.",
   "state": "down",
-  "headline": "The fix ships in v2.5.0 on 25 December.",
-  "detail": "Current builds don't work after a Roblox change. v2.5.0, out on 25 December, fixes this. Builds shared elsewhere as early fixes are not official.",
-  "date": "2026-12-25",
+  "headline": "The fix ships in {version} {when}.",
+  "detail": "Current builds don't work after a Roblox change. {version}, out {when}, fixes this. Builds shared elsewhere as early fixes are not official.",
   "updated": "2026-12-13"
 }

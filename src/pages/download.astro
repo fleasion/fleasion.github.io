@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import status from '../data/status.json';
-import next from '../data/next-release.json';
+import { state, next, when } from '../lib/release';
 import { latest, byPlatform, mb, sha, fmtDate, platformLabel, platformNote } from '../lib/releases';
 
 const rel = await latest();
 const files = byPlatform(rel);
 const icons = { windows: 'i-simple-icons-windows', macos: 'i-simple-icons-apple', linux: 'i-simple-icons-linux' } as const;
 const order = ['windows', 'macos', 'linux'] as const;
-const down = status.state === 'down';
+const down = state === 'down';
 
 const install = [
   ['Windows', [
@@ -38,7 +37,7 @@ const install = [
       {down && (
         <div class="glass mb-2 mt-6 grid grid-cols-[22px_minmax(0,1fr)] items-center gap-3.5 !border-amber/35 !bg-amber/7 px-4.5 py-3.5" role="note">
           <span class="i-lucide-triangle-alert size-5.5 text-amber" />
-          <p class="m-0 text-muted"><strong class="text-fg">{rel.tag} doesn't work right now</strong> because of a Roblox change. {next.version} fixes it and is out on {new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}. <a href="/whats-new/">What's coming</a></p>
+          <p class="m-0 text-muted"><strong class="text-fg">{rel.tag} doesn't work right now</strong> because of a Roblox change. {next.version} fixes it and is out {when}. <a href="/whats-new/">What's coming</a></p>
         </div>
       )}
 

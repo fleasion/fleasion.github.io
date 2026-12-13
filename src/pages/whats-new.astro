@@ -2,7 +2,7 @@
 import { marked } from 'marked';
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import next from '../data/next-release.json';
+import { next, releaseDayLong } from '../lib/release';
 import { changelog, fmtDate } from '../lib/releases';
 
 const list = (await changelog()).filter((r) => !r.prerelease);
@@ -13,7 +13,6 @@ const icons: Record<string, string> = {
   shield: 'i-lucide-shield-check', check: 'i-lucide-circle-check', cube: 'i-lucide-box', palette: 'i-lucide-palette', swap: 'i-lucide-arrow-left-right',
   users: 'i-lucide-users', flag: 'i-lucide-flag', globe: 'i-lucide-languages', bolt: 'i-lucide-zap',
 };
-const day = new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title="What's new" description={`What's new in Fleasion ${next.version} and every release before it: ${next.summary}`}>
   <section class="band-tight !pb-0">
@@ -25,8 +24,8 @@ const day = new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', mo
   {!shipped && (
     <section class="band-tight">
       <div class="wrap">
-        <div class="flex flex-wrap items-center gap-3.5"><h2 class="m-0 text-[clamp(28px,3vw,40px)]">{next.version}</h2><span class="tag">{next.released ? 'Out now' : `Coming ${day}`}</span></div>
-        <p class="mt-3 text-muted">{next.summary} {next.commits} changes since v2.4.1.</p>
+        <div class="flex flex-wrap items-center gap-3.5"><h2 class="m-0 text-[clamp(28px,3vw,40px)]">{next.version}</h2><span class="tag">{next.released ? 'Out now' : releaseDayLong ? `Coming ${releaseDayLong}` : 'Coming soon'}</span></div>
+        <p class="mt-3 text-muted">{next.summary} {next.commits} changes since {next.current}.</p>
         <div class="mb-10 mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {next.highlights.map((h, i) => (
             <div class={`glass p-6 ${i < 3 ? 'glow-ice !border-ice/30' : ''}`}>

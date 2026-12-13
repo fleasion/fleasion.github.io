@@ -8,10 +8,17 @@ Edit these on GitHub and commit to `main`. The site rebuilds itself in about a m
 
 | What | File |
 | --- | --- |
+| **Release date and version** of the next update | `src/data/next-release.json` (`date`, `version`) |
 | Status bar on every page (working / not working / update out) | `src/data/status.json` |
-| Highlights for the next release (home page and What's new) | `src/data/next-release.json` |
+| Highlights for the next release (What's new) | `src/data/next-release.json` |
 | Discord member count, links, fake domains | `src/data/site.json` |
 | A community pack | `src/data/packs/<id>.json` (set `"hidden": true` to take one down) |
+
+### Changing the release date
+
+The date is set in one place: `date` in `src/data/next-release.json`, as `YYYY-MM-DD` (for example `"2026-12-25"`). Set it to `null` if there's no date yet, and the site says "soon" instead. The status bar, its countdown, the download page notice, the FAQ and What's new all pick it up. Don't type the date into `status.json`: write `{when}` there and it becomes "on 25 December" or "soon". `{version}` works the same way.
+
+When the release is out, set `"released": true` in `next-release.json` and `"state": "working"` in `status.json`.
 
 Downloads, file sizes, SHA-256 checksums, download totals and the release history come from GitHub Releases automatically every time the site builds. It also rebuilds once a day.
 

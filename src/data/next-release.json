@@ -1,8 +1,9 @@
 {
-  "_help": "Highlights for the upcoming release, shown on the home page and /whats-new/. Once it ships, set released to true; the full notes then come from GitHub Releases.",
+  "_help": "The upcoming release. To move the release date, change date (YYYY-MM-DD, or null for \"soon\"); the status bar, countdown, download page, FAQ and What's new all update from it. current is the version people have now. When the release ships, set released to true; its full notes then come from GitHub Releases.",
   "version": "v2.5.0",
   "date": "2026-12-25",
   "released": false,
+  "current": "v2.4.1",
   "commits": 485,
   "summary": "Restores Fleasion after the latest Roblox change, moves all conversions to libfleasion, and adds a new interface and many fixes.",
   "highlights": [
