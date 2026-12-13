@@ -13,13 +13,17 @@ const render = (md: string) => marked.parse(md.replace(/^#{1,2} /gm, '### '), { 
 const day = new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title="What's new" description={`What's new in Fleasion ${next.version} and every release before it: ${next.summary}`}>
+  <section class="band tight intro">
+    <div class="wrap">
+      <h1>What's new</h1>
+      <p class="lede">Changes in each Fleasion release, newest first.</p>
+    </div>
+  </section>
   {!shipped && (
-    <section class="band next">
+    <section class="band tight next">
       <div class="wrap">
-        <p class="kicker">{next.released ? 'Out now' : `Coming ${day}`}</p>
-        <h1>Fleasion {next.version}</h1>
-        <p class="lede">{next.summary}</p>
-        <p class="small">{next.commits} changes since v2.4.1, from the Fleasion team and community contributors.</p>
+        <div class="vh"><h2>{next.version}</h2><span class="tag">{next.released ? 'Out now' : `Coming ${day}`}</span></div>
+        <p class="muted">{next.summary} {next.commits} changes since v2.4.1.</p>
         <div class="hl">
           {next.highlights.map((h, i) => (
             <div class={`glass ${i < 3 ? 'big' : ''}`}>
@@ -33,15 +37,14 @@ const day = new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', mo
         <div class="plat">
           {next.platforms.map((p) => <div><h3>{p.name}</h3><p>{p.text}</p></div>)}
         </div>
-        {!next.released && <a class="btn primary" href={site.discord}><Icon name="discord" />Get told on release day</a>}
       </div>
     </section>
   )}
 
   <section class="band tight log">
     <div class="wrap">
-      <h2>Release history</h2>
-      <p class="muted">Straight from <a href={site.releases}>GitHub Releases</a>, updated every time the site rebuilds.</p>
+      <h2>Earlier releases</h2>
+      <p class="muted">From <a href={site.releases}>GitHub Releases</a>.</p>
       {list.map((r) => (
         <article id={r.tag}>
           <header>
@@ -59,8 +62,10 @@ const day = new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', mo
 </Base>
 
 <style>
-  .next { background: radial-gradient(70% 60% at 30% 0%, rgb(138 180 255 / 0.12), transparent 70%); }
-  .hl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 48px; }
+  .intro { padding-bottom: 0; }
+  .vh { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .vh h2 { margin: 0; font-size: clamp(28px, 3vw, 40px); }
+  .hl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 40px; }
   .hl > div { padding: 24px; }
   .hl > div.big { background: linear-gradient(180deg, rgb(138 180 255 / 0.12), rgb(138 180 255 / 0.03)); border-color: rgb(138 180 255 / 0.3); }
   .hl :global(svg) { color: var(--ice); margin-bottom: 14px; }

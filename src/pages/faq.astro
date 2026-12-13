@@ -40,7 +40,6 @@ const jsonld = {
   <section class="band tight">
     <div class="wrap grid2">
       <div class="side">
-        <p class="kicker">Help</p>
         <h1>Questions and answers</h1>
         <p class="muted">Can't find it? Ask in the <a href={site.discord}>Discord</a>.</p>
         <nav aria-label="FAQ sections">{groups.map(([g]) => <a href={`#${g.toLowerCase().replace(/\s+/g, '-')}`}>{g}</a>)}</nav>

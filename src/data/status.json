@@ -1,7 +1,7 @@
 {
   "_help": "Edit this file to change the status bar on every page. state is one of: working, down, update. Keep headline short. Set date to an upcoming release day (YYYY-MM-DD) to show a countdown, or null.",
   "state": "down",
-  "headline": "Roblox patched Fleasion. v2.5.0 fixes it on Christmas Day.",
+  "headline": "The fix ships in v2.5.0 on 25 December.",
   "detail": "Current builds don't work right now. The fix is done and ships with v2.5.0 on 25 December. Ignore anyone offering an early \"fixed\" build.",
   "date": "2026-12-25",
   "updated": "2026-12-13"

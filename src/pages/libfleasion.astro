@@ -13,7 +13,7 @@ const areas = [
 ] as const;
 const points = [
   ['Byte-for-byte verified', 'Every conversion is checked against the original source, so what comes out is exactly what Roblox would produce.'],
-  ['Fast', 'Written in Rust. Fleasion now does all of its conversions through it.'],
+  ['Fast', 'Written in Rust. Fleasion runs every one of its conversions through it.'],
   ['Standalone', 'It doesn\'t need Fleasion. Use it from Rust directly, or from Python through the built-in bindings.'],
   ['Open source', 'Developed in the open in the Fleasion repository, under the same licence.'],
 ] as const;
@@ -29,9 +29,9 @@ const ideas = [
   <section class="band hero">
     <div class="wrap grid2">
       <div>
-        <p class="kicker">For developers · new in v2.5.0</p>
+        <p class="kicker">For developers</p>
         <h1>libfleasion</h1>
-        <p class="lede">The engine behind Fleasion, now a library anyone can use. It reads, converts and writes Roblox textures, meshes, CSG, animations and place files, and verifies every output byte for byte.</p>
+        <p class="lede">The Rust library behind Fleasion, open for anyone to use. It reads, converts and writes Roblox textures, meshes, CSG, animations and place files, and verifies every output byte for byte.</p>
         <div class="btns">
           <a class="btn primary" href={`${site.repo}/tree/main/libfleasion`}><Icon name="github" />View the source</a>
           <a class="btn" href={site.discord}><Icon name="discord" />Talk to the developers</a>

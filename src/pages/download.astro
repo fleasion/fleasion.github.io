@@ -33,17 +33,13 @@ const install = [
 <Base title="Download" description={`Download Fleasion ${rel.tag} for Windows, macOS or Linux. Free and open source, from the official GitHub releases, with SHA-256 checksums.`}>
   <section class="band tight">
     <div class="wrap">
-      <p class="kicker">Official downloads</p>
       <h1>Download Fleasion</h1>
       <p class="lede">Every file comes straight from our <a href={site.releases}>GitHub Releases</a>. Free, no account, no installer extras.</p>
 
       {down && (
         <div class="warn glass" role="note">
           <Icon name="alert" size={22} />
-          <div>
-            <strong>{status.headline}</strong>
-            <p>{status.detail} {rel.tag} is below for reference, but it won't work until {next.version} is out. <a href={site.discord}>Join the Discord</a> to hear the moment it lands.</p>
-          </div>
+          <p><strong>{rel.tag} doesn't work right now</strong> because of a Roblox change. {next.version} fixes it and is out on {new Date(next.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}. <a href="/whats-new/">What's coming</a></p>
         </div>
       )}
 
@@ -115,9 +111,10 @@ sha256sum Fleasion-*-Linux</code></pre>
 </Base>
 
 <style>
-  .warn { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; padding: 18px 20px; margin: 28px 0 8px; border-color: rgb(255 190 69 / 0.35); background: rgb(255 190 69 / 0.07); }
+  .warn { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; padding: 14px 18px; margin: 24px 0 8px; align-items: center; border-color: rgb(255 190 69 / 0.35); background: rgb(255 190 69 / 0.07); }
   .warn :global(svg) { color: var(--amber); margin-top: 2px; }
-  .warn p { margin: 4px 0 0; color: var(--muted); }
+  .warn p { margin: 0; color: var(--muted); }
+  .warn strong { color: var(--text); }
   .plats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 18px; }
   .plat { padding: 24px; display: grid; gap: 12px; align-content: start; }
   .plat p { margin: 0; }
