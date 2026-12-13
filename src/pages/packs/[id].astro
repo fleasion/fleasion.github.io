@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PackCard from '../../components/PackCard.astro';
 import Icon from '../../components/Icon.astro';
-import { packs, imageFor, iconFor, type Pack } from '../../lib/packs';
+import { packs, imageFor, iconFor, bannerFor, type Pack } from '../../lib/packs';
 
 export function getStaticPaths() {
   return packs.map((pack) => ({ params: { id: pack.id }, props: { pack } }));
@@ -11,6 +11,7 @@ export function getStaticPaths() {
 const { pack } = Astro.props as { pack: Pack };
 const shot = imageFor(pack);
 const icon = iconFor(pack);
+const banner = bannerFor(pack);
 const more = packs.filter((p) => p.id !== pack.id && p.game === pack.game && !p.inApp).slice(0, 3);
 const file = decodeURIComponent(pack.config.split('/').pop() ?? 'config.json');
 const report = `https://github.com/fleasion/fleasion.github.io/issues/new?template=report-pack.yml&title=${encodeURIComponent(`Report: ${pack.id}`)}`;
@@ -23,13 +24,16 @@ const report = `https://github.com/fleasion/fleasion.github.io/issues/new?templa
         <div class="pic">
           {shot
             ? <Image src={shot} alt={`${pack.title} in ${pack.game}`} widths={[640, 1000, 1400]} sizes="(max-width: 960px) 100vw, 760px" loading="eager" />
-            : <div class="iconwrap">{icon && <Image src={icon} alt={`${pack.game} game icon`} width={220} height={220} loading="eager" />}</div>}
+            : <div class="iconwrap">
+                {banner && <Image src={banner} alt="" width={768} class="bg" loading="eager" />}
+                {icon && <Image src={icon} alt={`${pack.game} game icon`} width={220} height={220} loading="eager" />}
+              </div>}
         </div>
         <div class="info">
           <p class="kicker">{pack.game} · {pack.kind.join(', ')}</p>
           <h1>{pack.title}</h1>
           <p class="lede">{pack.description}</p>
-          <p class="by">Made by {pack.creatorUrl ? <a href={pack.creatorUrl}>{pack.creator}</a> : pack.creator}{pack.license && <> · {pack.license} licence</>}</p>
+          <p class="by">Made by {pack.creatorUrl ? <a href={pack.creatorUrl}>{pack.creator}</a> : pack.creator}{pack.license && <> · {pack.license} licence</>}{pack.rules && <> · {pack.rules.toLocaleString('en-GB')} {pack.rules === 1 ? 'swap' : 'swaps'}</>}</p>
 
           {pack.inApp ? (
             <div class="howto glass">
@@ -72,8 +76,9 @@ const report = `https://github.com/fleasion/fleasion.github.io/issues/new?templa
   .grid2 { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
   .pic { border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); aspect-ratio: 16 / 9; background: var(--raised); }
   .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .iconwrap { height: 100%; display: grid; place-items: center; background: radial-gradient(120% 120% at 50% 0%, #22263a, var(--raised)); }
-  .iconwrap :global(img) { width: 160px; height: 160px; border-radius: 34px; box-shadow: 0 20px 50px -15px #000; }
+  .iconwrap { position: relative; height: 100%; display: grid; place-items: center; background: radial-gradient(120% 120% at 50% 0%, #22263a, var(--raised)); }
+  .iconwrap :global(img.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; filter: brightness(0.4) saturate(0.85) blur(2px); }
+  .iconwrap :global(img:not(.bg)) { position: relative; width: 160px; height: 160px; border-radius: 34px; box-shadow: 0 20px 50px -15px #000; }
   h1 { font-size: clamp(32px, 4vw, 48px); }
   .by { color: var(--muted); }
   .howto { padding: 22px; margin-top: 22px; }

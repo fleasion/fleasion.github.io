@@ -14,6 +14,6 @@
   "image": "rivals-no-textures.webp",
   "description": "Strips the arena back to flat surfaces for the cleanest possible view.",
   "license": "MIT",
-  "featured": false,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 2
 }

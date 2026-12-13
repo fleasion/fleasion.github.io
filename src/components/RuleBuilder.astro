@@ -1,0 +1,168 @@
+---
+// A small, working Fleasion config builder. Output uses the same replacement_rules format the app reads.
+import Icon from './Icon.astro';
+const examples = [
+  { label: 'Remove the Rivals arena texture', name: 'arena -> invisible', ids: '7658055825', mode: 'remove', value: '' },
+  { label: 'Swap a sound', name: 'heal sound', ids: '17138490999', mode: 'id', value: '1721952882' },
+  { label: 'Use your own image', name: 'my sky back', ids: '12221870', mode: 'cdn', value: 'https://raw.githubusercontent.com/you/your-pack/main/sky-back.png' },
+];
+---
+<div class="rb glass" data-rb>
+  <div class="top">
+    <h3>Try it: write a rule</h3>
+    <div class="ex" role="group" aria-label="Examples">
+      {examples.map((e) => <button type="button" class="chip" data-ex={JSON.stringify(e)}>{e.label}</button>)}
+    </div>
+  </div>
+
+  <div class="form">
+    <label>Rule name<input name="name" value="arena -> invisible" autocomplete="off" /></label>
+    <label>Asset IDs to replace<input name="ids" value="7658055825" inputmode="numeric" autocomplete="off" placeholder="e.g. 7658055825, 1234567" /></label>
+    <fieldset>
+      <legend>Replace with</legend>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="id" />Another asset ID</label>
+        <label><input type="radio" name="mode" value="cdn" />A link</label>
+        <label><input type="radio" name="mode" value="remove" checked />Nothing (remove it)</label>
+      </div>
+    </fieldset>
+    <label class="val" hidden>Replacement<input name="value" autocomplete="off" /></label>
+  </div>
+
+  <ol class="flow" aria-live="polite">
+    <li><Icon name="windows" size={18} /><span>Roblox asks for <code data-o="ask">7658055825</code></span></li>
+    <li class="me"><Icon name="swap" size={18} /><span>Fleasion matches <b data-o="rule">arena -&gt; invisible</b> and <span data-o="act">sends back nothing</span></span></li>
+    <li><Icon name="check" size={18} /><span data-o="out">The arena loads without that texture. Only you see it.</span></li>
+  </ol>
+
+  <p class="err small" data-o="err" hidden></p>
+
+  <div class="actions">
+    <button type="button" class="btn" data-a="add"><Icon name="plus" />Add another rule</button>
+    <span class="count small" data-o="count">1 rule</span>
+    <span class="grow"></span>
+    <button type="button" class="btn" data-a="copy"><Icon name="copy" />Copy</button>
+    <button type="button" class="btn primary" data-a="save"><Icon name="download" />Download config</button>
+  </div>
+
+  <details class="json">
+    <summary>See the config file</summary>
+    <pre><code data-o="json"></code></pre>
+  </details>
+  <p class="small hint">Save it into Fleasion's configs folder (Replacer → Open Configs), then turn it on. Find asset IDs with Fleasion's cache scraper.</p>
+</div>
+
+<style>
+  .rb { padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 18px; }
+  .top h3 { margin: 0 0 10px; font-size: 20px; }
+  .ex { display: flex; flex-wrap: wrap; gap: 8px; }
+  .form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 14px; }
+  .form > label, .val { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  input:not([type='radio']) { background: var(--well); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 15px var(--body); padding: 0 12px; min-height: 44px; width: 100%; }
+  input:focus-visible { outline: 2px solid var(--ice); outline-offset: 1px; }
+  fieldset { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; }
+  legend { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--well); border: 1px solid var(--line); border-radius: 12px; }
+  .seg label { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 6px 8px; border-radius: 9px; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--ice); }
+  .val { grid-column: 1 / -1; }
+  .val[hidden] { display: none !important; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .flow li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; color: var(--muted); font-size: 15px; }
+  .flow li:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 42px; bottom: -8px; width: 2px; background: linear-gradient(var(--ice), transparent); opacity: 0.5; }
+  .flow :global(svg) { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--raised); color: var(--text); }
+  .flow .me :global(svg) { background: var(--ice); color: var(--on-ice); }
+  .flow b, .flow code { color: var(--text); }
+  .flow.pulse .me :global(svg) { animation: pop 0.45s ease; }
+  @keyframes pop { 50% { transform: scale(1.15); } }
+  .err { color: var(--amber); margin: -8px 0 0; }
+  .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .grow { flex: 1; }
+  .json summary { cursor: pointer; color: var(--ice); font-size: 14px; width: fit-content; }
+  .json pre { margin-top: 10px; max-height: 260px; overflow: auto; font-size: 13px; background: var(--well); }
+  .hint { margin: 0; }
+  @media (max-width: 600px) { .form, .seg { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .flow.pulse .me :global(svg) { animation: none; } }
+</style>
+
+<script>
+  type Rule = { name: string; replace_ids: number[]; mode: string; enabled: boolean; with_id?: number; cdn_url?: string };
+  document.querySelectorAll<HTMLElement>('[data-rb]').forEach((root) => {
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const out = (k: string) => $<HTMLElement>(`[data-o="${k}"]`);
+    const name = $<HTMLInputElement>('input[name=name]');
+    const ids = $<HTMLInputElement>('input[name=ids]');
+    const value = $<HTMLInputElement>('input[name=value]');
+    const valWrap = $<HTMLElement>('.val');
+    const flow = $<HTMLElement>('.flow');
+    const saved: Rule[] = [];
+    const mode = () => $<HTMLInputElement>('input[name=mode]:checked').value;
+
+    function current(): Rule | string {
+      const list = ids.value.split(/[\s,;]+/).filter(Boolean);
+      if (!list.length) return 'Add at least one asset ID.';
+      if (list.some((x) => !/^\d{3,20}$/.test(x))) return 'Asset IDs are numbers, like 7658055825.';
+      const r: Rule = { name: name.value.trim() || 'my rule', replace_ids: list.map(Number), mode: mode(), enabled: true };
+      if (r.mode === 'id') {
+        if (!/^\d{3,20}$/.test(value.value.trim())) return 'Enter the asset ID to use instead.';
+        r.with_id = Number(value.value.trim());
+      }
+      if (r.mode === 'cdn') {
+        try { const u = new URL(value.value.trim()); if (!/^https?:$/.test(u.protocol)) throw 0; r.cdn_url = u.href; } catch { return 'Enter a full link, starting with https://'; }
+      }
+      return r;
+    }
+
+    function render() {
+      const m = mode();
+      valWrap.hidden = m === 'remove';
+      value.placeholder = m === 'id' ? 'e.g. 1721952882' : 'https://raw.githubusercontent.com/...';
+      const r = current();
+      const err = out('err');
+      err.hidden = typeof r !== 'string';
+      if (typeof r === 'string') { err.textContent = r; }
+      else {
+        out('ask').textContent = String(r.replace_ids[0]) + (r.replace_ids.length > 1 ? ` (+${r.replace_ids.length - 1} more)` : '');
+        out('rule').textContent = r.name;
+        out('act').textContent = r.mode === 'remove' ? 'sends back nothing' : r.mode === 'id' ? `sends asset ${r.with_id} instead` : `downloads your file from ${new URL(r.cdn_url!).host}`;
+        out('out').textContent = r.mode === 'remove' ? 'The game loads without it. Only you see the change.' : 'The game loads your version. Only you see the change.';
+        flow.classList.remove('pulse'); void flow.offsetWidth; flow.classList.add('pulse');
+      }
+      const all = [...saved, ...(typeof r === 'string' ? [] : [r])];
+      out('count').textContent = `${all.length} ${all.length === 1 ? 'rule' : 'rules'}`;
+      out('json').textContent = JSON.stringify({ replacement_rules: all }, null, 2);
+      return all;
+    }
+
+    root.addEventListener('input', render);
+    root.querySelectorAll<HTMLButtonElement>('[data-ex]').forEach((b) => b.addEventListener('click', () => {
+      const e = JSON.parse(b.dataset.ex!);
+      name.value = e.name; ids.value = e.ids; value.value = e.value;
+      $<HTMLInputElement>(`input[name=mode][value=${e.mode}]`).checked = true;
+      render();
+    }));
+    $('[data-a=add]').addEventListener('click', () => {
+      const r = current();
+      if (typeof r === 'string') return render();
+      saved.push(r);
+      name.value = ''; ids.value = ''; value.value = '';
+      name.focus();
+      render();
+    });
+    $('[data-a=copy]').addEventListener('click', async (e) => {
+      render();
+      await navigator.clipboard.writeText(out('json').textContent!);
+      const b = e.currentTarget as HTMLButtonElement; const t = b.lastChild!.textContent; b.lastChild!.textContent = 'Copied'; setTimeout(() => (b.lastChild!.textContent = t), 1500);
+    });
+    $('[data-a=save]').addEventListener('click', () => {
+      render();
+      const blob = new Blob([out('json').textContent!], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'my-fleasion-config.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    render();
+  });
+</script>

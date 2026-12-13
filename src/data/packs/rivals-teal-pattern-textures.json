@@ -13,6 +13,6 @@
   "image": "rivals-teal-pattern-textures.webp",
   "description": "Patterned floors and walls in a muted palette.",
   "license": "MIT",
-  "featured": false,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 1
 }

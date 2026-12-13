@@ -1,0 +1,17 @@
+{
+  "id": "rivals-ggexe-config",
+  "title": "GGexe's config",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Sounds",
+    "Textures"
+  ],
+  "creator": "ggexeee",
+  "creatorUrl": "https://github.com/ggexeee",
+  "source": "https://github.com/ggexeee/my-random-thinks-babaw",
+  "config": "https://raw.githubusercontent.com/ggexeee/my-random-thinks-babaw/main/GGexe%27s%20Config%20upd.json",
+  "rules": 35,
+  "description": "New kill and hit sounds, lo-fi lobby music, suspense music in sudden death, an inverted Scribble texture and a new font.",
+  "added": "2026-12-13"
+}

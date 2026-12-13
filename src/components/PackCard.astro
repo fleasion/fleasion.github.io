@@ -1,18 +1,23 @@
 ---
 import { Image } from 'astro:assets';
-import { imageFor, iconFor, type Pack } from '../lib/packs';
+import { imageFor, iconFor, bannerFor, type Pack } from '../lib/packs';
 const { pack, eager = false } = Astro.props as { pack: Pack; eager?: boolean };
 const shot = imageFor(pack);
+const banner = shot ? undefined : bannerFor(pack);
 const icon = iconFor(pack);
+const load = eager ? 'eager' : 'lazy';
 ---
-<a class="card" href={`/packs/${pack.id}/`} data-game={pack.game} data-kind={pack.kind.join('|')} data-text={`${pack.title} ${pack.game} ${pack.creator} ${pack.kind.join(' ')}`.toLowerCase()}>
-  <div class="pic">
-    {shot
-      ? <Image src={shot} alt="" widths={[360, 640]} sizes="(max-width: 700px) 100vw, 400px" loading={eager ? 'eager' : 'lazy'} />
-      : icon
-        ? <div class="iconwrap"><Image src={icon} alt="" width={160} height={160} loading={eager ? 'eager' : 'lazy'} /></div>
-        : <div class="iconwrap blank" />}
-    {pack.inApp && <span class="badge">In the app</span>}
+<a class="card" href={`/packs/${pack.id}/`} data-game={pack.game} data-kind={pack.kind.join('|')} data-rules={pack.rules ?? 0} data-added={pack.added} data-text={`${pack.title} ${pack.game} ${pack.creator} ${pack.kind.join(' ')}`.toLowerCase()}>
+  <div class={`pic ${shot ? '' : 'art'}`}>
+    {shot && <Image src={shot} alt="" widths={[360, 640]} sizes="(max-width: 700px) 100vw, 420px" loading={load} />}
+    {banner && <Image src={banner} alt="" width={480} class="bg" loading={load} />}
+    {!shot && (
+      <div class="over">
+        {icon && <Image src={icon} alt="" width={64} height={64} loading={load} />}
+        <div class="kinds">{pack.kind.map((k) => <span>{k}</span>)}</div>
+      </div>
+    )}
+    {pack.rules && pack.rules > 1 && <span class="swaps">{pack.rules.toLocaleString('en-GB')} swaps</span>}
   </div>
   <div class="meta">
     <h3>{pack.title}</h3>
@@ -22,13 +27,17 @@ const icon = iconFor(pack);
 </a>
 
 <style>
-  .card { display: flex; flex-direction: column; text-decoration: none; color: var(--text); border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; transition: border-color 0.15s, transform 0.15s; }
-  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); color: var(--text); }
+  .card { display: flex; flex-direction: column; text-decoration: none; color: var(--text); border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .card:hover { border-color: rgb(138 180 255 / 0.4); transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgb(138 180 255 / 0.5); color: var(--text); }
   .pic { position: relative; aspect-ratio: 16 / 9; background: var(--raised); overflow: hidden; }
-  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .iconwrap { height: 100%; display: grid; place-items: center; background: radial-gradient(120% 120% at 50% 0%, #22263a, var(--raised)); }
-  .iconwrap :global(img) { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 30px -10px #000; }
-  .badge { position: absolute; left: 10px; top: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: rgb(11 12 18 / 0.75); color: var(--ice); backdrop-filter: blur(8px); }
+  .pic > :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .card:hover .pic > :global(img) { transform: scale(1.04); }
+  .art > :global(img.bg) { filter: saturate(0.85) brightness(0.45) blur(1px); }
+  .over { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 12px; padding: 14px; background: linear-gradient(180deg, transparent 30%, rgb(11 12 18 / 0.7)); }
+  .over :global(img) { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 10px 24px -8px #000; border: 1px solid rgb(255 255 255 / 0.12); }
+  .kinds { display: flex; gap: 6px; flex-wrap: wrap; }
+  .kinds span { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: rgb(11 12 18 / 0.6); border: 1px solid rgb(255 255 255 / 0.12); color: var(--text); backdrop-filter: blur(6px); }
+  .swaps { position: absolute; right: 10px; top: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: rgb(11 12 18 / 0.75); color: var(--ice); backdrop-filter: blur(8px); }
   .meta { padding: 14px 16px 16px; }
   h3 { font-size: 17px; margin: 0 0 4px; }
   p { margin: 0; font-size: 14px; color: var(--muted); }

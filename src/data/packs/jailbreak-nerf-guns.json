@@ -1,0 +1,19 @@
+{
+  "id": "jailbreak-nerf-guns",
+  "title": "Nerf guns",
+  "game": "Jailbreak",
+  "placeId": 606849621,
+  "kind": [
+    "Models",
+    "Textures",
+    "Sounds"
+  ],
+  "creator": "youmeeeeeeew",
+  "creatorUrl": "https://github.com/youmeeeeeeew",
+  "source": "https://github.com/youmeeeeeeew/Jailbreak-Nerf-Guns-Reskin",
+  "config": "https://raw.githubusercontent.com/youmeeeeeeew/Jailbreak-Nerf-Guns-Reskin/main/larpnerf.json",
+  "rules": 17,
+  "description": "Swaps Jailbreak's pistol and revolver for Nerf blasters: new meshes, textures, icons and sounds.",
+  "added": "2026-12-13",
+  "featured": true
+}

@@ -14,5 +14,6 @@
   "description": "Dark checkered blocks under a black sky.",
   "license": "MIT",
   "featured": true,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 55
 }

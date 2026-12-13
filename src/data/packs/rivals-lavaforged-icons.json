@@ -1,0 +1,16 @@
+{
+  "id": "rivals-lavaforged-icons",
+  "title": "Lavaforged icons",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures"
+  ],
+  "creator": "EgoDynasty",
+  "creatorUrl": "https://github.com/EgoDynasty",
+  "source": "https://github.com/EgoDynasty/Roblox-icons",
+  "config": "https://raw.githubusercontent.com/EgoDynasty/Roblox-icons/main/rivals/lavaforged/pack/lavaforged.json",
+  "rules": 1147,
+  "description": "The same idea as Frostbound, in volcanic glass shot through with lava. Covers the large weapon cards and the small list icons.",
+  "added": "2026-12-13"
+}

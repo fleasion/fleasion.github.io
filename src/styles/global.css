@@ -18,8 +18,8 @@
   --signal: #ff5a68;
   --mint: #4fe0a6;
   --radius: 14px;
-  --max: 1240px;
-  --gutter: max(5vw, 16px);
+  --max: 1680px;
+  --gutter: clamp(16px, 4vw, 72px);
   --display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;

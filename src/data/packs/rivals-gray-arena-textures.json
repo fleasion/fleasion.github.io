@@ -13,6 +13,6 @@
   "image": "rivals-gray-arena-textures.webp",
   "description": "A soft gray grid across the whole arena.",
   "license": "MIT",
-  "featured": false,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 1
 }

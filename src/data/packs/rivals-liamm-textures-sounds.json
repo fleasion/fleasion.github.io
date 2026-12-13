@@ -1,0 +1,18 @@
+{
+  "id": "rivals-liamm-textures-sounds",
+  "title": "Textures and sounds",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures",
+    "Sounds",
+    "Sky"
+  ],
+  "creator": "Liamm8251",
+  "creatorUrl": "https://github.com/Liamm8251",
+  "source": "https://github.com/Liamm8251/Fleasion-configs",
+  "config": "https://raw.githubusercontent.com/Liamm8251/Fleasion-configs/main/Textures%20%2B%20Sounds.json",
+  "rules": 38,
+  "description": "A custom font, arena textures, a new skybox and sound changes for Rivals, with headshot sparks and item backgrounds removed. A no-textures, no-sounds version is in the same repo.",
+  "added": "2026-12-13"
+}

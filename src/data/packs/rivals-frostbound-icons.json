@@ -1,0 +1,17 @@
+{
+  "id": "rivals-frostbound-icons",
+  "title": "Frostbound icons",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures"
+  ],
+  "creator": "EgoDynasty",
+  "creatorUrl": "https://github.com/EgoDynasty",
+  "source": "https://github.com/EgoDynasty/Roblox-icons",
+  "config": "https://raw.githubusercontent.com/EgoDynasty/Roblox-icons/main/rivals/frostbound/pack/frostbound.json",
+  "rules": 729,
+  "description": "Every weapon and skin icon redrawn in deep glacial ice with pale cyan light in the cracks. Icons keep their original shape and size, so nothing shifts in menus.",
+  "added": "2026-12-13",
+  "featured": true
+}

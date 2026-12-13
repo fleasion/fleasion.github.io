@@ -1,0 +1,16 @@
+{
+  "id": "rivals-asmr-fps-redux",
+  "title": "ASMR FPS redux",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Removal"
+  ],
+  "creator": "progamer999306",
+  "creatorUrl": "https://github.com/progamer999306",
+  "source": "https://github.com/progamer999306/fleasion-configs",
+  "config": "https://raw.githubusercontent.com/progamer999306/fleasion-configs/main/asmr_fps_redux_v1_ultra.json",
+  "rules": 14,
+  "description": "Strips Rivals down for clarity and frame rate: invisible arena texture, no map ambience, and batches of visual effects removed.",
+  "added": "2026-12-13"
+}

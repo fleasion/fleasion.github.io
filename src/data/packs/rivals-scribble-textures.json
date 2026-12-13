@@ -13,6 +13,6 @@
   "image": "rivals-scribble-textures.webp",
   "description": "Hand-drawn scribble patterns on every wall and floor.",
   "license": "MIT",
-  "featured": true,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 2
 }

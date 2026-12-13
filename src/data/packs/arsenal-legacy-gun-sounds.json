@@ -1,0 +1,16 @@
+{
+  "id": "arsenal-legacy-gun-sounds",
+  "title": "Legacy gun sounds",
+  "game": "Arsenal",
+  "placeId": 286090429,
+  "kind": [
+    "Sounds"
+  ],
+  "creator": "cameelwrites",
+  "creatorUrl": "https://github.com/cameelwrites",
+  "source": "https://github.com/cameelwrites/Arsenal-ResourcePacks",
+  "config": "https://raw.githubusercontent.com/cameelwrites/Arsenal-ResourcePacks/main/resource-packs/legacy/Legacy%20GunSounds.json",
+  "rules": 1552,
+  "description": "Brings back Arsenal's older weapon sounds across the whole arsenal, over 1,500 sound swaps.",
+  "added": "2026-12-13"
+}

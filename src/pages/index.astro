@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import AppTour from '../components/AppTour.astro';
+import RuleBuilder from '../components/RuleBuilder.astro';
 import Compare from '../components/Compare.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 import PackCard from '../components/PackCard.astro';
@@ -8,11 +10,11 @@ import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 import status from '../data/status.json';
 import next from '../data/next-release.json';
-import { packs, games, imageFor } from '../lib/packs';
+import { packs, community, games, creators, imageFor } from '../lib/packs';
 import { totals, compact } from '../lib/releases';
 
 const { downloads } = await totals();
-const featured = packs.filter((p) => p.featured && !p.inApp).slice(0, 6);
+const featured = community.filter((p) => p.featured).slice(0, 8);
 const sky = packs.find((p) => p.id === 'rivals-heaven-sky')!;
 const tex = packs.find((p) => p.id === 'rivals-minecraft-textures')!;
 const down = status.state === 'down';
@@ -20,7 +22,7 @@ const down = status.state === 'down';
 const stats = [
   [compact(downloads), 'downloads of Fleasion 2'],
   [compact(site.discordMembers), 'people in the Discord'],
-  [String(packs.length), `community packs for ${games.length} games`],
+  [String(community.length), `community packs for ${games.length} games`],
   ['16', 'languages in the app'],
 ];
 
@@ -104,11 +106,11 @@ const jsonld = {
         <div>
           <p class="kicker">Community packs</p>
           <h2>Made by players, ready to load.</h2>
-          <p class="lede">Texture packs, skies, skins and sounds for Rivals, Phantom Forces, Arsenal, Jailbreak and {games.length - 4} more games. Anyone can add theirs.</p>
+          <p class="lede">Texture packs, skies, sounds and models for Rivals, Arsenal, Jailbreak, Nullscape, Tower Defense X and more, from {creators} creators. Anyone can add theirs.</p>
         </div>
         <div class="head-cta">
           <a class="btn" href="/packs/submit/"><Icon name="plus" />Submit a pack</a>
-          <a class="btn primary" href="/packs/">Browse all {packs.length}<Icon name="arrow" /></a>
+          <a class="btn primary" href="/packs/">Browse all {community.length}<Icon name="arrow" /></a>
         </div>
       </div>
       <div class="cards">
@@ -152,13 +154,7 @@ const jsonld = {
           <li><span><b>Play.</b> Your swaps load in, and everything else streams straight through.</span></li>
         </ol>
       </div>
-      <div class="diagram" aria-label="Diagram: Roblox Player sends asset requests to Fleasion on your PC, which forwards them to Roblox's servers and swaps in your replacements on the way back">
-        <div class="node"><Icon name="windows" size={22} /><b>Roblox Player</b><span>asks for asset 1234</span></div>
-        <div class="pipe"><i></i></div>
-        <div class="node me"><svg viewBox="0 0 256 256" width="30" height="30" aria-hidden="true"><polygon points="128,12 244,128 128,244 12,128" fill="#3a3b42" stroke="#000" stroke-width="6"/><rect x="62" y="42" width="136" height="48" fill="#f5f7fb"/><polygon points="104,96 198,96 198,142 106,142 106,214 62,214 62,136" fill="#f5f7fb"/></svg><b>Fleasion</b><span>rule: 1234 → your texture</span></div>
-        <div class="pipe"><i></i></div>
-        <div class="node"><Icon name="globe" size={22} /><b>Roblox servers</b><span>unchanged</span></div>
-      </div>
+      <RuleBuilder />
     </div>
   </section>
 
@@ -166,6 +162,8 @@ const jsonld = {
     <div class="wrap">
       <p class="kicker">More than a replacer</p>
       <h2>A full toolkit for Roblox assets.</h2>
+      <p class="lede">Play a game with Fleasion open and it keeps a searchable list of everything Roblox downloads. Click around the real app:</p>
+      <AppTour />
       <div class="tools">
         {tools.map(([icon, t, d]) => (
           <div class="tool"><Icon name={icon} size={24} /><div><h3>{t}</h3><p>{d}</p></div></div>
@@ -221,7 +219,7 @@ mesh.to_obj(out=<span class="s">"sword.obj"</span>)</code></pre>
       radial-gradient(60% 70% at 85% 10%, rgb(48 140 198 / 0.20), transparent 70%),
       radial-gradient(50% 60% at 0% 100%, rgb(138 180 255 / 0.08), transparent 70%); }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-  .copy h1 { margin-bottom: 18px; font-size: clamp(38px, 4.3vw, 62px); }
+  .copy h1 { margin-bottom: 18px; font-size: clamp(38px, 4.2vw, 84px); }
   .cta { margin-top: 28px; display: grid; gap: 12px; justify-items: start; }
   .cta.center { justify-items: center; text-align: center; }
   .note { max-width: 52ch; margin: 0; color: var(--muted); }
@@ -250,7 +248,7 @@ mesh.to_obj(out=<span class="s">"sword.obj"</span>)</code></pre>
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
   .head .lede { margin: 0; }
   .head-cta { display: flex; gap: 10px; flex-wrap: wrap; }
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
 
   .release { background: radial-gradient(70% 90% at 50% 0%, rgb(138 180 255 / 0.10), transparent 70%); }
   .rel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -259,22 +257,13 @@ mesh.to_obj(out=<span class="s">"sword.obj"</span>)</code></pre>
   .hl :global(svg) { color: var(--ice); margin-bottom: 14px; }
   .hl p { color: var(--muted); font-size: 15px; margin: 0; }
 
-  .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .how { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
   .steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; counter-reset: s; }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; color: var(--muted); }
   .steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--raised); border: 1px solid var(--line-strong); color: var(--text); font-weight: 600; font-size: 14px; }
   .steps b { color: var(--text); }
-  .diagram { display: grid; gap: 0; justify-items: center; }
-  .node { width: min(100%, 360px); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 18px 20px; border-radius: var(--radius); background: var(--raised); border: 1px solid var(--line); }
-  .node :global(svg) { grid-row: span 2; color: var(--muted); }
-  .node span { color: var(--muted); font-size: 14px; font-family: var(--mono); }
-  .node.me { background: linear-gradient(180deg, rgb(138 180 255 / 0.16), rgb(138 180 255 / 0.05)); border-color: rgb(138 180 255 / 0.45); }
-  .node.me span { color: var(--ice); }
-  .pipe { height: 44px; width: 2px; position: relative; background: repeating-linear-gradient(180deg, var(--line-strong) 0 6px, transparent 6px 12px); }
-  .pipe i { position: absolute; left: -3px; width: 8px; height: 8px; border-radius: 2px; rotate: 45deg; background: var(--ice); animation: flow 1.8s linear infinite; }
-  @keyframes flow { from { top: -4px; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { top: 40px; opacity: 0; } }
 
-  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 56px; border-top: 1px solid var(--line); }
   .tool { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; padding: 24px 20px 24px 0; border-bottom: 1px solid var(--line); }
   .tool :global(svg) { color: var(--ice); margin-top: 2px; }
   .tool h3 { margin-bottom: 4px; }

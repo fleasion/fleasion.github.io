@@ -1,0 +1,16 @@
+{
+  "id": "crossroads-mira-twilight-sky",
+  "title": "MIRA twilight sky",
+  "game": "Crossroads",
+  "placeId": 1818,
+  "kind": [
+    "Sky"
+  ],
+  "creator": "Aerobabel",
+  "creatorUrl": "https://github.com/Aerobabel",
+  "source": "https://github.com/Aerobabel/fleasion-skybox",
+  "config": "https://raw.githubusercontent.com/Aerobabel/fleasion-skybox/main/bundle/Crossroads-Mira-Sky.json",
+  "rules": 6,
+  "description": "A six-face twilight cloud panorama for Crossroads, with a smiling golden sun and the word MIRA on the front face. Seams are corrected to Roblox's skybox layout.",
+  "added": "2026-12-13"
+}

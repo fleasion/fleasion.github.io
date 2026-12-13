@@ -13,6 +13,6 @@
   "image": "rivals-jungle-sky.webp",
   "description": "Misty green mountains around the whole map.",
   "license": "MIT",
-  "featured": false,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 6
 }

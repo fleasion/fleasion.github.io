@@ -1,0 +1,20 @@
+{
+  "id": "tdx-asset-replacer",
+  "title": "TDX asset replacer",
+  "game": "Tower Defense X",
+  "placeId": 9503261072,
+  "kind": [
+    "Textures",
+    "Sounds",
+    "Removal"
+  ],
+  "creator": "IDontLikeRefractorBeam",
+  "creatorUrl": "https://github.com/IDontLikeRefractorBeam",
+  "source": "https://github.com/IDontLikeRefractorBeam/TDX-Fleasion-Asset-Replacer",
+  "config": "https://raw.githubusercontent.com/IDontLikeRefractorBeam/TDX-Fleasion-Asset-Replacer/main/TDX.json",
+  "rules": 246,
+  "description": "A large, organised config for Tower Defense X, grouped into enemies, towers, explosions, UI and annoying sounds, ready to switch on or edit.",
+  "license": "MIT",
+  "added": "2026-12-13",
+  "featured": true
+}

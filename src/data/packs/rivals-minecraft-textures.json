@@ -14,5 +14,6 @@
   "description": "Every arena surface redrawn as Minecraft-style blocks, under a night sky.",
   "license": "MIT",
   "featured": true,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 137
 }

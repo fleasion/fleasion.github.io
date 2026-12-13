@@ -1,0 +1,17 @@
+{
+  "id": "nullscape-epplascape",
+  "title": "EpplaScape",
+  "game": "Nullscape",
+  "placeId": 129279692364812,
+  "kind": [
+    "Textures"
+  ],
+  "creator": "EpplaAlpsoni",
+  "creatorUrl": "https://github.com/EpplaAlpsoni",
+  "source": "https://github.com/EpplaAlpsoni/FleasionScape",
+  "config": "https://raw.githubusercontent.com/EpplaAlpsoni/FleasionScape/main/EpplaScape.json",
+  "rules": 87,
+  "description": "Redrawn enemies, difficulty key art and extras for Nullscape, with alternate enemy sets you can switch between in groups.",
+  "added": "2026-12-13",
+  "featured": true
+}

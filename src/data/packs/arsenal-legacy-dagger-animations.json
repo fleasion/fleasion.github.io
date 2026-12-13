@@ -1,0 +1,16 @@
+{
+  "id": "arsenal-legacy-dagger-animations",
+  "title": "Legacy dagger animations",
+  "game": "Arsenal",
+  "placeId": 286090429,
+  "kind": [
+    "Animations"
+  ],
+  "creator": "cameelwrites",
+  "creatorUrl": "https://github.com/cameelwrites",
+  "source": "https://github.com/cameelwrites/Arsenal-ResourcePacks",
+  "config": "https://raw.githubusercontent.com/cameelwrites/Arsenal-ResourcePacks/main/resource-packs/legacy/Legacy%20DaggerAnims.json",
+  "rules": 7,
+  "description": "Restores the old dagger equip, attack, idle and inspect animations.",
+  "added": "2026-12-13"
+}

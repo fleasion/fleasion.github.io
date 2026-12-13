@@ -1,0 +1,17 @@
+{
+  "id": "rivals-fortnite-pack",
+  "title": "Fortnite pack",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Sounds",
+    "Textures"
+  ],
+  "creator": "66 MODS",
+  "creatorUrl": "https://github.com/66buncer",
+  "source": "https://github.com/66buncer/Rivals-Pack-Assets-fortnite",
+  "config": "https://raw.githubusercontent.com/66buncer/Rivals-Pack-Assets-fortnite/main/Fortnite_Pack_v3_day.json",
+  "rules": 177,
+  "description": "Fortnite-style sounds and icons all over Rivals, from the Victory Royale jingle to loot pickup sounds. Day and night versions are in the repo.",
+  "added": "2026-12-13"
+}

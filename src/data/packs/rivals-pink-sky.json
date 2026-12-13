@@ -13,6 +13,6 @@
   "image": "rivals-pink-sky.webp",
   "description": "Warm pink clouds for every map.",
   "license": "MIT",
-  "featured": true,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 6
 }

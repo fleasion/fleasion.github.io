@@ -1,0 +1,102 @@
+---
+// Clickable tour of the real app, using screenshots taken from Fleasion with a game scraped
+import { Image } from 'astro:assets';
+import mesh from '../assets/app/scraper-mesh.png';
+import image from '../assets/app/scraper-image.png';
+import anim from '../assets/app/scraper-anim.png';
+import solid from '../assets/app/scraper-solid.png';
+import mods from '../assets/app/modifications.png';
+import Icon from './Icon.astro';
+
+const views = [
+  { id: 'mesh', icon: 'cube', label: '3D meshes', title: 'Every mesh, in 3D', text: 'Fleasion records each asset the game downloads. Click a mesh to orbit around it, with its vertex and face count.', img: mesh },
+  { id: 'solid', icon: 'box', label: 'Unions', title: 'CSG unions too', text: 'SolidModels open in the same viewer, so you can find the exact part a map is built from.', img: solid },
+  { id: 'image', icon: 'image', label: 'Textures', title: 'Textures and clothing', text: 'Images preview at full size. Find the one you want to replace and copy its ID straight into a rule.', img: image },
+  { id: 'anim', icon: 'film', label: 'Animations', title: 'Animations, played back', text: 'Animations play on a standard rig with a timeline, so you know what you are swapping before you swap it.', img: anim },
+  { id: 'mods', icon: 'palette', label: 'Skyboxes', title: 'Skies and built-in textures', text: 'Replace the default sky faces and Roblox\'s own textures from one place, with a preview for each.', img: mods },
+] as const;
+---
+<div class="tour" data-tour>
+  <div class="side" role="tablist" aria-label="Fleasion features">
+    {views.map((v, i) => (
+      <button type="button" role="tab" id={`tab-${v.id}`} aria-controls={`view-${v.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}>
+        <Icon name={v.icon} size={20} />
+        <span><b>{v.title}</b><small>{v.text}</small></span>
+        <i class="bar" />
+      </button>
+    ))}
+  </div>
+  <div class="window">
+    <div class="chrome"><span /><span /><span /><em>Fleasion</em></div>
+    <div class="screens">
+      {views.map((v, i) => (
+        <div class="screen" role="tabpanel" id={`view-${v.id}`} aria-labelledby={`tab-${v.id}`} data-on={i === 0 ? 'true' : 'false'}>
+          <Image src={v.img} alt={`Fleasion: ${v.title.toLowerCase()}`} widths={[640, 1020]} sizes="(max-width: 1000px) 100vw, 900px" loading="lazy" />
+        </div>
+      ))}
+    </div>
+    <p class="cap small">Real screenshots from Fleasion 2.4 with a game scraped. v2.5.0 adds the new Glass look.</p>
+  </div>
+</div>
+
+<style>
+  .tour { display: grid; grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.6fr); gap: clamp(20px, 3vw, 48px); align-items: start; margin-top: 32px; }
+  .side { display: grid; gap: 6px; }
+  .side button { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; text-align: left; padding: 16px 18px; border-radius: 14px; border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; font: inherit; overflow: hidden; }
+  .side button:hover { background: rgb(245 247 251 / 0.03); }
+  .side button[aria-selected='true'] { background: var(--surface); border-color: var(--line); color: var(--text); }
+  .side button :global(svg) { margin-top: 2px; color: var(--faint); }
+  .side button[aria-selected='true'] :global(svg) { color: var(--ice); }
+  .side b { display: block; font-size: 16px; color: inherit; }
+  .side small { display: none; font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .side button[aria-selected='true'] small { display: block; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--ice); }
+  .tour.auto .side button[aria-selected='true'] .bar { animation: fill 6s linear forwards; }
+  @keyframes fill { to { width: 100%; } }
+  .window { border-radius: 16px; border: 1px solid var(--line-strong); background: #0d0e14; box-shadow: 0 40px 80px -40px #000, 0 0 0 1px rgb(0 0 0 / 0.4); overflow: hidden; }
+  .chrome { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .chrome span { width: 11px; height: 11px; border-radius: 50%; background: #2a2c38; }
+  .chrome em { font-style: normal; font-size: 13px; color: var(--faint); margin-left: 8px; }
+  .screens { display: grid; }
+  .screen { grid-area: 1 / 1; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+  .screen[data-on='true'] { opacity: 1; pointer-events: auto; }
+  .screen :global(img) { width: 100%; height: auto; }
+  .cap { margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) {
+    .tour { grid-template-columns: minmax(0, 1fr); }
+    .side { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; }
+    .side button { grid-template-columns: 20px auto; padding: 10px 14px; }
+    .side button small { display: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .screen { transition: none; } .tour.auto .bar { animation: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tour]').forEach((tour) => {
+    const tabs = [...tour.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const screens = [...tour.querySelectorAll<HTMLElement>('.screen')];
+    let i = 0;
+    let timer: number | undefined;
+    const show = (n: number, focus = false) => {
+      i = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      screens.forEach((s, k) => (s.dataset.on = String(k === i)));
+      if (focus) tabs[i].focus();
+    };
+    const stop = () => { clearInterval(timer); tour.classList.remove('auto'); };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { stop(); show(k); }));
+    tour.querySelector('[role=tablist]')!.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); stop(); show(i + 1, true); }
+      if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); stop(); show(i - 1, true); }
+    });
+    // Cycle through the views while the tour is on screen, until someone clicks
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !timer) { tour.classList.add('auto'); timer = window.setInterval(() => { show(i + 1); tour.classList.remove('auto'); void tour.offsetWidth; tour.classList.add('auto'); }, 6000); }
+      }, { threshold: 0.4 });
+      io.observe(tour);
+      tour.addEventListener('pointerdown', () => { stop(); io.disconnect(); }, { once: true });
+    }
+  });
+</script>

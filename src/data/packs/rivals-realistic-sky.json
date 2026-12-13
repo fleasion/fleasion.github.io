@@ -13,6 +13,6 @@
   "image": "rivals-realistic-sky.webp",
   "description": "A photographic sky over open water.",
   "license": "MIT",
-  "featured": false,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 6
 }

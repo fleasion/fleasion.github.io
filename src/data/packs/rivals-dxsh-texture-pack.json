@@ -1,0 +1,17 @@
+{
+  "id": "rivals-dxsh-texture-pack",
+  "title": "Dxsh's texture pack",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures",
+    "Sounds"
+  ],
+  "creator": "Dxshrr",
+  "creatorUrl": "https://github.com/Dxshrr",
+  "source": "https://github.com/Dxshrr/Rivals-Textures-Fleasion",
+  "config": "https://raw.githubusercontent.com/Dxshrr/Rivals-Textures-Fleasion/main/Dxsh%27s-Rivals-texturepack-V3.json",
+  "rules": 52,
+  "description": "A full Rivals restyle: TETR.IO-style menus and win and lose screens, old Roblox jump sounds, a cleaner HUD and reworked rank icons. Credits Mirc and other asset creators.",
+  "added": "2026-12-13"
+}

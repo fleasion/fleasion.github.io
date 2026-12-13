@@ -1,0 +1,16 @@
+{
+  "id": "nullscape-verityscape",
+  "title": "Verityscape",
+  "game": "Nullscape",
+  "placeId": 129279692364812,
+  "kind": [
+    "Textures"
+  ],
+  "creator": "TuneC22",
+  "creatorUrl": "https://github.com/TuneC22",
+  "source": "https://github.com/TuneC22/verityscape",
+  "config": "https://raw.githubusercontent.com/TuneC22/verityscape/main/verityscape.json",
+  "rules": 24,
+  "description": "Small, funny tweaks that put Verity into Nullscape: new sprites and icons for the ICBM, Mart and Operator enemies and their curses.",
+  "added": "2026-12-13"
+}

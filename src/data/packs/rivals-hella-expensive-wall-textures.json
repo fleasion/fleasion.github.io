@@ -13,6 +13,6 @@
   "image": "rivals-hella-expensive-wall-textures.webp",
   "description": "Designer monogram walls. Subtle it is not.",
   "license": "MIT",
-  "featured": false,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 1
 }

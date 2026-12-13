@@ -1,0 +1,18 @@
+{
+  "id": "phantom-forces-sillyblox",
+  "title": "Sillyblox mods",
+  "game": "Phantom Forces",
+  "placeId": 292439477,
+  "kind": [
+    "Sounds",
+    "Textures",
+    "Removal"
+  ],
+  "creator": "aliceenight",
+  "creatorUrl": "https://github.com/aliceenight",
+  "source": "https://github.com/aliceenight/sillyblox-fleasymods",
+  "config": "https://raw.githubusercontent.com/aliceenight/sillyblox-fleasymods/main/Phantom%20forces/Phantom%20forces.json",
+  "rules": 9,
+  "description": "New hit and kill sounds, hitmarker, headshot icon, sleeves and hurt screen for Phantom Forces, with the sky and dots removed.",
+  "added": "2026-12-13"
+}

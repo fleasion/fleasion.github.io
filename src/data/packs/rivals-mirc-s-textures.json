@@ -13,6 +13,6 @@
   "image": "rivals-mirc-s-textures.webp",
   "description": "Clean light tiles with crisp grid lines across the arena.",
   "license": "MIT",
-  "featured": true,
-  "added": "2026-07-28"
+  "added": "2026-07-28",
+  "rules": 66
 }

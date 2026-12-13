@@ -1,0 +1,16 @@
+{
+  "id": "rivals-magic-redux",
+  "title": "Magic Redux: Crystal",
+  "game": "Rivals",
+  "placeId": 17625359962,
+  "kind": [
+    "Textures"
+  ],
+  "creator": "66 MODS",
+  "creatorUrl": "https://github.com/66buncer",
+  "source": "https://github.com/66buncer/magic-redux-66mods",
+  "config": "https://raw.githubusercontent.com/66buncer/magic-redux-66mods/main/configs/Crystal_V1.0.json",
+  "rules": 125,
+  "description": "An arcane, crystal-themed restyle with a Cinzel font family, new rank badges and magical icons. Third-party art is used with permission, noted in the repo.",
+  "added": "2026-12-13"
+}
